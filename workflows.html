@@ -408,7 +408,17 @@ main:focus{outline:none}
 :root[data-theme="dark"] :is(.avatar,.brand-mark,.btn.primary,.chip-tag,.cwd,.cwd-badge,.dots button.on,.ghost,.lv-tag,.mission .box,.msg.you,.node .bdg,.pick-row .opts button.right,.q-opt.correct .k,.q-opt.wrong .k,.read-btn:not(:disabled):hover,.rnode.done .rn-n,.sg-head .phase,.sn.on span,.sn.seen span,.step.cur .st-n,.step.done .st-n,.stop i,.task .tb,.tcard.learned .tn){color:#16120f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node.blk::after,:root:not([data-theme="light"]) .node.okk::after,:root:not([data-theme="light"]) .steps-mini li::before{color:#16120f}}
 :root[data-theme="dark"] .node.blk::after,:root[data-theme="dark"] .node.okk::after,:root[data-theme="dark"] .steps-mini li::before{color:#16120f}
-/*/cc-site-css*/</style>
+/*/cc-site-css*/
+/* Student practice entry points */
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.practice-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface);min-width:0}
+.practice-card h3{font-size:1.2rem}.practice-card p{color:var(--muted);margin:0;flex:1}
+.practice-tag{font-size:.875rem;font-weight:700;color:var(--mod)}
+.practice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.practice-note{margin-top:18px;color:var(--muted);font-size:.9375rem}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-card{padding:20px}}
+
+</style>
 </head>
 <body class="m-wf">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -440,6 +450,11 @@ main:focus{outline:none}
 </section>
 
 <section id="app" class="chapter tight" aria-live="polite"><div class="wrap" id="view"></div></section>
+
+<section id="student-practice" class="chapter"><div class="wrap">
+<header class="ch-head"><div><h2>讓流程方法產生可檢查的成果</h2><p>選好方法後，用同一個案例練習；先寫清楚任務與驗收，再看實際產物，避免只比較角色數或畫面熱鬧程度。</p></div></header>
+<div class="practice-grid"><article class="practice-card"><span class="practice-tag">協作比較</span><h3>WorkshopFlow</h3><p>同一份產品需求分開跑三種協作方式，保留執行紀錄和驗收結果。</p><a class="btn" href="labs.html#workshopflow">開始協作專題</a></article><article class="practice-card"><span class="practice-tag">證據交接</span><h3>研發證據與 PRD</h3><p>從可重現實驗出發，整理數據、需求缺口與變更影響，將承諾留給人決策。</p><a class="btn" href="labs.html#prd">開始證據工作坊</a></article><article class="practice-card"><span class="practice-tag">程式理解</span><h3>Graphify</h3><p>先看公開範例怎麼建立與閱讀圖譜，再依手冊接入真實工具。</p><a class="btn" href="labs.html#graphify">開始圖譜實作</a></article></div></div></section>
+
 </main>
 
 <footer>
@@ -448,7 +463,7 @@ main:focus{outline:none}
     <ul id="srcList"></ul>
     <p>階段、指令與產出物依各方法的原始 repo 與官方文件整理（2026 年 11 月）；終端機畫面為示意。這些專案更新很快，安裝方式與指令名稱請以原 repo 為準。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html" aria-current="page">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html" aria-current="page">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {

@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>學生實作與下載｜Kevin 的 Claude Code 互動學院</title><!--cc-meta-->
+<meta name="description" content="五個課堂問題、兩個延伸實作與三個專題：下載學生範例、找到資料夾、複製 Claude Code prompt，依驗收條件完成練習。">
+<link rel="canonical" href="https://kevin801221.github.io/claude-code-academy/labs.html">
+<meta property="og:url" content="https://kevin801221.github.io/claude-code-academy/labs.html">
+<meta property="og:title" content="學生實作與下載｜Kevin 的 Claude Code 互動學院">
+<meta property="og:description" content="五個課堂問題、兩個延伸實作與三個專題：下載學生範例、找到資料夾、複製 Claude Code prompt，依驗收條件完成練習。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin 的 Claude Code 互動學院">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://kevin801221.github.io/claude-code-academy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kevin 的 Claude Code 互動學院">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kevin801221.github.io/claude-code-academy/og.png">
+<meta name="theme-color" content="#c65f3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9734e'/%3E%3Cstop offset='1' stop-color='%237c4ddb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='800' fill='white' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<!--/cc-meta-->
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f3eee6; --text:#1d1915; --muted:#6b635a; --border:#e6ded2;
+  --accent:#c65f3c; --accent-2:#e8916a; --accent-soft:#fbe8de;
+  --green:#1f8456; --green-soft:#dbf1e5;
+  --blue:#2c6bc4; --blue-soft:#e0eafa;
+  --purple:#7646d6; --purple-soft:#ece4fc;
+  --red:#c2364a; --red-soft:#fbe0e4;
+  --yellow:#c9922a;
+  --term-bg:#1b1815; --term-text:#efe9e0; --term-muted:#9a9187;
+  --shadow:0 1px 2px rgba(40,30,20,.05),0 8px 24px rgba(40,30,20,.07);
+  --mod:var(--accent); --mod-soft:var(--accent-soft); --mod-2:var(--purple);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13110f; --surface:#1c1916; --surface-2:#262220; --text:#efe9e0; --muted:#a59c91; --border:#37302a;
+    --accent:#e8845c; --accent-2:#f2a581; --accent-soft:#3a251b;
+    --green:#4cc38a; --green-soft:#16302a; --blue:#6ea4f0; --blue-soft:#182a44;
+    --purple:#ab8cf6; --purple-soft:#2a2142; --red:#f06b7d; --red-soft:#3d1c22; --yellow:#e0b252;
+    --term-bg:#0c0b0a; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13110f; --surface:#1c1916; --surface-2:#262220; --text:#efe9e0; --muted:#a59c91; --border:#37302a;
+  --accent:#e8845c; --accent-2:#f2a581; --accent-soft:#3a251b;
+  --green:#4cc38a; --green-soft:#16302a; --blue:#6ea4f0; --blue-soft:#182a44;
+  --purple:#ab8cf6; --purple-soft:#2a2142; --red:#f06b7d; --red-soft:#3d1c22; --yellow:#e0b252;
+  --term-bg:#0c0b0a; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+body.m-teams{--mod:var(--blue);--mod-soft:var(--blue-soft);--mod-2:var(--purple)}
+body.m-goal{--mod:var(--green);--mod-soft:var(--green-soft);--mod-2:var(--blue)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+main{overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:55;background:var(--bg)}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+p{margin:0 0 1em}
+a{color:var(--mod)}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:.05em .4em;border-radius:6px;word-break:break-word}
+.c-accent{--c:var(--accent);--c-soft:var(--accent-soft)}
+.c-green{--c:var(--green);--c-soft:var(--green-soft)}
+.c-blue{--c:var(--blue);--c-soft:var(--blue-soft)}
+.c-purple{--c:var(--purple);--c-soft:var(--purple-soft)}
+.c-red{--c:var(--red);--c-soft:var(--red-soft)}
+.hint{font-weight:400;font-size:12.5px;color:var(--muted)}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mod),var(--mod-2))}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap;flex:none}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;display:grid;place-items:center;font:800 11.5px var(--mono)}
+.crumb{flex:none;color:var(--mod);font-weight:700;font-size:14px;white-space:nowrap}
+.chapters{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chapters::-webkit-scrollbar{display:none}
+.chapters a{flex:none;padding:5px 11px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:color .2s,background .2s}
+.chapters a:hover{color:var(--text);background:var(--surface-2)}
+.chapters a.on{color:var(--mod);background:var(--mod-soft);font-weight:600}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+@media (max-width:760px){.brand-text{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 15px/1.2 var(--sans);cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--mod);border-color:var(--mod);color:#fff}
+.btn.small{padding:6px 13px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mod);outline-offset:2px}
+
+/* hero */
+.hero{padding:68px 0 64px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--border) 1.2px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 72% 40%,#000 15%,transparent 68%);mask-image:radial-gradient(ellipse at 72% 40%,#000 15%,transparent 68%);animation:drift 40s linear infinite;pointer-events:none}
+@keyframes drift{to{background-position:220px 110px}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.eyebrow{display:inline-block;font:700 12.5px var(--sans);letter-spacing:.06em;color:var(--mod);background:var(--mod-soft);padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.6vw,60px);letter-spacing:-.02em;margin-bottom:18px}
+.grad{background:linear-gradient(90deg,var(--mod),var(--mod-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:32em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* chapters */
+.chapter{padding:84px 0;border-top:1px solid var(--border)}
+.ch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:34px}
+.ch-num{font:800 14px var(--mono);color:var(--mod);background:var(--mod-soft);padding:6px 10px;border-radius:10px;flex:none;margin-top:5px}
+.ch-head h2{font-size:clamp(25px,3.4vw,36px);letter-spacing:-.01em}
+.ch-head p{margin:.45em 0 0;color:var(--muted);max-width:46em}
+.js .reveal{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.js .reveal:not(.in){transform:translateY(14px)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.panel-title{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-weight:700;font-size:14px;margin-bottom:10px}
+.sub-h{font-size:20px;margin:0 0 12px}
+.callout{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:14px;background:var(--c-soft,var(--mod-soft));border:1px solid var(--c,var(--mod));font-size:15px;margin-top:18px}
+.callout b{color:var(--c,var(--mod))}
+.callout a{color:var(--c,var(--mod));font-weight:700}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border)}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 14px var(--sans);padding:8px 14px;border-radius:9px;cursor:pointer;transition:.2s}
+.seg button.on{background:var(--surface);color:var(--mod);box-shadow:var(--shadow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);font:600 13px var(--sans);padding:5px 12px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip-btn.on{border-color:var(--c,var(--mod));color:var(--c,var(--mod));background:var(--c-soft,var(--mod-soft))}
+.empty{color:var(--muted);font-size:13px;border:1px dashed var(--border);border-radius:10px;padding:22px 12px;text-align:center}
+
+/* terminal */
+.term{background:var(--term-bg);border-radius:14px;overflow:hidden;font:13px/1.75 var(--mono);color:var(--term-text);min-width:0}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.05)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:8px;color:var(--term-muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term-body{padding:14px 16px 16px}
+.tl{white-space:pre-wrap;word-break:break-word}
+.tl .ps{color:#f2a581}
+.tl.ok{color:#7ee2a8}.tl.warn{color:#f5c26b}.tl.muted{color:var(--term-muted)}.tl.info{color:#8ab8ff}.tl.bad{color:#ff8a98}.tl.hl{color:#d3b8ff}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--term-text);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+.hero .term{box-shadow:0 24px 60px rgba(20,10,0,.28);transform:rotate(-.6deg);animation:float 7s ease-in-out infinite}
+.hero .term .term-body{min-height:260px;font-size:13.5px}
+
+/* code block */
+.code{border-radius:12px;overflow:hidden;background:var(--term-bg);color:var(--term-text);margin:12px 0}
+.code-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;background:rgba(255,255,255,.06);font:12px var(--mono);color:var(--term-muted)}
+.copy{border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--term-text);font:600 12px var(--sans);padding:3px 10px;border-radius:7px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.1)}
+.code pre{margin:0;padding:12px 16px 14px;font:13.5px/1.8 var(--mono);white-space:pre-wrap;word-break:break-word}
+.code .cm{color:var(--term-muted)}
+.code .ps{color:#f2a581}
+
+/* quiz */
+.quiz{max-width:780px;margin:0 auto;padding:26px}
+.q-anim{animation:slideIn .45s cubic-bezier(.2,.7,.2,1)}
+.q-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:13.5px;color:var(--muted)}
+.q-dots{display:flex;gap:6px}
+.q-dots i{width:10px;height:10px;border-radius:50%;background:var(--border);transition:.3s}
+.q-dots i.ok{background:var(--green)}.q-dots i.no{background:var(--red)}
+.q-dots i.cur{outline:2px solid var(--mod);outline-offset:2px}
+.q-text{font-size:clamp(18px,2.2vw,21px);font-weight:700;margin:0 0 18px;line-height:1.55}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{text-align:left;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);cursor:pointer;display:flex;gap:12px;align-items:center;transition:transform .2s,border-color .2s,background .2s}
+.q-opt .k{font:700 13px var(--mono);width:28px;height:28px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;flex:none;transition:.2s}
+.q-opt:hover:not(:disabled){border-color:var(--mod);transform:translateX(4px)}
+.q-opt.correct{border-color:var(--green);background:var(--green-soft)}
+.q-opt.correct .k{background:var(--green);color:#fff}
+.q-opt.wrong{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
+.q-opt.wrong .k{background:var(--red);color:#fff}
+.q-opt:disabled{cursor:default}
+.q-exp{margin-top:14px;padding:12px 16px;border-radius:12px;background:var(--surface-2);font-size:14.5px;display:none}
+.q-exp.show{display:block;animation:popIn .35s}
+.q-next{margin-top:16px}
+.q-result{text-align:center;padding:10px 0}
+.ring{width:150px;height:150px;margin:0 auto 10px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+.ring .bg{stroke:var(--surface-2)}
+.ring .fg{stroke:var(--mod);stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;font:800 32px var(--sans)}
+.q-result h3{font-size:22px;margin:8px 0}
+.q-result p{color:var(--muted)}
+.q-result .row-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+
+/* module nav */
+.mod-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.mod-nav a{display:block;padding:18px 20px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;transition:.2s}
+.mod-nav a:hover{border-color:var(--mod);transform:translateY(-2px);box-shadow:var(--shadow)}
+.mod-nav small{display:block;color:var(--muted);font-size:13px}
+.mod-nav b{font-size:17px}
+.mod-nav .next{text-align:right}
+
+footer{padding:56px 0 70px;border-top:1px solid var(--border);color:var(--muted);font-size:14.5px}
+footer h3{color:var(--text);font-size:17px;margin:0 0 10px}
+footer ul{padding-left:20px;margin:0 0 18px}
+footer li{margin:4px 0}
+.confetti{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:100}
+
+@keyframes popIn{from{opacity:0;transform:translateY(5px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes bump{40%{transform:scale(1.13)}}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes chipIn{from{opacity:0;transform:scale(.85)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(18px)}}
+@keyframes float{50%{transform:rotate(-.6deg) translateY(-8px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--c-soft,var(--mod-soft))}}
+
+@media (max-width:900px){
+  .hero-grid,.grid-2{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+}
+@media (max-width:600px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .chapter{padding:60px 0}
+  .hero{padding:44px 0 48px}
+  .panel-card,.quiz{padding:16px}
+  .ch-head{gap:12px}
+  .mod-nav{grid-template-columns:1fr}
+  .crumb{font-size:13px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+
+.const{width:100%;max-width:470px;margin:0 auto;display:block;overflow:visible}
+.const .orbit{fill:none;stroke:var(--border);stroke-width:1.5;stroke-dasharray:4 8;transform-origin:210px 190px;animation:spin 60s linear infinite}
+.const .flow{stroke:var(--c);stroke-width:2.5;stroke-dasharray:6 8;animation:dash 1.2s linear infinite;opacity:.75}
+@keyframes dash{to{stroke-dashoffset:-28}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.const .core-t{fill:#fff;font:800 15px var(--sans);text-anchor:middle}
+.const .core-s{fill:#fff;fill-opacity:.8;font:600 11px var(--sans);text-anchor:middle}
+.const .nd .b{fill:var(--surface);stroke:var(--c);stroke-width:3;transition:fill .25s,stroke-width .25s}
+.const .nd .ring{fill:none;stroke:var(--c);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}
+.const a:nth-of-type(2) .ring{animation-delay:1s}.const a:nth-of-type(3) .ring{animation-delay:2s}
+@keyframes ring{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
+.const .nd text{fill:var(--text);font:800 14px var(--sans);text-anchor:middle}
+.const .nd text.n{fill:var(--c);font:800 11px var(--mono)}
+.const a{cursor:pointer;outline:none}
+.const a:hover .b,.const a:focus-visible .b{fill:var(--c-soft);stroke-width:5}
+.overall{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);width:fit-content;max-width:100%;font-size:14.5px}
+.mini-ring{width:46px;height:46px;flex:none}
+.mini-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mini-ring circle{fill:none;stroke-width:5}
+.mini-ring .bg{stroke:var(--surface-2)}
+.mini-ring .fg{stroke:var(--green);stroke-linecap:round;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)}
+
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mod-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 22px 22px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;overflow:hidden}
+.mod-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.mod-card:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 16px 36px rgba(0,0,0,.12)}
+.mods.in .mod-card{animation:popUp .6s cubic-bezier(.2,.8,.3,1.2) backwards;animation-delay:calc(var(--i) * 130ms)}
+@keyframes popUp{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.mod-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mod-num{font:800 13px var(--mono);color:var(--c)}
+.mod-status{font:700 12px var(--sans);padding:2px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
+.mod-status.done{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.mod-ic{width:54px;height:54px;border-radius:15px;background:var(--c-soft);color:var(--c);display:grid;place-items:center}
+.mod-ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.mod-card:hover .mod-ic svg{transform:scale(1.12) rotate(-6deg)}
+.mod-card h3{font-size:21px}
+.mod-card p{margin:0;color:var(--muted);font-size:14.5px}
+.mod-tags{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.mod-tags li{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--c-soft);color:var(--c);font-weight:600}
+.mod-go{margin-top:auto;font-weight:800;color:var(--c);transition:letter-spacing .2s}
+.mod-card:hover .mod-go{letter-spacing:.04em}
+
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.path::before{content:"";position:absolute;left:16.6%;right:16.6%;top:26px;height:3px;background:linear-gradient(90deg,var(--accent),var(--blue),var(--green));border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.path.in::before{transform:scaleX(1)}
+.pstep{text-align:center;position:relative}
+.pdot{width:54px;height:54px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:var(--surface);border:3px solid var(--c);color:var(--c);font:800 16px var(--mono);position:relative;z-index:1}
+.path.in .pdot{animation:bump .5s backwards;animation-delay:calc(var(--i) * 450ms + .2s)}
+.pstep b{display:block;font-size:17px;margin-bottom:4px}
+.pstep p{color:var(--muted);font-size:14.5px;margin:0 auto;max-width:22em}
+.pstep .lv{display:inline-block;font:700 11.5px var(--sans);padding:1px 8px;border-radius:6px;background:var(--c-soft);color:var(--c);margin-bottom:6px}
+
+.gl-bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+.gl-search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+.gl-search:focus-within{border-color:var(--mod)}
+.gl-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:15px var(--sans);outline:none}
+.gl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.term-card{padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);border-left:4px solid var(--c);animation:popIn .35s backwards;animation-delay:calc(var(--i) * 25ms);display:flex;flex-direction:column}
+.term-card h3,.term-card h4{font:700 15px var(--mono);margin-bottom:4px;word-break:break-word}
+.term-card p{margin:0 0 8px;font-size:14px;color:var(--muted);flex:1}
+.term-card a{font-size:12.5px;font-weight:700;color:var(--c);text-decoration:none}
+.gl-count{font-size:13px;color:var(--muted)}
+
+.halls{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.wf-art::before{content:"";position:absolute;left:14%;right:14%;top:74px;height:3px;background:var(--c);opacity:.35;border-radius:3px}
+.wf-art i{position:absolute;top:60px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:var(--surface);border:3px solid var(--c)}
+.wf-art i:nth-child(1){left:14%}.wf-art i:nth-child(2){left:38%}.wf-art i:nth-child(3){left:62%}.wf-art i:nth-child(4){left:86%}
+.wf-art b{position:absolute;top:36px;left:14%;width:0;height:0;margin-left:-8px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid var(--c);animation:hop 4s steps(1) infinite}
+@keyframes hop{0%{left:14%}25%{left:38%}50%{left:62%}75%{left:86%}}
+.hall{display:flex;flex-direction:column;border-radius:22px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
+.hall:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.hall-art{height:150px;position:relative;background:linear-gradient(135deg,var(--c-soft),var(--surface-2));overflow:hidden}
+.hall-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hall-body h3{font-size:21px;text-wrap:balance}
+.hall-body p{margin:0;color:var(--muted);font-size:14.5px}
+.hall-body .btn{align-self:flex-start;margin-top:auto;background:var(--c);border-color:var(--c)}
+.hall .mod-num{font:800 13px var(--mono);color:var(--c)}
+.tips-art span{position:absolute;left:50%;top:50%;width:150px;height:92px;margin:-46px 0 0 -75px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);transform-origin:50% 130%;animation:fan 4.5s ease-in-out infinite}
+.tips-art span::before{content:"";position:absolute;left:14px;right:34px;top:16px;height:8px;border-radius:4px;background:var(--c);opacity:.7}
+.tips-art span::after{content:"";position:absolute;left:14px;right:20px;top:36px;height:6px;border-radius:4px;background:var(--border);box-shadow:0 14px 0 var(--border),0 28px 0 var(--border)}
+.tips-art span:nth-child(1){--r:-16deg}
+.tips-art span:nth-child(2){--r:0deg}
+.tips-art span:nth-child(3){--r:16deg}
+@keyframes fan{0%,100%{transform:rotate(0)}40%,75%{transform:rotate(var(--r))}}
+.demo-art::before{content:"";position:absolute;left:18%;right:18%;top:74px;border-top:2px dashed var(--c);opacity:.5}
+.demo-art i{position:absolute;top:56px;width:64px;height:38px;border-radius:10px;background:var(--surface);border:2px solid var(--c)}
+.demo-art i:nth-child(1){left:calc(18% - 32px)}
+.demo-art i:nth-child(2){left:calc(50% - 32px)}
+.demo-art i:nth-child(3){left:calc(82% - 32px)}
+.demo-art b{position:absolute;top:69px;left:18%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);animation:travel 2.6s ease-in-out infinite;z-index:1}
+@keyframes travel{0%{left:18%}50%{left:50%}100%{left:82%}}
+@media (max-width:800px){.halls{grid-template-columns:1fr}}
+
+.dash{gap:16px}
+.dash .mini-ring{width:66px;height:66px;position:relative}
+.dash .pct{position:absolute;inset:0;display:grid;place-items:center;font:800 14px var(--sans);font-variant-numeric:tabular-nums}
+.dash-b b{font-size:14.5px}
+.dash-b ul{list-style:none;padding:0;margin:4px 0 2px;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13.5px;color:var(--muted)}
+.dash-b em{font-style:normal;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;margin-left:2px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lvl{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:18px;background:color-mix(in srgb,var(--c-soft) 55%,transparent);border:1px solid var(--border);position:relative}
+.lvl::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;font-size:12px;color:var(--muted);z-index:1}
+.lvl:last-child::after{display:none}
+.lv-tag{align-self:flex-start;font:800 12px var(--sans);letter-spacing:.08em;padding:3px 12px;border-radius:999px;background:var(--c);color:#fff}
+.stop{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
+.stop:hover{transform:translateX(3px);border-color:var(--c)}
+.stop i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 13px var(--mono);flex:none}
+.stop b{display:block;font-size:15px;line-height:1.4}
+.stop span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.road.in .lvl{animation:popUp .6s cubic-bezier(.2,.8,.3,1.2) backwards}
+.road.in .lvl:nth-child(2){animation-delay:.15s}
+.road.in .lvl:nth-child(3){animation-delay:.3s}
+@media (max-width:860px){.road{grid-template-columns:1fr}.lvl::after{content:"↓";right:50%;top:auto;bottom:-19px;transform:translateX(50%)}}
+@media (max-width:900px){.mods{grid-template-columns:1fr}}
+@media (max-width:800px){
+  .path{grid-template-columns:1fr}
+  .path::before{left:25px;right:auto;top:26px;bottom:26px;width:3px;height:auto;background:linear-gradient(180deg,var(--accent),var(--blue),var(--green));transform:scaleY(0);transform-origin:top}
+  .path.in::before{transform:scaleY(1)}
+  .pstep{display:grid;grid-template-columns:54px 1fr;gap:14px;text-align:left}
+  .pdot{margin:0}
+  .pstep p{margin:0}
+}
+/*cc-idx-v5*/
+.daily{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:var(--surface);max-width:560px;box-shadow:var(--shadow)}
+.daily[hidden]{display:none}
+.daily.pop{animation:popIn .35s}
+.dl-ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font:800 14px var(--sans);flex:none}
+.dl-b{min-width:0}
+.dl-k{display:block;font:700 12px var(--sans);color:var(--accent);letter-spacing:.03em}
+.dl-t{display:block;font-weight:700;font-size:16px;line-height:1.4;color:var(--text);text-decoration:none;margin:2px 0 3px}
+.dl-t:hover{color:var(--accent)}
+.dl-b p{margin:0;font-size:13.5px;color:var(--muted)}
+.dl-a{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stop{position:relative}
+.stop.done{background:color-mix(in srgb,var(--green-soft) 60%,var(--surface))}
+.stop.done i{background:var(--green)}
+.stop.next{border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 24%,transparent)}
+.stop.next::after{content:"下一站";position:absolute;top:-10px;right:12px;font:700 11px/1.75 var(--sans);padding:0 9px;border-radius:999px;background:var(--c);color:#fff;box-shadow:var(--shadow)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stop.next::after{color:#16120f}}
+:root[data-theme="dark"] .stop.next::after{color:#16120f}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.about-card{padding:24px;border-radius:20px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
+.about-card h3{font-size:19px;margin-bottom:10px}
+.about-card p{margin:0;font-size:14.5px}
+.about-note{color:var(--muted)}
+.about-stats{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.about-stats li{padding:10px 12px;border-radius:12px;background:var(--surface-2);font-size:13px;color:var(--muted)}
+.about-stats b{display:block;font-size:22px;line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums}
+.changelog{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+.changelog li{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:14px;line-height:1.65}
+.changelog time{font:700 12.5px/1.9 var(--mono);color:var(--muted)}
+.changelog b{display:inline-block;margin-right:8px;padding:0 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;line-height:1.8}
+@media (max-width:860px){.about-grid{grid-template-columns:1fr}}
+@media (max-width:520px){.about-stats{grid-template-columns:repeat(2,1fr)}.changelog li{grid-template-columns:1fr;gap:2px}}
+/*/cc-idx-v5*//*cc-site-css*/
+.ccp-ov{position:fixed;inset:0;z-index:300;background:rgba(12,10,8,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 9vh) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.ccp-ov[hidden]{display:none}
+.ccp{width:min(680px,100%);max-height:min(74vh,660px);display:flex;flex-direction:column;border-radius:18px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;animation:ccpIn .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes ccpIn{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.ccp-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);color:var(--muted)}
+.ccp-top svg{width:18px;height:18px;flex:none}
+.ccp-top input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:16px var(--sans);outline:none}
+.ccp-top input::-webkit-search-cancel-button{display:none}
+.ccp kbd{font:600 11px var(--mono);padding:2px 6px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--surface-2);white-space:nowrap}
+.ccp-list{overflow-y:auto;padding:6px 8px 10px;overscroll-behavior:contain}
+.ccp-g{font:700 11.5px var(--sans);color:var(--muted);letter-spacing:.06em;padding:12px 10px 4px}
+.ccp-i{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--text);text-decoration:none}
+.ccp-i.on{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--c,var(--accent))}
+.ccp-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 12px var(--sans);background:var(--c-soft,var(--surface-2));color:var(--c,var(--muted));flex:none}
+.ccp-i .tx{min-width:0;flex:1}
+.ccp-i b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.ccp-i small{display:block;font-size:12px;color:var(--muted);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccp-i mark{background:color-mix(in srgb,var(--c,var(--accent)) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.ccp-empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:14px}
+.ccp-foot{display:flex;gap:14px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.cc-credit{font-size:13px;color:var(--muted);border-top:1px solid var(--border);margin:22px 0 0;padding-top:16px}
+.cc-credit a{color:inherit}
+.cc-foot-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--border);font-size:14px}
+.cc-foot-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.cc-foot-nav a:hover{color:var(--text);text-decoration:underline}
+.cc-foot-nav a[aria-current="page"]{color:var(--text)}
+.cc-foot-nav + .cc-credit{border-top:0;margin-top:10px;padding-top:0}
+@media (max-width:600px){.ccp-foot .ccp-k{display:none}.ccp-ov{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.ccp{max-height:calc(100vh - 40px)}}
+/* a11y: skip link */
+.skip{position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:-80px;z-index:400;padding:10px 16px;border-radius:10px;background:var(--text);color:var(--bg);font:700 14px var(--sans);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:top .2s}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px);outline:2px solid var(--accent);outline-offset:2px}
+main:focus{outline:none}
+/* a11y: light-mode contrast (WCAG AA 4.5:1 for text on bg, soft tints and white) */
+:root{--accent:#a64f32;--green:#1c784e;--blue:#2a66bc;--red:#ba3347}
+/* a11y: dark mode uses dark text on light-colored fills */
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) :is(.avatar,.brand-mark,.btn.primary,.chip-tag,.cwd,.cwd-badge,.dots button.on,.ghost,.lv-tag,.mission .box,.msg.you,.node .bdg,.pick-row .opts button.right,.q-opt.correct .k,.q-opt.wrong .k,.read-btn:not(:disabled):hover,.rnode.done .rn-n,.sg-head .phase,.sn.on span,.sn.seen span,.step.cur .st-n,.step.done .st-n,.stop i,.task .tb,.tcard.learned .tn){color:#16120f}
+}
+:root[data-theme="dark"] :is(.avatar,.brand-mark,.btn.primary,.chip-tag,.cwd,.cwd-badge,.dots button.on,.ghost,.lv-tag,.mission .box,.msg.you,.node .bdg,.pick-row .opts button.right,.q-opt.correct .k,.q-opt.wrong .k,.read-btn:not(:disabled):hover,.rnode.done .rn-n,.sg-head .phase,.sn.on span,.sn.seen span,.step.cur .st-n,.step.done .st-n,.stop i,.task .tb,.tcard.learned .tn){color:#16120f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node.blk::after,:root:not([data-theme="light"]) .node.okk::after,:root:not([data-theme="light"]) .steps-mini li::before{color:#16120f}}
+:root[data-theme="dark"] .node.blk::after,:root[data-theme="dark"] .node.okk::after,:root[data-theme="dark"] .steps-mini li::before{color:#16120f}
+/*/cc-site-css*/
+/* Student practice entry points */
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.practice-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface);min-width:0}
+.practice-card h3{font-size:1.2rem}.practice-card p{color:var(--muted);margin:0;flex:1}
+.practice-tag{font-size:.875rem;font-weight:700;color:var(--mod)}
+.practice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.practice-note{margin-top:18px;color:var(--muted);font-size:.9375rem}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-card{padding:20px}}
+
+
+/* Student labs: reuse the academy palette and keep instructions available without JavaScript. */
+.lab-page .eyebrow{font-size:14px}
+.lab-page .chapter{padding:64px 0}
+.lab-page .lab-lead{max-width:42em}
+.lab-page .lab-hero{max-width:820px;position:relative}
+.lab-page .lab-hero h1{max-width:17em}
+.lab-intro{font-size:16px;color:var(--muted);max-width:48em}
+.lab-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:32px 0 0;padding:0;list-style:none}
+.lab-flow li{padding:17px 18px;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.lab-flow strong{display:block;font-size:16px;color:var(--text)}
+.lab-flow span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+.lab-downloads{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.lab-panel{border:1px solid var(--border);border-radius:20px;padding:26px;background:var(--surface);min-width:0}
+.lab-panel h3{font-size:23px;margin:6px 0 12px}
+.lab-panel p{color:var(--muted)}
+.lab-label{font-size:14px;font-weight:700;color:var(--mod)}
+.lab-label.project{color:var(--purple)}
+.lab-panel .btn{font-size:15px;margin-top:8px}
+.lab-notice{margin:24px 0 0;padding:17px 20px;border-left:3px solid var(--mod);background:var(--mod-soft);border-radius:0 12px 12px 0;font-size:16px}
+.lab-notice p:last-child{margin-bottom:0}
+.lab-searchbar{display:flex;gap:18px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:20px}
+.lab-search{display:grid;gap:6px;flex:1;max-width:460px;font-size:14px;font-weight:600}
+.lab-search input{width:100%;font:400 16px/1.5 var(--sans);padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text)}
+.lab-filter{display:flex;gap:8px;flex-wrap:wrap}
+.lab-filter .btn{font-size:14px;min-height:43px}
+.lab-filter .btn[aria-pressed="true"]{color:var(--text);border-color:var(--mod);background:var(--mod-soft);box-shadow:inset 0 0 0 1px var(--mod)}
+.lab-count{font-size:14px;color:var(--muted);margin-bottom:20px}
+.lab-list{display:grid;gap:16px}
+.lab-case{scroll-margin-top:80px;border:1px solid var(--border);border-radius:18px;background:var(--surface);overflow:clip}
+.lab-case[open]{border-color:var(--mod);box-shadow:var(--shadow)}
+.lab-case:target{outline:2px solid var(--mod);outline-offset:4px}
+.lab-case>summary{list-style:none;padding:24px 26px;cursor:pointer;display:flex;gap:20px;align-items:center;justify-content:space-between;min-width:0}
+.lab-case>summary::-webkit-details-marker{display:none}
+.lab-case>summary::after{content:'＋';font-size:23px;color:var(--mod);flex:none}
+.lab-case[open]>summary::after{content:'−'}
+.lab-case summary:focus-visible{outline:2px solid var(--mod);outline-offset:-5px;border-radius:18px}
+.lab-case .lab-title{display:block;font-size:21px;font-weight:700;margin:6px 0 9px;line-height:1.45}
+.lab-summary{display:block;color:var(--muted);font-size:16px;line-height:1.65;max-width:56em}
+.lab-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;line-height:1.5}
+.lab-meta .lab-kind{color:var(--mod);font-weight:700}
+.lab-tag{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);padding:2px 8px;border-radius:999px;font-size:13px}
+.lab-case-body{border-top:1px solid var(--border);padding:26px}
+.lab-case-body h4{font-size:17px;margin:0 0 10px}
+.lab-case-body p{margin:0 0 12px}
+.lab-source{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-bottom:22px}
+.lab-source a{font-weight:650;font-size:15px;text-underline-offset:3px}
+.lab-source a:last-child{color:var(--muted);font-weight:400}
+.lab-paths{display:grid;grid-template-columns:135px 1fr;gap:10px 16px;margin:0 0 22px;padding:18px 20px;background:var(--surface-2);border-radius:12px;font-size:15px}
+.lab-paths dt{font-weight:650}
+.lab-paths dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.lab-paths code{background:var(--surface);font-size:14px}
+.lab-prereqs{margin-bottom:24px}
+.lab-prereqs ul{margin:0;padding-left:22px;color:var(--muted)}
+.lab-steps{margin:0;padding-left:25px}
+.lab-steps>li{padding-left:8px;margin-bottom:25px;min-width:0}
+.lab-steps>li::marker{font-weight:700;color:var(--mod)}
+.lab-step-title{font-weight:700;display:block;margin-bottom:8px}
+.lab-step-body{color:var(--muted)}
+.lab-code{margin:14px 0 0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--term-bg);color:var(--term-text)}
+.lab-code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid #ffffff24;font-size:14px;color:var(--term-text)}
+.lab-code button{font:600 14px/1.4 var(--sans);padding:6px 12px;border:1px solid #ffffff50;border-radius:7px;background:transparent;color:var(--term-text);cursor:pointer;flex:none}
+.lab-code button:hover{background:#ffffff15}
+.lab-code pre{padding:16px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 var(--mono);tab-size:2}
+.lab-code pre code{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;word-break:normal}
+.lab-prompt{margin-top:24px}
+.lab-prompt .lab-code{background:var(--surface-2);color:var(--text)}
+.lab-prompt .lab-code-head{color:var(--text);border-color:var(--border)}
+.lab-prompt .lab-code button{color:var(--text);border-color:var(--border);background:var(--surface)}
+.lab-prompt .lab-code pre{font:16px/1.85 var(--sans)}
+.lab-outcome{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.lab-outcome>div{border-radius:12px;padding:18px 20px;background:var(--surface-2)}
+.lab-outcome .lab-success{border-left:3px solid var(--green)}
+.lab-outcome .lab-limit{border-left:3px solid var(--purple)}
+.lab-outcome p,.lab-outcome ul{font-size:16px;margin:0}
+.lab-outcome ul{padding-left:20px}
+.lab-empty{padding:36px 24px;text-align:center;border:1px dashed var(--border);border-radius:18px}
+.lab-empty p{color:var(--muted)}
+.lab-help{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.lab-help h3{font-size:18px;margin:0 0 10px}
+.lab-help p{font-size:16px;color:var(--muted);margin:0}
+.lab-verified{font-size:14px;color:var(--muted);margin-top:24px}
+.lab-controls[hidden],.lab-copy[hidden],.lab-case[hidden],.lab-empty[hidden]{display:none!important}
+.lab-copy-status{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);max-width:calc(100% - 32px);padding:11px 18px;border-radius:12px;background:var(--text);color:var(--bg);font-size:15px;box-shadow:var(--shadow);z-index:110;pointer-events:none}
+.lab-copy-status:empty{display:none}
+@media(max-width:760px){.lab-downloads,.lab-outcome{grid-template-columns:1fr}.lab-flow{grid-template-columns:1fr 1fr}.lab-help{grid-template-columns:1fr}.lab-page .hero{padding-top:44px}.lab-page .chapter{padding:46px 0}.lab-paths{grid-template-columns:1fr;gap:4px}.lab-paths dd+dt{margin-top:10px}.lab-search{max-width:none;flex-basis:100%}.lab-case>summary{padding:20px}.lab-case-body{padding:20px}.lab-panel{padding:22px}.lab-case h3{font-size:20px}}
+@media(max-width:380px){.lab-flow{gap:8px}.lab-flow li{padding:12px}.lab-case>summary,.lab-case-body{padding:16px}.lab-paths{padding:14px}.lab-code-head{padding:8px 10px}.lab-code pre{padding:12px}.lab-filter{gap:6px}.lab-filter .btn{padding:9px 12px}}
+@media(prefers-reduced-motion:reduce){.lab-page *, .lab-page *::before{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style>
+</head>
+<body class="lab-page">
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CC</span><span class="brand-text">Kevin 的 Claude Code 互動學院</span></a>
+    <nav class="chapters" id="chapterNav" aria-label="學生實作導覽"><a href="#download">取得範例</a><a href="#cases">選擇實作</a><a href="#help">開始前確認</a><a href="index.html">學院首頁</a></nav>
+    <button class="icon-btn" id="ccSearchBtn" aria-label="搜尋全站（⌘K）" title="搜尋全站（⌘K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="icon-btn" id="themeBtn" aria-label="切換深色／淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="hero"><div class="wrap"><div class="lab-hero">
+<span class="eyebrow">課堂延伸 · 學生實作</span>
+<h1>看懂之後，<br><span class="grad">把它跑起來。</span></h1>
+<p class="lead lab-lead">從上課問過的問題開始：找到範例資料夾、讀操作手冊，把任務貼給 Claude Code，再檢查實際產物。</p>
+<div class="hero-cta"><a class="btn primary" href="#cases">選一個案例開始</a><a class="btn" href="#download">下載與準備</a></div>
+<p class="lab-intro">5 個課堂問題 · 2 個延伸實作 · 3 個專題練習<br>這裡提供操作步驟；指令與 prompt 請在你的電腦、終端機和 Claude Code 執行。</p>
+</div><ol class="lab-flow" aria-label="實作順序"><li><strong>取得程式</strong><span>學生 ZIP 或完整 repo</span></li><li><strong>進入資料夾</strong><span>先讀該範例的 README</span></li><li><strong>貼上任務</strong><span>讓 Claude 使用現有工具</span></li><li><strong>檢查產物</strong><span>用證據確認做到了什麼</span></li></ol></div></section>
+<section class="chapter" id="download"><div class="wrap"><header class="ch-head"><div><h2>先把對的範例拿到手</h2><p>完整 repo 可用於全部十個案例；學生 ZIP 集中收錄七個課堂案例。兩種方式的資料夾起點不同。</p></div></header>
+<div class="lab-downloads"><article class="lab-panel"><span class="lab-label">全部 10 個案例</span><h3>完整學生 repo</h3><p>需要 Graphify、WorkshopFlow 或 AgenticRAG 完整專題時，從這裡開始。以下案例的「完整 repo 路徑」都相對於這個根目錄。</p><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="setup-clone" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="setup-clone"><code>git clone https://github.com/kevin801221/claude-course-code.git
+cd claude-course-code</code></pre></div><a class="btn" href="https://github.com/kevin801221/claude-course-code" target="_blank" rel="noopener">查看學生 repo</a></article>
+<article class="lab-panel"><span class="lab-label">5 個問題 ＋ 2 個延伸實作</span><h3>學生 ZIP v2.0.0</h3><p>下載後解壓縮，進入 <code>claude-code-student-kit/</code>。先讀 <code>realtek/README.md</code>，各案例的「學生 ZIP 路徑」都相對於這個目錄。</p><a class="btn primary" href="https://raw.githubusercontent.com/kevin801221/claude-course-code/main/student-kit/dist/claude-code-student-kit-v2.0.0-2026-11-12.zip">下載學生 ZIP（約 12 MB）</a><p style="margin-top:16px">版本檔名：<code>claude-code-student-kit-v2.0.0-2026-11-12.zip</code>。三個完整專題請另外取得上方 repo。</p><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/README.md" target="_blank" rel="noopener">查看七個課堂案例總覽</a></article></div>
+<div class="lab-notice"><p><strong>路徑怎麼換：</strong>每個案例的第一個 <code>cd</code> 都從 <code>claude-course-code/</code> 根目錄執行；接著沿用同一個終端機的工作目錄。換案例時，請另開終端機回到 repo 根目錄。</p><p>如果使用學生 ZIP，從解壓縮的 <code>claude-code-student-kit/</code> 開始，把指令中的 <code>student-kit/</code> 前綴去掉；例如 <code>student-kit/realtek/…</code> 改成 <code>realtek/…</code>。</p></div>
+</div></section>
+<section class="chapter" id="cases"><div class="wrap"><header class="ch-head"><div><h2>選你現在想解決的問題</h2><p>展開案例，就能看到先備條件、操作步驟、可複製的任務與驗收方式。從一個案例開始，完成後再接下一個。</p></div></header>
+<div class="lab-searchbar lab-controls" hidden><label class="lab-search" for="labQuery">找案例或工具<input type="search" id="labQuery" placeholder="例如：Visio、記憶、日報、Graphify" autocomplete="off"></label><div class="lab-filter" role="group" aria-label="案例類型"><button type="button" class="btn" data-lab-filter="all" aria-pressed="true">全部 10</button><button type="button" class="btn" data-lab-filter="questions" aria-pressed="false">課堂問題 5</button><button type="button" class="btn" data-lab-filter="extensions" aria-pressed="false">延伸實作 2</button><button type="button" class="btn" data-lab-filter="projects" aria-pressed="false">專題練習 3</button></div></div>
+<p class="lab-count lab-controls" id="labCount" role="status" aria-live="polite" hidden>顯示 10 / 10 個案例</p>
+<div class="lab-list"><details class="lab-case" id="visio" data-category="questions">
+<summary><span><span class="lab-meta"><span class="lab-kind">課堂問題</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">Q1｜讓 Claude Code 接上 Visio MCP</span><span class="lab-summary">先讓 Claude 從 MCP 得知工具名稱與參數，再讀出現有 .vsdx 的圖形與箭頭。把連線、工具選擇和驗收分開看。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/visio-mcp/STUDENT.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#visio">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/visio-mcp</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/visio-mcp</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>Python 3.11+</li><li>uv；第一次套件同步需要網路</li><li>Claude Code 已安裝並登入；純 MCP 驗證不需要模型帳號</li><li>這條路線不用安裝桌面 Visio</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">進入附有 MCP 設定的資料夾</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/visio-mcp。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="visio-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="visio-cmd-1"><code>cd student-kit/realtek/cases/visio-mcp
+uv sync --locked
+claude</code></pre></div></li><li><span class="lab-step-title">確認 Claude 看得到工具</span><div class="lab-step-body"><p>依 CLI 提示信任專案並允許 visio-lab。在 Claude Code 對話輸入 /mcp，確認 visio-lab 已連線，再貼下方任務。若要從終端機檢查設定，使用 claude mcp get visio-lab。</p></div></li><li><span class="lab-step-title">離開對話，驗證 MCP 回傳值</span><div class="lab-step-body"><p>回到同一個案例資料夾執行。程式真的交換 tools/list 與 tools/call 訊息；這一步不呼叫模型。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="visio-cmd-3" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="visio-cmd-3"><code>uv run --locked python read_starter.py</code></pre></div></li><li><span class="lab-step-title">選做：Windows 邊說邊畫</span><div class="lab-step-body"><p>已安裝 Windows 桌面版 Visio 的同學可另開 Windows 即時畫圖手冊。它使用 GongRzhe 的公開 office-visio-mcp-server，與這個直接讀寫 .vsdx 的 visio-lab 是兩條不同路線。</p></div><p style="margin-top:12px"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/visio-windows-live/README.md" target="_blank" rel="noopener">打開這一步的完整手冊</a></p></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">依上方步驟進入案例目錄，在 Claude Code 貼入這段任務；終端機指令與對話 prompt 請分開使用。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="visio-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="visio-prompt"><code>請用 visio-lab 讀取 fixtures/starter.vsdx。列出頁面名稱、每個圖形的 ID 和文字，再列出每條箭頭的起點 ID 與終點 ID。只讀取檔案；若 MCP 沒有連線，請回報目前狀態，不要用猜測代替工具結果。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>頁面名稱：申請流程。</li><li>圖形 1 填寫申請、2 送出申請、3 完成登記。</li><li>連接器 4：1→2；連接器 5：2→3。</li><li>read_starter.py 列出 inspect_flowchart 的必要參數 path。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>讀取 .vsdx 不等於即時控制桌面 Visio。Windows 即時畫圖需桌面 Visio 授權與 COM 環境。</li><li>可先完成套件同步後離線驗證 MCP；Claude 對話仍需可用登入與連線。</li></ul></div></div>
+</div></details><details class="lab-case" id="reports" data-category="questions">
+<summary><span><span class="lab-meta"><span class="lab-kind">課堂問題</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">Q2｜同一份紀錄，產出個人與主管日週報</span><span class="lab-summary">用兩位虛構成員、兩天工作紀錄，讓個人報表依偏好排序，主管報表跨成員彙整；每一項都能追回證據。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/claude-mem/Q2.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#reports">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/claude-mem</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/claude-mem</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>Python 3.9+；離線步驟只用標準函式庫</li><li>Claude Code 僅用於選做的證據解讀或正式報表流程</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">存入共同工作紀錄</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/claude-mem。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="reports-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="reports-cmd-1"><code>cd student-kit/realtek/cases/claude-mem
+python3 classroom.py save</code></pre></div></li><li><span class="lab-step-title">產出不同讀者的報表</span><div class="lab-step-body"><p>比較 practice/reports/members/eng/ 和 members/pm/。工程師優先看完成，PM 優先看待查；主管報表位於 practice/reports/team/。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="reports-cmd-2" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="reports-cmd-2"><code>python3 classroom.py reports</code></pre></div></li><li><span class="lab-step-title">沿來源查回去</span><div class="lab-step-body"><p>從工程師 2026-11-17 日報找到 TEST-12，對照 fixtures/evidence.md。再比較 team/weekly/2026-W47.md 和 expected/team-weekly.md。</p></div></li><li><span class="lab-step-title">驗收保存與報表數量</span><div class="lab-step-body"><p>應能跨程序找回 4 筆紀錄，並產生 8 份報表。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="reports-cmd-4" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="reports-cmd-4"><code>python3 selfcheck.py</code></pre></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">依上方步驟進入案例目錄，在 Claude Code 貼入這段任務；終端機指令與對話 prompt 請分開使用。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="reports-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="reports-prompt"><code>請先讀 Q2.md 和 classroom.py，執行 python3 classroom.py save、python3 classroom.py reports、python3 selfcheck.py。再讀 practice/reports/ 與 fixtures/evidence.md，說明工程師、PM、主管看到的內容和排序差在哪裡，逐項附 observation ID 或測試來源。不要連線到外部服務或建立排程；缺證據就指出缺項。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>4 筆 observation 可保存與跨程序重讀。</li><li>產出 8 份個人或團隊日週報。</li><li>個人報表只含該成員紀錄，團隊報表涵蓋兩人。</li><li>TEST-12 可追到合成證據內容。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>教室版使用固定規則產報表，並未實際安裝或寫入 claude-mem 外掛。</li><li>正式每日排程、共享目錄同步與團隊存取權需另外設定；本練習不會自動建立。</li><li>合成日期是案例資料，不是今天的工作紀錄。</li></ul></div></div>
+</div></details><details class="lab-case" id="retrieval" data-category="questions">
+<summary><span><span class="lab-meta"><span class="lab-kind">課堂問題</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">Q3｜文件很多時，怎麼讀到對的 Markdown？</span><span class="lab-summary">用相同題目與相同原文，對照凌亂檔名、整理目錄、索引和 Wiki，觀察找到答案的路徑。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/md-retrieval/STUDENT.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#retrieval">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/md-retrieval</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/md-retrieval</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>Python 3.9+；可離線準備與驗收</li><li>Claude Code 是選做；也可用編輯器搜尋檔案</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">準備四種文件入口</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/md-retrieval。若 practice 已存在，先閱讀既有結果，或按手冊指定另一個新輸出目錄。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="retrieval-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="retrieval-cmd-1"><code>cd student-kit/realtek/cases/md-retrieval
+python3 classroom.py prepare</code></pre></div></li><li><span class="lab-step-title">同一道題，走四條路</span><div class="lab-step-body"><p>依序看 practice/A-messy、B-organized、C-indexed、D-wiki。記錄讀過哪些檔案、找到的兩個參數與原文位置。</p></div></li><li><span class="lab-step-title">用獨立對話比較</span><div class="lab-step-body"><p>若使用 Claude，每組從自己的子目錄各開一個新對話，再貼完全相同的下方 prompt。不要讓上一組的答案留在下一組脈絡。</p></div></li><li><span class="lab-step-title">確認四組原文一致</span><div class="lab-step-body"><p>回到 md-retrieval 案例目錄執行，確認索引與 Wiki 都能追回同一份原文。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="retrieval-cmd-4" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="retrieval-cmd-4"><code>python3 classroom.py verify</code></pre></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">分別進入 practice/A-messy、B-organized、C-indexed、D-wiki；每組在自己的目錄啟動一個全新的 Claude Code 對話，再貼完全相同的任務。不要在案例根目錄比較。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="retrieval-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="retrieval-prompt"><code>請只依這個工作目錄內的文件回答。Python LangGraph 的 CachePolicy 要自行決定如何從 node 輸入產生快取鍵，並限制快取存活秒數，分別要填哪兩個參數？請附實際讀過的原始檔相對路徑和原文依據，列出你的查找順序。找不到就說缺少哪項依據；不要上網或修改文件。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>答案可追到原文：key_func 決定快取鍵，ttl 指定存活秒數。</li><li>四組各 3 份摘錄文字一致。</li><li>C-indexed 與 D-wiki 能從導覽回到原始文件。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>這是三份摘錄的迷你練習，不代表已在上百份文件上量測。</li><li>方法優劣要固定模型、問題與預算重複實驗；不從單次查找推出普遍成本優勢。</li></ul></div></div>
+</div></details><details class="lab-case" id="memory" data-category="questions">
+<summary><span><span class="lab-meta"><span class="lab-kind">課堂問題</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">Q4｜關掉對話後，怎麼證明記憶找得回來？</span><span class="lab-summary">把保存動作明確做出來，再走搜尋索引、看前後紀錄、取完整原文的流程，分辨初報與已驗證的結論。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/claude-mem/Q4.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#memory">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/claude-mem</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/claude-mem</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>Python 3.9+；離線可做</li><li>與 Q2 共用同一個案例資料夾</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">把紀錄寫入檔案</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/claude-mem。資料會保存到 practice/memory.sqlite3。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="memory-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="memory-cmd-1"><code>cd student-kit/realtek/cases/claude-mem
+python3 classroom.py save</code></pre></div></li><li><span class="lab-step-title">另開程序搜尋</span><div class="lab-step-body"><p>可先關閉終端機，再回到同一個案例目錄。搜尋會找到 #101 初報與 #102 後續測試。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="memory-cmd-2" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="memory-cmd-2"><code>python3 classroom.py search 重複報名</code></pre></div></li><li><span class="lab-step-title">先看前後，再取原文</span><div class="lab-step-body"><p>不要只用第一個命中結果作答。#102 包含後續回歸測試，需對照 fixtures/evidence.md 的 TEST-12。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="memory-cmd-3" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="memory-cmd-3"><code>python3 classroom.py timeline 102
+python3 classroom.py get 102</code></pre></div></li><li><span class="lab-step-title">驗證跨程序保存</span><div class="lab-step-body"><p>自我檢查包含資料落盤、重讀與報表驗收。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="memory-cmd-4" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="memory-cmd-4"><code>python3 selfcheck.py</code></pre></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">依上方步驟進入案例目錄，在 Claude Code 貼入這段任務；終端機指令與對話 prompt 請分開使用。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="memory-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="memory-prompt"><code>請先讀 Q4.md，再執行 python3 classroom.py save、python3 classroom.py search 重複報名、python3 classroom.py timeline 102、python3 classroom.py get 102。對照 fixtures/evidence.md，說明 #101 與 #102 的差別、最近被驗證的結論，以及 TEST-12 實際證明了什麼。只用這個課堂 SQLite 案例，不要把 101、102 當成外掛的真實 observation ID。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>關掉原程序後仍能讀到 practice/memory.sqlite3。</li><li>搜尋命中 #101、#102；完整 #102 能追回 TEST-12。</li><li>不存在的關鍵字會回報查無記憶，而非編造答案。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>課堂 SQLite 不會寫入 claude-mem 外掛，也不是 Claude Code 內建 auto memory 的示範。</li><li>真正跨對話擷取與檢索需另裝外掛、確認服務連線並有已保存資料。</li><li>對話壓縮不等於自動保存所有重要結論；正式決策仍需存到可追溯文件。</li></ul></div></div>
+</div></details><details class="lab-case" id="mermaid" data-category="questions">
+<summary><span><span class="lab-meta"><span class="lab-kind">課堂問題</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">Q5｜把團隊圖表審美做成 Mermaid Skill</span><span class="lab-summary">把配色寫進規則與樣板，同時保留流程的判斷和補件回路；驗收圖好不好看，也驗收意思有沒有改掉。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/mermaid-design/STUDENT.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#mermaid">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/mermaid-design</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/mermaid-design</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>Claude Code 已安裝登入，才能實作自訂 Skill</li><li>輸出 PNG 需要 Node.js、mmdc 與可用的 Puppeteer／Chrome</li><li>只有瀏覽器也能先比較隨包 PNG；不必先產生新圖</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">在帶有 Skill 的目錄開啟 Claude</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/mermaid-design。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="mermaid-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="mermaid-cmd-1"><code>cd student-kit/realtek/cases/mermaid-design
+claude</code></pre></div></li><li><span class="lab-step-title">貼上團隊風格任務</span><div class="lab-step-body"><p>使用下方 prompt，同時更新 SKILL.md、assets/product-flow.mmd，並另存 work/approval.mmd。檢查原始箭頭與標籤仍然存在。</p></div></li><li><span class="lab-step-title">回到終端機輸出 PNG</span><div class="lab-step-body"><p>先用 mmdc --version 確認 Mermaid CLI 已安裝。命令在同一案例目錄執行。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="mermaid-cmd-3" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="mermaid-cmd-3"><code>mmdc --version
+node .claude/skills/mermaid-png/scripts/export.mjs work/approval.mmd --out work/rendered-approval --formats png --width 760</code></pre></div></li><li><span class="lab-step-title">沿兩條分支讀圖</span><div class="lab-step-body"><p>打開 work/rendered-approval.png，走一次資料齊全與缺件路線；補件要回到資料檢查，主管拒絕要到通知拒絕結果。也可與 examples/team-application.png 比較。</p></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">依上方步驟進入案例目錄，在 Claude Code 貼入這段任務；終端機指令與對話 prompt 請分開使用。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="mermaid-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="mermaid-prompt"><code>/mermaid-design 把本專案的團隊圖表標準寫進 .claude/skills/mermaid-design/SKILL.md，並同步更新它的 assets/product-flow.mmd：主要流程 classDef main 使用填色 #E8E2FA、外框 #8373AD、文字 #2C1D50。從 examples/simple.mmd 另存為 work/approval.mmd，只改 main 的配色，保留全部標籤、判斷、箭頭及補件回路。這一步交付更新後的 Skill 和 .mmd，列出你驗證過的節點、邊與分支標籤。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>Skill 與樣板都有指定三個色碼。</li><li>保留 6 個節點、6 條有向邊和 4 個分支標籤。</li><li>缺件經補齊資料回到資料齊全檢查；拒絕分支不被改掉。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>配色一致不等於流程正確，必須沿箭頭查驗。</li><li>PNG 產圖依賴本機瀏覽器與 mmdc；安裝完成後可離線渲染。</li></ul></div></div>
+</div></details><details class="lab-case" id="clip-translate" data-category="extensions">
+<summary><span><span class="lab-meta"><span class="lab-kind">延伸實作</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">延伸 A｜複製英文後，直接貼出繁體中文</span><span class="lab-summary">在 Mac 前景啟動剪貼簿監聽，觀察觸發條件、Claude 翻譯和寫回結果，最後確實停止監聽。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/clip-translate/STUDENT.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#clip-translate">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/clip-translate</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/clip-translate</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>macOS；使用 zsh、pbpaste、pbcopy、osascript</li><li>已登入且可連網的 Claude Code</li><li>Python 3 可執行隔離測試</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">先跑不碰真剪貼簿的檢查</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/clip-translate。測試用替身替代系統剪貼簿和模型。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="clip-translate-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="clip-translate-cmd-1"><code>cd student-kit/realtek/cases/clip-translate
+python3 check_clip.py</code></pre></div></li><li><span class="lab-step-title">在前景啟動監聽</span><div class="lab-step-body"><p>保持這個終端機開著。正式監聽會使用真實 Claude Code 帳號並產生模型用量。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="clip-translate-cmd-2" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="clip-translate-cmd-2"><code>zsh ./clip-translate.sh</code></pre></div></li><li><span class="lab-step-title">複製一小段公開英文</span><div class="lab-step-body"><p>先複製 Retry，應被略過；再複製 Please restart the application after the update.。等到翻好了，直接 ⌘V 的通知，再貼到空白筆記。</p></div></li><li><span class="lab-step-title">完成後停止</span><div class="lab-step-body"><p>回到啟動腳本的終端機按 Ctrl+C。等譯文貼完再複製下一筆，避免測試時互相覆蓋。</p></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">依上方步驟進入案例目錄，在 Claude Code 貼入這段任務；終端機指令與對話 prompt 請分開使用。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="clip-translate-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="clip-translate-prompt"><code>請先讀 STUDENT.md、clip-translate.sh 和 check_clip.py，再執行 python3 check_clip.py。解釋為什麼 Retry 會跳過、整句英文會觸發，以及如何避免翻譯剛寫回的內容。請只跑隔離測試，先不要啟動真剪貼簿監聽；最後列出我在前景啟動與停止它的方式。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>隔離測試印出 PASS: Retry skipped, one request, clipboard updated, no self-translation.。</li><li>真實譯文傳達更新後重新啟動應用程式；不以逐字相同評分。</li><li>能用 Ctrl+C 停止監聽。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>本例的真剪貼簿路線限 macOS。</li><li>監聽期間符合條件的剪貼簿文字會送往 Claude，請用公開練習文字。</li><li>離線測試只驗證觸發與寫回，不代表實際模型翻譯已驗證。</li></ul></div></div>
+</div></details><details class="lab-case" id="prd" data-category="extensions">
+<summary><span><span class="lab-meta"><span class="lab-kind">延伸實作</span><span class="lab-tag">學生 ZIP ＋ 完整 repo</span></span><span class="lab-title">延伸 B｜實驗測到 5 秒，就能寫進 PRD 嗎？</span><span class="lab-summary">離線比較溫度濾波器，從需求追到原始測量，再讓 Claude 找出證據與承諾之間的缺口。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/student-kit/realtek/cases/autosearch-prd/STUDENT.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#prd">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>student-kit/realtek/cases/autosearch-prd</code></dd><dt>學生 ZIP 路徑</dt><dd><code>realtek/cases/autosearch-prd</code></dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>Python 3.10+、CMake 3.20+（含 CTest）、C++17 編譯器</li><li>CLI 使用標準函式庫與合成資料，不需 API key 或 GitHub 登入</li><li>Claude Code 是選做的工具調度與證據解讀入口</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">跑出同一份實驗與需求草稿</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。學生 ZIP 使用 cd realtek/cases/autosearch-prd。outputs/lecture 必須尚未存在；重跑改新名稱並同步後續路徑。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="prd-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="prd-cmd-1"><code>cd student-kit/realtek/cases/autosearch-prd
+python3 -m workshop demo --offline --out outputs/lecture</code></pre></div></li><li><span class="lab-step-title">從需求追到量測</span><div class="lab-step-body"><p>先讀 outputs/lecture/b/research-report.md 與 metrics.csv，再從 c/linked/versions/v1/traceability.md 的 REQ-004 追到 B-E041。比較實測 5 秒、競品 10 秒與使用者希望 5 秒。</p></div></li><li><span class="lab-step-title">檢查變更仍待核准</span><div class="lab-step-body"><p>讀 c/linked/changes/CR-001.md、c/linked/project.json 與 c/linked/review.md，確認提案是 proposed、目前仍為 v1。下方 Claude prompt 只讀取產物。</p></div></li><li><span class="lab-step-title">驗收工具行為</span><div class="lab-step-body"><p>在同一案例目錄執行；C++ 測濾波與告警，Python 測證據、資料與變更流程。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="prd-cmd-4" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="prd-cmd-4"><code>cmake -S b_research -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+python3 -m unittest discover -s tests -v</code></pre></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">先完成 demo 並確認 outputs/lecture 存在，再於案例目錄啟動 claude，貼入下方只讀任務。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="prd-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="prd-prompt"><code>請只讀本次 outputs/lecture 的產物。用 metrics.csv 說明 SMA 何時誤報，再從 REQ-004 追到 B-E041，列出證據 ID、CSV 路徑、實測值和仍待確認的產品門檻。最後讀 CR-001，列出 AT-007、AT-008 的驗收要求、提案狀態及目前版本。不要修改檔案、接受提案或替 PM 承諾。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>spike 情境 SMA 第 122 秒首次誤報；本次 EMA 與 Median 為零次。</li><li>持續升溫測得 5 秒仍是參考測量，REQ-004 的產品門檻待驗證。</li><li>CR-001 是 proposed，專案仍為 v1；AT-007、AT-008 是要求而非已通過的功能驗收。</li><li>教材驗收條件：CTest 8 項、Python 46 項通過。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>完整來源 repo 維持私有；網站只連結已公開、授權給學生的離線課堂子集。</li><li>這是固定 CLI＋教案種子需求；選用 Claude＋Skill 解讀，不代表自主研究或原生多代理已實作。</li><li>結構檢核通過不等於產品語意審查或變更核准。</li></ul></div></div>
+</div></details><details class="lab-case" id="graphify" data-category="projects">
+<summary><span><span class="lab-meta"><span class="lab-kind">專題練習</span><span class="lab-tag">完整 repo</span></span><span class="lab-title">完整專案｜用 Graphify 追工單通知路徑</span><span class="lab-summary">對五個 Python 檔建立可查的呼叫圖，再回原始碼和測試分辨：圖上有連線，某次輸入是否真的會走到。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/Projects/graphify-lab/README.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#graphify">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>Projects/graphify-lab</code></dd><dt>取得方式</dt><dd>使用完整學生 repo；學生 ZIP 未收錄這份完整專題。</dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>需要完整 claude-course-code repo；學生 ZIP 沒有這個完整 lab</li><li>Python 3.10+ 與 uv</li><li>安裝 Graphify 需要網路；基礎 code graph 不需 Claude 帳號或模型金鑰</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">安裝指定版本、建立五檔起點</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。套件叫 graphifyy，命令叫 graphify；既有版本使用者可改用 README 的 uvx 路線。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="graphify-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="graphify-cmd-1"><code>cd Projects/graphify-lab
+uv tool install graphifyy==0.9.103
+python3 prepare.py graphify-demo
+python3 checks/check_tickets.py baseline graphify-demo
+cd graphify-demo</code></pre></div></li><li><span class="lab-step-title">建立可視化關係圖</span><div class="lab-step-body"><p>此後命令只在五檔練習目錄 graphify-demo 執行，不掃整份課程 repo。完成後開啟 graphify-out/graph.html。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="graphify-cmd-2" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="graphify-cmd-2"><code>graphify extract . --code-only
+graphify cluster-only . --no-label</code></pre></div></li><li><span class="lab-step-title">查入口到通知的路徑</span><div class="lab-step-body"><p>在 explain 結果中找來源，回 service.py 核對驗證、儲存與通知的次序。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="graphify-cmd-3" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="graphify-cmd-3"><code>graphify explain &quot;create_ticket()&quot;
+graphify path &quot;submit_ticket()&quot; &quot;send_notification()&quot;</code></pre></div></li><li><span class="lab-step-title">用相同測試確認來源行為</span><div class="lab-step-body"><p>從 graphify-demo 執行。接著依完整 README 做增量更新及 missing email 需求變更；不要把圖中的邊當成每次都會執行的保證。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="graphify-cmd-4" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="graphify-cmd-4"><code>python3 ../checks/check_tickets.py baseline .</code></pre></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">在 graphify-demo/ 目錄啟動 claude，再貼下方任務；這時 app.py 與 service.py 應在目前目錄。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="graphify-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="graphify-prompt"><code>請在目前 graphify-demo 目錄執行 graphify explain &quot;create_ticket()&quot;、graphify path &quot;submit_ticket()&quot; &quot;send_notification()&quot;，再讀 app.py、service.py、validation.py、notification.py，執行 python3 ../checks/check_tickets.py baseline .。用來源回答工單沒有 email 時能否建立、是否會通知。分開標示圖上關係、實際程式條件與測試證據；先不要修改檔案。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>初版 baseline 為 4 tests、OK。</li><li>graphify-out/graph.json、graph.html、GRAPH_REPORT.md 存在。</li><li>初版路徑是 submit_ticket() → create_ticket() → send_notification()，兩跳。</li><li>能解釋呼叫關係圖與一次實際執行路徑的差別。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>Graphify 0.9.103 是此教案鎖定版本，不宣稱為最新版。</li><li>基礎步驟只有 code graph；Markdown 語意抽取需要另外使用 Claude Code 路線。</li><li>群集數、節點數與節省 token 宣傳數字不作驗收標準。</li></ul></div></div>
+</div></details><details class="lab-case" id="workshopflow" data-category="projects">
+<summary><span><span class="lab-meta"><span class="lab-kind">專題練習</span><span class="lab-tag">完整 repo</span></span><span class="lab-title">完整專案｜三種協作方式做同一套報名 App</span><span class="lab-summary">同一份 PM 需求、同一個起點與驗收，分組比較 Subagents、Agent Teams 與 Dynamic workflows 的交付和協作證據。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/Projects/workshopflow/README.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#workshopflow">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>Projects/workshopflow</code></dd><dt>取得方式</dt><dd>使用完整學生 repo；學生 ZIP 未收錄這份完整專題。</dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>需要完整 claude-course-code repo；學生 ZIP 沒有這個完整 lab</li><li>Node.js 22.13+（22.x）或 24、npm；安裝依賴需網路</li><li>Claude Code 帳號；B/C 組另需實際支援相應功能</li><li>先由講師完成一次共同 PM 訪談並凍結 PRD-v1.md</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">建立三份相同起點</span><div class="lab-step-body"><p>從完整 repo 根目錄執行；目的目錄需不存在。以下以 A 組示範；三組分別使用自己的目錄，不從整份教材 repo 開發。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="workshopflow-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="workshopflow-cmd-1"><code>cd Projects/workshopflow
+node prepare.mjs groups ~/workshop-class-01
+cd ~/workshop-class-01/A-subagents
+npm ci
+npm run build</code></pre></div></li><li><span class="lab-step-title">先讀任務，再選一種模式</span><div class="lab-step-body"><p>在該組目錄啟動互動 Claude Code。先貼共同 P2-build.md，再貼 A-subagents.md；B/C 組使用其專用 prompt。每組開獨立 session，不在同一輪混跑三種模式。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="workshopflow-cmd-2" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="workshopflow-cmd-2"><code>claude</code></pre></div><p style="margin-top:12px"><a href="https://github.com/kevin801221/claude-course-code/tree/main/Projects/workshopflow/prompts" target="_blank" rel="noopener">打開這一步的完整手冊</a></p></li><li><span class="lab-step-title">真正建置與驗收</span><div class="lab-step-body"><p>模型交付後在該組目錄執行。starter 尚未實作的業務測試預期先失敗；不得刪改共同驗收來湊通過。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="workshopflow-cmd-3" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="workshopflow-cmd-3"><code>npm run build
+npm test
+npx playwright install chromium
+node --test tests/ui.test.mjs</code></pre></div></li><li><span class="lab-step-title">保存證據，再發相同變更單</span><div class="lab-step-body"><p>記錄時間、修復輪數、實際協作與可取得的用量。三組 v1 完成後才收到同一張 CR-01，依 grading/RUBRIC.md 與空白 RESULTS.md 比較，不能預填贏家。</p></div><p style="margin-top:12px"><a href="https://github.com/kevin801221/claude-course-code/tree/main/Projects/workshopflow/grading" target="_blank" rel="noopener">打開這一步的完整手冊</a></p></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">在 A-subagents 分組目錄啟動 claude，先貼 prompts/P2-build.md 的共同任務，再貼下方 A 組指令。B／C 組請使用各自的原始 prompt。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="workshopflow-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="workshopflow-prompt"><code>已貼入 P2 共同任務。現在使用 A：普通 Subagents。先讀本目錄 PRD-v1.md 與 starter，核對本 session 未將子代理轉成 Agent Teams teammate；若無法使用普通子代理就停止並說明。由主代理整理共同 API、狀態機和檔案責任，最多派 3 位真實子代理處理前端、後端／資料、QA，回報後由主代理整合。保留真實分工與測試紀錄，不得刪弱共同測試；遵守 P2 的預算和最多 2 輪修復限制。完成 v1 後保存成果，等待 CR-01。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>可操作的場次列表、報名、我的報名與 HR 管理四個畫面。</li><li>最後一席不可超收；取消後依 FIFO 遞補一人；重複取消不重複遞補。</li><li>實際代理／隊友／workflow 紀錄，以及共同測試輸出。</li><li>比較表如實記錄缺項與 N/A，不預設某種模式分數較高。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>上方可貼 prompt 是 A 組；B/C 啟動方式與完整提示以 prompts/ 對應文件為準。</li><li>功能不可用須記為未執行，不能用一般對話或並行 shell 冒充 Agent Teams／Dynamic workflows。</li><li>課後參考解不代表任何一組的真實實驗成績。</li><li>資料與身分為本機教學模擬，不是正式認證系統。</li></ul></div></div>
+</div></details><details class="lab-case" id="agentic-rag" data-category="projects">
+<summary><span><span class="lab-meta"><span class="lab-kind">專題練習</span><span class="lab-tag">完整 repo</span></span><span class="lab-title">完整專案｜同一間餐廳，三種查資料路線</span><span class="lab-summary">用相同虛構餐廳資料，看 Agentic RAG、CRAG 與 Adaptive RAG 在查不到、來源不對與答非所問時如何分支。</span></span></summary>
+<div class="lab-case-body">
+<div class="lab-source"><a href="https://github.com/kevin801221/claude-course-code/blob/main/Projects/agentic-rag/README.md" target="_blank" rel="noopener">打開範例操作手冊</a><a href="#agentic-rag">這個案例的直接連結</a></div>
+<dl class="lab-paths"><dt>完整 repo 路徑</dt><dd><code>Projects/agentic-rag</code></dd><dt>取得方式</dt><dd>使用完整學生 repo；學生 ZIP 未收錄這份完整專題。</dd></dl>
+<div class="lab-prereqs"><h4>先準備好</h4><ul><li>完整三本 notebook 與 live SDK 位於完整 repo；ZIP 的同名 project recipe 是另一個較小範例</li><li>本機 Python 3.12；或使用 README 的三個 Colab 連結</li><li>首次安裝需網路；預設 notebook 不需要模型 API key</li></ul></div>
+<h4>照這個順序做</h4><ol class="lab-steps"><li><span class="lab-step-title">建立獨立 Python 環境</span><div class="lab-step-body"><p>從完整 repo 根目錄執行。以下啟用方式為 macOS/Linux；Windows PowerShell 使用 .\.venv\Scripts\Activate.ps1。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="agentic-rag-cmd-1" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="agentic-rag-cmd-1"><code>cd Projects/agentic-rag
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt</code></pre></div></li><li><span class="lab-step-title">跑完三種真實圖流程</span><div class="lab-step-body"><p>驗收器為每本開新 kernel，列出實際節點軌跡；不會改寫 notebook。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="agentic-rag-cmd-2" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="agentic-rag-cmd-2"><code>python verify_notebooks.py</code></pre></div></li><li><span class="lab-step-title">逐格觀察分支</span><div class="lab-step-body"><p>開 JupyterLab 後依序讀三本 notebook，比較問候、營業時間、天氣與缺少停車資料的題目，也可直接使用 README 的 Colab 入口。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="agentic-rag-cmd-3" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="agentic-rag-cmd-3"><code>python -m pip install jupyterlab==4.6.6
+python -m jupyterlab</code></pre></div></li><li><span class="lab-step-title">選做：先驗證 SDK 與工具連接</span><div class="lab-step-body"><p>另開終端機進入同一目錄並啟用同一個虛擬環境。此 self-check 不送出模型請求；真實 --live 路線另依手冊設定自己的環境變數與用量。</p></div><div class="lab-code"><div class="lab-code-head"><span>在終端機執行</span><button class="lab-copy" type="button" hidden data-copy-id="agentic-rag-cmd-4" data-copy-kind="command" aria-label="複製在終端機執行的指令">複製</button></div><pre id="agentic-rag-cmd-4"><code>python -m pip install -r requirements-live.txt
+python live_sdk.py --self-check</code></pre></div></li></ol>
+<div class="lab-prompt"><h4>給 Claude 的任務</h4><p class="lab-step-body">依上方步驟進入案例目錄，在 Claude Code 貼入這段任務；終端機指令與對話 prompt 請分開使用。</p><div class="lab-code"><div class="lab-code-head"><span>貼到 Claude Code</span><button class="lab-copy" type="button" hidden data-copy-id="agentic-rag-prompt" data-copy-kind="prompt" aria-label="複製貼到 Claude Code的任務 prompt">複製</button></div><pre id="agentic-rag-prompt"><code>請先讀 README.md、三本 notebook 與 verify_notebooks.py，在已啟用並安裝 requirements.txt 的 Python 3.12 環境執行 python verify_notebooks.py。根據實際節點軌跡，比較 Agentic RAG、CRAG、Adaptive RAG 在問候、營業時間與缺少資料時的路線。分清哪些節點是規則、哪些查詢是固定外部樣本；不要啟動 --live、不要索取或使用 API key，也不要把固定樣本說成即時搜尋。</code></pre></div></div>
+<div class="lab-outcome"><div class="lab-success"><h4>做到這裡就能驗收</h4><ul><li>驗收器印出三行 PASS 與各自實際節點軌跡。</li><li>Agentic RAG 可對問候直接回答，查營業時間時可改寫後重查。</li><li>CRAG 先查本地，找不到才走外部路線；Adaptive 在入口選來源並於出口分開檢查證據支持與答題情況。</li><li>找不到停車資料時保留拒答／缺資料狀態。</li></ul></div><div class="lab-limit"><h4>這個範例的範圍</h4><ul><li>預設由真實 LangGraph 執行，但決策與評分採固定詞彙規則，不是 LLM。</li><li>預設 Web Search 是固定外部樣本，不是真實天氣預報或即時網路。</li><li>真正 Claude Agent SDK 路線需 API key 並有模型用量，不包含在預設驗收。</li></ul></div></div>
+</div></details></div>
+<div class="lab-empty" id="labEmpty" hidden><h3>沒有符合的案例</h3><p>換個關鍵字，或清除篩選查看全部實作。</p><button type="button" class="btn" id="labReset">清除搜尋與篩選</button></div>
+</div></section>
+<section class="chapter" id="help"><div class="wrap"><header class="ch-head"><div><h2>開始前，先確認三件事</h2></div></header><div class="lab-help"><article><h3>你在哪個資料夾？</h3><p>Claude Code 會從目前專案讀取設定。先確認 README、程式與資料都在同一個範例目錄，再啟動 <code>claude</code>。</p></article><article><h3>這一步需要連線嗎？</h3><p>標示離線的範例使用合成資料或固定測試資料。下載相依套件、Claude Code 對話與部分外部工具仍需要連線或帳號。</p></article><article><h3>你要看什麼結果？</h3><p>不要只看 Claude 說「完成」。打開輸出檔、檢查引用或測試結果，對照每個案例的驗收條件。</p></article></div><p class="lab-verified">教材、路徑與下載連結核對：2026-12-09。來源為公開學生 repo 的對應手冊；本次未重新執行十個 lab，驗收結果請以你本機的輸出確認。原有功能模擬與參考手冊保留各自的資料日期。</p></div></section>
+</main><footer><div class="wrap"><h3>可回查的教材來源</h3><p>每個案例都連到原始操作手冊。課堂範例與公開學生子集維持原 repo 的授權與使用說明。</p><a href="https://github.com/kevin801221/claude-course-code" target="_blank" rel="noopener">claude-course-code 學生範例</a></div><!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html" aria-current="page">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer><div class="lab-copy-status" id="labCopyStatus" role="status" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement;
+const themeButton=document.getElementById('themeBtn');
+themeButton.addEventListener('click',()=>{
+  const current=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const next=current==='dark'?'light':'dark';root.dataset.theme=next;
+  try{localStorage.setItem('cm-theme',next)}catch(e){}
+});
+const cards=Array.from(document.querySelectorAll('.lab-case'));
+const query=document.getElementById('labQuery');
+const filters=Array.from(document.querySelectorAll('[data-lab-filter]'));
+const count=document.getElementById('labCount');
+const empty=document.getElementById('labEmpty');
+let category='all';
+const searchable=new Map(cards.map(card=>[card,card.textContent.toLowerCase()]));
+function filterCases(){
+  const terms=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let shown=0;
+  cards.forEach(card=>{
+    const match=(category==='all'||card.dataset.category===category)&&terms.every(term=>searchable.get(card).includes(term));
+    card.hidden=!match;if(match)shown++;
+  });
+  filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.labFilter===category)));
+  count.textContent='顯示 '+shown+' / '+cards.length+' 個案例';empty.hidden=shown!==0;
+}
+filters.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.labFilter;filterCases()}));
+query.addEventListener('input',filterCases);
+document.getElementById('labReset').addEventListener('click',()=>{query.value='';category='all';filterCases();query.focus()});
+document.querySelectorAll('.lab-controls').forEach(el=>{el.hidden=false});
+function revealLab(card,focus){
+  query.value='';category='all';filterCases();card.open=true;
+  if(focus)card.querySelector('summary').focus({preventScroll:true});
+  requestAnimationFrame(()=>card.scrollIntoView({block:'start',behavior:'auto'}));
+}
+function labForHash(hash){
+  let id;try{id=decodeURIComponent(hash.slice(1))}catch(e){return null}
+  const card=document.getElementById(id);
+  return card&&card.classList.contains('lab-case')?card:null;
+}
+function openHash(){
+  const card=labForHash(location.hash);if(card)revealLab(card,false);
+}
+function navigateLab(href){
+  let target;try{target=new URL(href,location.href)}catch(e){return false}
+  if(target.origin!==location.origin||target.pathname!==location.pathname||target.search!==location.search)return false;
+  const card=labForHash(target.hash);if(!card)return false;
+  if(location.hash!==target.hash)location.hash=target.hash;
+  revealLab(card,true);
+  return true;
+}
+window.CCLabs={navigate:navigateLab};
+window.addEventListener('hashchange',openHash);
+document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  const link=event.target.closest('a[href]');if(!link)return;
+  if(navigateLab(link.href))event.preventDefault();
+});
+const status=document.getElementById('labCopyStatus');let clearStatus;
+document.querySelectorAll('[data-copy-id]').forEach(button=>{
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+    const target=document.getElementById(button.dataset.copyId);if(!target)return;
+    clearTimeout(clearStatus);
+    try{
+      if(!navigator.clipboard||!navigator.clipboard.writeText)throw new Error('clipboard unavailable');
+      await navigator.clipboard.writeText(target.textContent);
+      status.textContent=button.dataset.copyKind==='prompt'?'已複製 prompt，請貼到本機 Claude Code。':'已複製指令，請貼到對應資料夾的終端機。';
+    }catch(e){
+      const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();
+      selection.removeAllRanges();selection.addRange(range);
+      status.textContent='已選取文字，請按 ⌘C 或 Ctrl+C 複製。';
+    }
+    clearStatus=setTimeout(()=>{status.textContent=''},6000);
+  });
+});
+const progress=document.getElementById('progressBar');
+const onScroll=()=>{const el=document.documentElement;progress.style.width=(el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight)*100).toFixed(2)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();filterCases();openHash();
+})();
+</script>
+<!--cc-site-->
+<script src="search-index.js"></script>
+<script>
+(() => {
+'use strict';
+const IDX = window.CC_INDEX || { items: [], map: [] };
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ICON = { page: ['頁', 'c-accent'], learn: ['教', 'c-green'], mod: ['課', 'c-green'], tip: ['心', 'c-accent'], demo: ['演', 'c-purple'], wf: ['法', 'c-blue'], stage: ['階', 'c-blue'], ref: ['查', 'c-purple'], term: ['詞', 'c-green'] };
+const GROUP = { page: '頁面', learn: '新手教學', mod: '模組章節', demo: '功能演示', wf: '方法論', stage: '方法論的階段', ref: '參考手冊', tip: '心法', term: '名詞' };
+const ORDER = ['page', 'learn', 'mod', 'demo', 'wf', 'ref', 'stage', 'tip', 'term'];
+const BOOST = { page: 3, learn: 2, mod: 2, demo: 2, wf: 2, ref: 1, term: 1, tip: 0, stage: 0 };
+const DATA = (IDX.items || []).map(a => ({ k: a[0], t: a[1], s: a[2], u: a[3], x: (a[1] + ' ' + a[2] + ' ' + (a[4] || '')).toLowerCase() }));
+
+const ov = document.createElement('div');
+ov.className = 'ccp-ov';
+ov.hidden = true;
+ov.innerHTML = '<div class="ccp" role="dialog" aria-modal="true" aria-label="搜尋全站"><div class="ccp-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
+  '<input type="search" id="ccpQ" placeholder="搜尋心法、功能、方法論、名詞…" autocomplete="off" spellcheck="false" aria-label="搜尋全站" aria-controls="ccpList"><kbd>Esc</kbd></div>' +
+  '<div class="ccp-list" id="ccpList" role="listbox"></div><div class="ccp-foot"><span>↑ ↓ 選擇</span><span>Enter 開啟</span><span class="ccp-k">⌘K／Ctrl+K 或 / 隨時叫出</span></div></div>';
+document.body.appendChild(ov);
+const q = ov.querySelector('#ccpQ'), list = ov.querySelector('#ccpList');
+let items = [], act = 0, lastFocus = null;
+
+function hl(text, terms) {
+  const low = text.toLowerCase(), mk = new Array(text.length).fill(false);
+  terms.forEach(t => { let i = low.indexOf(t); while (t && i >= 0) { for (let j = i; j < i + t.length; j++) mk[j] = true; i = low.indexOf(t, i + t.length); } });
+  let out = '', on = false;
+  for (let i = 0; i < text.length; i++) {
+    if (mk[i] && !on) { out += '<mark>'; on = true; }
+    if (!mk[i] && on) { out += '</mark>'; on = false; }
+    out += esc(text[i]);
+  }
+  return on ? out + '</mark>' : out;
+}
+function render() {
+  const raw = q.value.trim(), terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+  let groups;
+  if (!terms.length) {
+    groups = (IDX.map || []).map(g => ({ name: g.name, rows: g.items.map(a => ({ k: a[0], t: a[1], s: a[2], u: a[3] })) }));
+  } else {
+    const res = [];
+    DATA.forEach(d => {
+      if (!terms.every(t => d.x.includes(t))) return;
+      const tl = d.t.toLowerCase();
+      let sc = BOOST[d.k] || 0;
+      terms.forEach(t => { if (tl.includes(t)) sc += 3; if (tl.startsWith(t)) sc += 2; });
+      res.push([sc, d]);
+    });
+    res.sort((a, b) => b[0] - a[0]);
+    const top = res.slice(0, 60).map(r => r[1]);
+    groups = ORDER.map(k => ({ name: GROUP[k], rows: top.filter(d => d.k === k) })).filter(g => g.rows.length);
+  }
+  items = [];
+  let h = '';
+  groups.forEach(g => {
+    h += '<div class="ccp-g">' + esc(g.name) + '</div>';
+    g.rows.forEach(r => {
+      const i = items.length, ic = ICON[r.k] || ICON.page;
+      items.push(r);
+      h += '<a class="ccp-i ' + ic[1] + '" role="option" id="ccpo' + i + '" data-i="' + i + '" href="' + esc(r.u) + '"><span class="ccp-ic">' + ic[0] + '</span><span class="tx"><b>' + hl(r.t, terms) + '</b>' + (r.s ? '<small>' + hl(r.s, terms) + '</small>' : '') + '</span></a>';
+    });
+  });
+  list.innerHTML = h || (DATA.length ? '<div class="ccp-empty">找不到「' + esc(raw) + '」。換個關鍵字試試，例如 hooks、worktree、脈絡、grill。</div>' : '<div class="ccp-empty">搜尋索引還沒載入（search-index.js）。重新整理頁面再試一次。</div>');
+  setAct(0);
+}
+function setAct(i) {
+  if (!items.length) { q.removeAttribute('aria-activedescendant'); return; }
+  act = (i + items.length) % items.length;
+  list.querySelectorAll('.ccp-i').forEach(a => a.classList.toggle('on', +a.dataset.i === act));
+  const el = list.querySelector('#ccpo' + act);
+  if (el) { el.scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', 'ccpo' + act); }
+}
+function go(i) {
+  const r = items[i];
+  if (!r) return;
+  close(false);
+  if (window.CCLabs.navigate(r.u)) return;
+  location.href = r.u;
+}
+function open() {
+  if (!ov.hidden) return;
+  lastFocus = document.activeElement;
+  ov.hidden = false;
+  q.value = '';
+  render();
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(() => q.focus(), 0);
+}
+function close(restoreFocus) {
+  if (ov.hidden) return;
+  ov.hidden = true;
+  document.documentElement.style.overflow = '';
+  if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
+}
+q.addEventListener('input', render);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setAct(act + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setAct(act - 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); go(act); }
+  else if (e.key === 'Escape') { e.preventDefault(); close(); }
+});
+ov.addEventListener('click', e => {
+  if (e.target === ov) { close(); return; }
+  const a = e.target.closest('.ccp-i');
+  if (a) { e.preventDefault(); go(+a.dataset.i); }
+});
+list.addEventListener('mousemove', e => { const a = e.target.closest('.ccp-i'); if (a && +a.dataset.i !== act) setAct(+a.dataset.i); });
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (ov.hidden) open(); else close(); return; }
+  const typing = e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+  if (e.key === '/' && ov.hidden && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }
+});
+const btn = document.getElementById('ccSearchBtn');
+if (btn) btn.addEventListener('click', open);
+window.CCSearch = { open, close };
+
+/* skip link: move focus without touching the hash (pages route on hashchange) */
+const skip = document.querySelector('a.skip');
+if (skip) skip.addEventListener('click', e => {
+  const m = document.getElementById('main');
+  if (!m) return;
+  e.preventDefault();
+  m.focus({ preventScroll: true });
+  m.scrollIntoView({ block: 'start' });
+});
+
+/* daily tip (index only) */
+const dt = document.getElementById('dailyTip');
+const DAILY = IDX.daily || [];
+if (dt && DAILY.length) {
+  const now = new Date();
+  let di = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5) % DAILY.length;
+  const show = anim => {
+    const t = DAILY[di];
+    dt.innerHTML = '<span class="dl-ic" aria-hidden="true">今</span><div class="dl-b"><span class="dl-k">今日心法 · ' + esc(t[2]) + '</span><a class="dl-t" href="' + esc(t[3]) + '">' + esc(t[0]) + '</a><p>' + esc(t[1]) + '</p><div class="dl-a"><a class="btn small primary" href="' + esc(t[3]) + '">照著做 →</a><button class="btn small" type="button" data-next>換一條</button></div></div>';
+    if (anim) { dt.classList.remove('pop'); void dt.offsetWidth; dt.classList.add('pop'); }
+  };
+  show(false);
+  dt.hidden = false;
+  dt.addEventListener('click', e => {
+    if (!e.target.closest('[data-next]')) return;
+    di = (di + 1 + Math.floor(Math.random() * Math.max(1, DAILY.length - 1))) % DAILY.length;
+    show(true);
+  });
+}
+})();
+</script>
+<!--/cc-site-->
+</body>
+</html>

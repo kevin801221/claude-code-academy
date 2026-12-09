@@ -9,6 +9,7 @@
 | 頁面 | 說明 |
 |------|------|
 | [`index.html`](index.html) | 學院首頁：八站學習路線（完成會打勾、標出下一站）、全站學習進度、今日心法、學習資源、模組導覽、名詞速查、關於與更新紀錄 |
+| [`labs.html`](labs.html) | 學生實作：五個課堂問題、兩個延伸實作、Graphify／WorkshopFlow／AgenticRAG 三個專題；有來源、資料夾、操作步驟、可複製 prompt 與完成條件，並區分學生 ZIP 和完整 repo |
 | [`start.html`](start.html) | 新手教學：Day 0 在 macOS／Windows／Linux 安裝與登入（依官方文件），Day 1 三堂課學會 prompting、代理與 Skills；每一步都有終端機模擬，完成會記錄進度 |
 | [`memory.html`](memory.html) | 模組 01：CLAUDE.md 的載入機制，含 monorepo 模擬器、分類遊戲、測驗與官方文件補充 |
 | [`agent-teams.html`](agent-teams.html) | 模組 02：Agent Teams 實作，含子代理對照、Command → Agent → Skill 管線模擬、團隊協作動畫與官方文件補充 |
@@ -26,10 +27,17 @@
 
 - **線上看：** 打開上面的 GitHub Pages 網址。
 - **離線看：** 下載整個 repo，直接用瀏覽器開啟 `index.html`。
+- **真的跑範例：** 從 [學生實作與下載](https://kevin801221.github.io/claude-code-academy/labs.html) 取得教材。學生 ZIP 含五個問題與兩個延伸實作；三個完整專題使用 [claude-course-code](https://github.com/kevin801221/claude-course-code) 的 `Projects/`。網頁只顯示指引，指令需在本機執行。
 - **找東西：** 任何頁面按 ⌘K（Windows 按 Ctrl+K）或右上角的放大鏡，就能搜尋全站的心法、功能、方法論、指令與名詞。
 - **鍵盤：** 新手教學與心法可以用 ← → 切換步驟；每頁開頭都有「跳到主要內容」連結。
 
 每個頁面都是單一 HTML 檔，CSS 與 JavaScript 都寫在檔案裡，不需要建置步驟，也不載入任何第三方資源；只有全站搜尋索引放在共用的 `search-index.js`。學習進度、收藏、測驗成績與深淺色設定只存在你自己瀏覽器的 localStorage。
+
+## 2026-12-09 課程同步
+
+新增學生範例入口與可複製任務，並保留原本的動畫、測驗和學習進度。每個案例連到公開教材的操作手冊；完整 autosearch-PRD repo 維持私有，網站只連結已公開的離線教案。這次更新不代表所有既有指令、版本資訊都已重新校對。
+
+驗證網站結構與 JavaScript 語法：`python3 scripts/check_site.py`（需要 Node.js）。GitHub Pages 仍沿用原本的 main 分支部署。
 
 ## 說明
 

@@ -460,7 +460,17 @@ main:focus{outline:none}
 :root[data-theme="dark"] :is(.avatar,.brand-mark,.btn.primary,.chip-tag,.cwd,.cwd-badge,.dots button.on,.ghost,.lv-tag,.mission .box,.msg.you,.node .bdg,.pick-row .opts button.right,.q-opt.correct .k,.q-opt.wrong .k,.read-btn:not(:disabled):hover,.rnode.done .rn-n,.sg-head .phase,.sn.on span,.sn.seen span,.step.cur .st-n,.step.done .st-n,.stop i,.task .tb,.tcard.learned .tn){color:#16120f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node.blk::after,:root:not([data-theme="light"]) .node.okk::after,:root:not([data-theme="light"]) .steps-mini li::before{color:#16120f}}
 :root[data-theme="dark"] .node.blk::after,:root[data-theme="dark"] .node.okk::after,:root[data-theme="dark"] .steps-mini li::before{color:#16120f}
-/*/cc-site-css*/</style>
+/*/cc-site-css*/
+/* Student practice entry points */
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.practice-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface);min-width:0}
+.practice-card h3{font-size:1.2rem}.practice-card p{color:var(--muted);margin:0;flex:1}
+.practice-tag{font-size:.875rem;font-weight:700;color:var(--mod)}
+.practice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.practice-note{margin-top:18px;color:var(--muted);font-size:.9375rem}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-card{padding:20px}}
+
+</style>
 </head>
 <body class="m-teams">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -750,6 +760,11 @@ implementation.</pre></div>
     </div>
   </div>
 </section>
+
+<section id="student-practice" class="chapter"><div class="wrap">
+<header class="ch-head"><div><h2>用同一份任務，比較協作方式</h2><p>先看清楚每種方式怎麼分工、怎麼交換證據，再比較結果與成本。角色名稱或流程箭頭本身不能證明真的啟動了多個 Agent。</p></div></header>
+<div class="practice-grid"><article class="practice-card"><span class="practice-tag">協作專題</span><h3>WorkshopFlow：三種方式，同一份需求</h3><p>在相同需求與驗收條件下，分開執行 Subagents、Agent Teams 與 Dynamic Workflow，再檢視實際執行證據。</p><a class="btn" href="labs.html#workshopflow">看三種模式實驗</a></article><article class="practice-card"><span class="practice-tag">Agent 的工作</span><h3>從研發證據到 PRD 決策</h3><p>單一 Claude＋Skill＋CLI：工具計算、Claude 讀證據、人核定需求。固定流程不等於多代理協作。</p><a class="btn" href="labs.html#prd">看 PRD 工作坊</a></article><article class="practice-card"><span class="practice-tag">檢索專題</span><h3>AgenticRAG：查到資料之後呢？</h3><p>先跑可重現的離線檢索，再依完整手冊選擇需要模型的模式；分清參考程式與真實 Agent 執行。</p><a class="btn" href="labs.html#agentic-rag">看檢索實作</a></article></div></div></section>
+
 </main>
 
 <footer>
@@ -762,7 +777,7 @@ implementation.</pre></div>
     </ul>
     <p>管線模擬、團隊協作動畫與 SVG 卡片樣式皆為示意，用來呈現原文描述的流程。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html" aria-current="page">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html" aria-current="page">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {

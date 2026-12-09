@@ -334,7 +334,17 @@ main:focus{outline:none}
 :root[data-theme="dark"] :is(.avatar,.brand-mark,.btn.primary,.chip-tag,.cwd,.cwd-badge,.dots button.on,.ghost,.lv-tag,.mission .box,.msg.you,.node .bdg,.pick-row .opts button.right,.q-opt.correct .k,.q-opt.wrong .k,.read-btn:not(:disabled):hover,.rnode.done .rn-n,.sg-head .phase,.sn.on span,.sn.seen span,.step.cur .st-n,.step.done .st-n,.stop i,.task .tb,.tcard.learned .tn){color:#16120f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node.blk::after,:root:not([data-theme="light"]) .node.okk::after,:root:not([data-theme="light"]) .steps-mini li::before{color:#16120f}}
 :root[data-theme="dark"] .node.blk::after,:root[data-theme="dark"] .node.okk::after,:root[data-theme="dark"] .steps-mini li::before{color:#16120f}
-/*/cc-site-css*/</style>
+/*/cc-site-css*/
+/* Student practice entry points */
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.practice-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface);min-width:0}
+.practice-card h3{font-size:1.2rem}.practice-card p{color:var(--muted);margin:0;flex:1}
+.practice-tag{font-size:.875rem;font-weight:700;color:var(--mod)}
+.practice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.practice-note{margin-top:18px;color:var(--muted);font-size:.9375rem}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-card{padding:20px}}
+
+</style>
 </head>
 <body class="m-start">
 <a class="skip" href="#main">跳到主要內容</a>
@@ -389,6 +399,11 @@ main:focus{outline:none}
     </div>
   </div>
 </section>
+
+<section id="student-practice" class="chapter"><div class="wrap">
+<header class="ch-head"><div><h2>裝好之後，挑一個案例試跑</h2><p>先完成安裝與登入，再下載學生教材。每個實作都標出所需環境、工作目錄和完成條件。</p></div></header>
+<div class="practice-grid"><article class="practice-card"><span class="practice-tag">第一次用 MCP</span><h3>讀取一張 Visio 流程圖</h3><p>先確認 Claude 看得到工具，再請它讀圖回報；不必一開始就修改流程。</p><a class="btn" href="labs.html#visio">看 MCP 操作步驟</a></article><article class="practice-card"><span class="practice-tag">第一次做自動化</span><h3>翻譯剪貼簿內容</h3><p>macOS 範例：先跑隔離測試，再觀察 claude -p 與剪貼簿如何串接。</p><a class="btn" href="labs.html#clip-translate">看 CLI 範例</a></article><article class="practice-card"><span class="practice-tag">第一次寫 Skill</span><h3>統一 Mermaid 圖的風格</h3><p>把團隊偏好變成可重用的規格，依範例畫圖並檢查成品。</p><a class="btn" href="labs.html#mermaid">看 Skill 範例</a></article></div></div></section>
+
 </main>
 
 <footer>
@@ -397,7 +412,7 @@ main:focus{outline:none}
     <ul id="srcList"></ul>
     <p>教學步驟整理自 claude-code-zh-tw 的 tutorial/；社群教學和官方文件不同的地方（例如安裝方式與登入選項），一律依 Claude Code 官方文件更新。終端機畫面為示意。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html" aria-current="page">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html" aria-current="page">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {

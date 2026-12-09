@@ -485,7 +485,17 @@ main:focus{outline:none}
 :root[data-theme="dark"] :is(.avatar,.brand-mark,.btn.primary,.chip-tag,.cwd,.cwd-badge,.dots button.on,.ghost,.lv-tag,.mission .box,.msg.you,.node .bdg,.pick-row .opts button.right,.q-opt.correct .k,.q-opt.wrong .k,.read-btn:not(:disabled):hover,.rnode.done .rn-n,.sg-head .phase,.sn.on span,.sn.seen span,.step.cur .st-n,.step.done .st-n,.stop i,.task .tb,.tcard.learned .tn){color:#16120f}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .node.blk::after,:root:not([data-theme="light"]) .node.okk::after,:root:not([data-theme="light"]) .steps-mini li::before{color:#16120f}}
 :root[data-theme="dark"] .node.blk::after,:root[data-theme="dark"] .node.okk::after,:root[data-theme="dark"] .steps-mini li::before{color:#16120f}
-/*/cc-site-css*/</style>
+/*/cc-site-css*/
+/* Student practice entry points */
+.practice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.practice-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--surface);min-width:0}
+.practice-card h3{font-size:1.2rem}.practice-card p{color:var(--muted);margin:0;flex:1}
+.practice-tag{font-size:.875rem;font-weight:700;color:var(--mod)}
+.practice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.practice-note{margin-top:18px;color:var(--muted);font-size:.9375rem}
+@media(max-width:760px){.practice-grid{grid-template-columns:1fr}.practice-card{padding:20px}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -800,6 +810,11 @@ main:focus{outline:none}
     </div>
   </div>
 </section>
+
+<section id="student-practice" class="chapter"><div class="wrap">
+<header class="ch-head"><div><h2>把記憶與文件管理用在真實任務</h2><p>知道載入規則之後，接著練習：哪些文件要找回、哪些資訊要保存，以及結果如何追溯來源。</p></div></header>
+<div class="practice-grid"><article class="practice-card"><span class="practice-tag">文件檢索</span><h3>上百份 Markdown，這次讀哪幾份？</h3><p>用同一組問題比較不同檢索方法，檢查有沒有找對文件與引用來源。</p><a class="btn" href="labs.html#retrieval">練習文件檢索</a></article><article class="practice-card"><span class="practice-tag">長期記憶</span><h3>存下來，還要能找回</h3><p>用本機教學範例理解保存、搜尋與來源；另有真正 claude-mem 外掛的操作指南。</p><a class="btn" href="labs.html#memory">練習保存與找回</a></article><article class="practice-card"><span class="practice-tag">工作回報</span><h3>從成員紀錄產生日週報</h3><p>先跑合成資料，觀察個人回報如何彙整為團隊報告，再閱讀自動排程的設定方式。</p><a class="btn" href="labs.html#reports">練習日週報</a></article></div></div></section>
+
 </main>
 
 <footer>
@@ -814,7 +829,7 @@ main:focus{outline:none}
     </ul>
     <p>模擬器中的檔案大小（KB）僅為示意，用來比較「延遲載入」節省的脈絡空間。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html" aria-current="page">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html" aria-current="page">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {
