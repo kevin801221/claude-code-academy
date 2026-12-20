@@ -110,6 +110,9 @@ button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible,a:focus-vi
 .hero h1{font-size:clamp(34px,5.6vw,60px);letter-spacing:-.02em;margin-bottom:18px}
 .grad{background:linear-gradient(90deg,var(--mod),var(--mod-2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{font-size:18px;color:var(--muted);max-width:32em}
+.new-lesson{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;line-height:1.55}
+.new-lesson span{flex:none;padding:4px 10px;border-radius:8px;color:var(--accent);background:var(--accent-soft);font-size:13px}
+.new-lesson:hover,.new-lesson:focus-visible{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
 .meta span{display:inline-flex;align-items:center;gap:6px}
@@ -470,7 +473,8 @@ main:focus{outline:none}
     <div>
       <span class="eyebrow">claude-code-zh-tw 最佳實踐 · 動畫互動教材</span>
       <h1>Kevin 的<br>Claude Code<br><span class="grad">互動學院</span></h1>
-      <p class="lead">三個可以動手玩的模組，加上收錄 211 條實戰技巧的心法集、13 個核心功能的逐步演示館、6 套社群工作流的方法論館，還有新手教學、參考手冊與結業測驗。搭配新增的 10 個學生實作，從觀念一路走到本機操作；任何頁面按 ⌘K 都能搜尋。</p>
+      <p class="lead">從第一次下指令，到讓 Claude 審查程式碼。跟著動畫和模擬終端機練習，再把 10 個學生實作帶回自己的電腦。按 ⌘K 或 Ctrl+K 搜尋全站。</p>
+      <a class="new-lesson" href="review.html"><span>新課</span>報名一次，怎麼扣了兩個名額？用 Claude 找出漏網的 bug →</a>
       <div class="hero-cta">
         <a class="btn primary" href="#path">從學習路線開始 ↓</a>
         <a class="btn" href="labs.html">學生實作與下載</a>
@@ -543,7 +547,7 @@ main:focus{outline:none}
         <div class="mod-top"><span class="mod-num">參考手冊</span><span class="mod-status">隨時查</span></div>
         <div class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19M9 7h6M9 10.5h6"/></svg></div>
         <h3>指令、旗標、欄位一頁查完</h3>
-        <p>96 個斜線指令、70 個啟動旗標與環境變數、56 個 frontmatter 欄位，加上內建 Skills 與代理類型。可搜尋、篩選、一鍵複製。</p>
+        <p>97 個斜線指令、70 個啟動旗標與環境變數、56 個 frontmatter 欄位，加上內建 Skills 與代理類型。可搜尋、篩選、一鍵複製。</p>
         <ul class="mod-tags"><li>斜線指令</li><li>啟動旗標</li><li>Frontmatter</li><li>內建 Skills</li></ul>
         <span class="mod-go">打開參考手冊 →</span>
       </a>
@@ -551,7 +555,7 @@ main:focus{outline:none}
         <div class="mod-top"><span class="mod-num">結業測驗</span><span class="mod-status" id="mExam">尚未挑戰</span></div>
         <div class="mod-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div>
         <h3>考一張結業證書</h3>
-        <p>從 57 題題庫隨機抽 20 題，涵蓋三個模組、功能演示、方法論與心法。答對 80% 以上，產生寫上你名字的證書。</p>
+        <p>從 60 題題庫隨機抽 20 題，涵蓋三個模組、功能演示、審查實戰、方法論與心法。答對 80% 以上，產生寫上你名字的證書。</p>
         <ul class="mod-tags"><li>20 題</li><li>即時解析</li><li>結業證書</li></ul>
         <span class="mod-go">開始測驗 →</span>
       </a>
@@ -613,7 +617,7 @@ main:focus{outline:none}
 
 <section id="glossary" class="chapter">
   <div class="wrap">
-    <header class="ch-head reveal"><span class="ch-num">◆</span><div><h2>名詞速查</h2><p>各模組與功能演示館的關鍵名詞，一頁查完。點連結跳到對應頁面。</p></div></header>
+    <header class="ch-head reveal"><span class="ch-num">◆</span><div><h2>名詞速查</h2><p>各模組、功能演示館與審查實戰的關鍵名詞，一頁查完。點連結跳到對應頁面。</p></div></header>
     <div class="reveal">
       <div class="gl-bar">
         <label class="gl-search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="glQ" type="search" placeholder="搜尋名詞，例如：延遲載入、tmux、Haiku" aria-label="搜尋名詞"></label>
@@ -624,6 +628,7 @@ main:focus{outline:none}
           <button class="chip-btn c-green" data-m="goal">/goal</button>
           <button class="chip-btn c-purple" data-m="demos">功能演示館</button>
           <button class="chip-btn c-blue" data-m="wf">方法論館</button>
+          <button class="chip-btn c-accent" data-m="review">審查實戰</button>
         </div>
         <span class="gl-count" id="glCount"></span>
       </div>
@@ -637,13 +642,14 @@ main:focus{outline:none}
     <div class="about-grid reveal">
       <div class="about-card">
         <h3>這是什麼</h3>
-        <p>Kevin 整理的 Claude Code 繁體中文互動教材。內容來自 claude-code-zh-tw（claude-code-best-practice 的繁中版）與 Claude Code 官方文件，用動畫、終端機模擬和逐步練習，把文章變成可以動手玩的課程。</p>
-        <ul class="about-stats"><li><b>11</b>個頁面</li><li><b>211</b>條心法</li><li><b>13</b>個功能演示</li><li><b>6</b>套方法論</li><li><b>252</b>筆參考資料</li><li><b>57</b>題結業題庫</li></ul>
+        <p>Kevin 整理的 Claude Code 繁體中文互動教材。內容來自 claude-code-zh-tw（claude-code-best-practice 的繁中版）、Claude Code 官方文件與 Claude Code Masterclass 電子報，用動畫、終端機模擬和逐步練習，把文章變成可以動手玩的課程。</p>
+        <ul class="about-stats"><li><b>12</b>個頁面</li><li><b>211</b>條心法</li><li><b>13</b>個功能演示</li><li><b>6</b>套方法論</li><li><b>253</b>筆參考資料</li><li><b>60</b>題結業題庫</li></ul>
         <p class="about-note">沒有帳號、沒有追蹤：學習進度、收藏、測驗成績與深淺色設定只存在你的瀏覽器。發現錯誤或過時的內容，歡迎到 <a href="https://github.com/kevin801221/claude-code-academy/issues" target="_blank" rel="noopener">GitHub</a> 開 issue。</p>
       </div>
       <div class="about-card">
         <h3>更新紀錄</h3>
         <ol class="changelog">
+          <li><time datetime="2026-12-20">2026-12-20</time><div><b><a href="review.html">程式碼審查實戰</a></b>用重複報名的案例比較三種 REVIEW.md 規則，練習寫 intent.md、測試 Hook 故障。手冊新增 /eval-builder，結業題庫增加 3 題。</div></li>
           <li><time datetime="2026-12-09">2026-12-09</time><div><b>課程實作同步</b>新增五個課堂問題、兩個延伸實作、Graphify／WorkshopFlow／AgenticRAG 三個專題的操作入口；標明學生 ZIP 與完整 repo 的內容差異，補上來源、路徑、prompt、搜尋與相關章節連結。</div></li>
           <li><time datetime="2026-11-09">2026-11-09</time><div><b>v5</b>新增新手教學、參考手冊、結業測驗（含證書）；心法集擴充到 24 份來源、211 條，可以收藏；首頁加入今日心法、八站路線與完成標記；改善對比度、鍵盤操作與載入速度。</div></li>
           <li><time datetime="2026-11-08">2026-11-08</time><div><b>v4</b>更名為「Kevin 的 Claude Code 互動學院」；全站搜尋（⌘K）、404 頁、學習路線與學習進度；功能演示館新增 Worktrees、Session、脈絡管理、Headless；依官方文件校正 Memory 與 Agent Teams。</div></li>
@@ -659,13 +665,14 @@ main:focus{outline:none}
   <div class="wrap">
     <h3>資料來源</h3>
     <ul>
+      <li><a href="https://newsletter.claudecodemasterclass.com/" target="_blank" rel="noopener">Joe 的 Claude Code Masterclass 電子報</a> · <a href="review.html">學院實戰選讀</a></li>
       <li><a href="https://github.com/kevin801221/claude-code-zh-tw/blob/main/best-practice/claude-memory.md" target="_blank" rel="noopener">best-practice/claude-memory.md</a></li>
       <li><a href="https://github.com/kevin801221/claude-code-zh-tw/blob/main/implementation/claude-agent-teams-implementation.md" target="_blank" rel="noopener">implementation/claude-agent-teams-implementation.md</a></li>
       <li><a href="https://github.com/kevin801221/claude-code-zh-tw/blob/main/implementation/claude-goal-implementation.md" target="_blank" rel="noopener">implementation/claude-goal-implementation.md</a></li>
     </ul>
-    <p>內容整理自 claude-code-zh-tw（claude-code-best-practice 的繁體中文版）。各頁動畫與模擬器為示意，實際行為以 Claude Code 官方文件為準。</p>
+    <p>各頁動畫與模擬器均為示意，實際行為以 Claude Code 官方文件為準。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html" aria-current="page">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html" aria-current="page">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a><a href="review.html">審查實戰</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {
@@ -889,8 +896,12 @@ const me = $('#mExam'); if (me) { me.textContent = best == null ? '尚未挑戰'
 /*/cc-dash-js*/
 
 /* glossary */
-const MOD = { memory: ['Memory', 'c-accent', 'memory.html'], teams: ['Agent Teams', 'c-blue', 'agent-teams.html'], goal: ['/goal', 'c-green', 'goal.html'], demos: ['功能演示館', 'c-purple', 'demos.html'], wf: ['方法論館', 'c-blue', 'workflows.html'] };
+const MOD = { review: ['審查實戰', 'c-accent', 'review.html'], memory: ['Memory', 'c-accent', 'memory.html'], teams: ['Agent Teams', 'c-blue', 'agent-teams.html'], goal: ['/goal', 'c-green', 'goal.html'], demos: ['功能演示館', 'c-purple', 'demos.html'], wf: ['方法論館', 'c-blue', 'workflows.html'] };
 const TERMS = [
+  { t: '/eval-builder', m: 'review', h: 'review.html#eval', d: '用歷史 PR 評測 /code-review。召回率（Recall）看抓到幾個已知問題，雜訊（Noise）看對照組每次審查的平均留言數。' },
+  { t: 'REVIEW.md', m: 'review', h: 'review.html#eval', d: '記錄專案的審查規則。可先用歷史 PR 測試候選規則，再決定是否合併到預設分支。' },
+  { t: 'intent.md', m: 'review', h: 'review.html#intent', d: '團隊用來記錄問題、期望結果、影響範圍、限制與待確認事項的需求文件。請明確指示 Claude 讀取。' },
+  { t: 'onFailure', m: 'review', h: 'review.html#hooks', d: '同步 PreToolUse 的 command Hook 設為 block 時，如果檢查腳本無法啟動或逾時，Claude Code 會擋下這次工具呼叫。' },
   { t: 'CLAUDE.md', m: 'memory', d: '寫給 Claude 的 Markdown 指令檔，提供持久脈絡。結構良好的 CLAUDE.md 是改善 Claude Code 表現最有效的單一手段。' },
   { t: '祖先載入', m: 'memory', d: '啟動時從當前工作目錄往上走到檔案系統根目錄，立即載入沿途找到的每一個 CLAUDE.md。' },
   { t: '後代載入（延遲載入）', m: 'memory', d: '子目錄的 CLAUDE.md 不在啟動時載入，等 Claude 在 session 中讀取該子目錄的檔案時才納入。' },
@@ -939,7 +950,7 @@ function renderGl() {
   const list = TERMS.filter(x => (glM === 'all' || x.m === glM) && (!q || (x.t + ' ' + x.d).toLowerCase().replace(/&lt;/g, '<').replace(/&gt;/g, '>').includes(q)));
   $('#glGrid').innerHTML = list.length ? list.map((x, i) => {
     const M = MOD[x.m];
-    return '<div class="term-card ' + M[1] + '" style="--i:' + i + '"><h3>' + x.t + '</h3><p>' + x.d + '</p><a href="' + (x.h || M[2]) + '">→ ' + M[0] + (x.m === 'demos' || x.m === 'wf' ? '' : ' 模組') + '</a></div>';
+    return '<div class="term-card ' + M[1] + '" style="--i:' + i + '"><h3>' + x.t + '</h3><p>' + x.d + '</p><a href="' + (x.h || M[2]) + '">→ ' + M[0] + (['demos', 'wf', 'review'].includes(x.m) ? '' : ' 模組') + '</a></div>';
   }).join('') : '<div class="empty" style="grid-column:1/-1">找不到符合的名詞</div>';
   $('#glCount').textContent = list.length + ' 個名詞';
 }

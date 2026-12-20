@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>程式碼審查實戰｜Kevin 的 Claude Code 互動學院</title><!--cc-meta-->
+<meta name="description" content="用重複報名的案例練習 Claude Code /eval-builder。比較 REVIEW.md 規則的召回率與雜訊，再寫 intent.md、測試 Hook 故障時的行為。">
+<link rel="canonical" href="https://kevin801221.github.io/claude-code-academy/review.html">
+<meta property="og:url" content="https://kevin801221.github.io/claude-code-academy/review.html">
+<meta property="og:title" content="程式碼審查實戰｜Kevin 的 Claude Code 互動學院">
+<meta property="og:description" content="用重複報名的案例練習 Claude Code /eval-builder。比較 REVIEW.md 規則的召回率與雜訊，再寫 intent.md、測試 Hook 故障時的行為。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kevin 的 Claude Code 互動學院">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://kevin801221.github.io/claude-code-academy/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kevin 的 Claude Code 互動學院">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kevin801221.github.io/claude-code-academy/og.png">
+<meta name="theme-color" content="#c65f3c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23d9734e'/%3E%3Cstop offset='1' stop-color='%237c4ddb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='800' fill='white' text-anchor='middle'%3ECC%3C/text%3E%3C/svg%3E">
+<!--/cc-meta-->
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('cm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --bg:#faf7f2; --surface:#ffffff; --surface-2:#f3eee6; --text:#1d1915; --muted:#6b635a; --border:#e6ded2;
+  --accent:#c65f3c; --accent-2:#e8916a; --accent-soft:#fbe8de;
+  --green:#1f8456; --green-soft:#dbf1e5;
+  --blue:#2c6bc4; --blue-soft:#e0eafa;
+  --purple:#7646d6; --purple-soft:#ece4fc;
+  --red:#c2364a; --red-soft:#fbe0e4;
+  --yellow:#c9922a;
+  --term-bg:#1b1815; --term-text:#efe9e0; --term-muted:#9a9187;
+  --shadow:0 1px 2px rgba(40,30,20,.05),0 8px 24px rgba(40,30,20,.07);
+  --mod:var(--accent); --mod-soft:var(--accent-soft); --mod-2:var(--purple);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#13110f; --surface:#1c1916; --surface-2:#262220; --text:#efe9e0; --muted:#a59c91; --border:#37302a;
+    --accent:#e8845c; --accent-2:#f2a581; --accent-soft:#3a251b;
+    --green:#4cc38a; --green-soft:#16302a; --blue:#6ea4f0; --blue-soft:#182a44;
+    --purple:#ab8cf6; --purple-soft:#2a2142; --red:#f06b7d; --red-soft:#3d1c22; --yellow:#e0b252;
+    --term-bg:#0c0b0a; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#13110f; --surface:#1c1916; --surface-2:#262220; --text:#efe9e0; --muted:#a59c91; --border:#37302a;
+  --accent:#e8845c; --accent-2:#f2a581; --accent-soft:#3a251b;
+  --green:#4cc38a; --green-soft:#16302a; --blue:#6ea4f0; --blue-soft:#182a44;
+  --purple:#ab8cf6; --purple-soft:#2a2142; --red:#f06b7d; --red-soft:#3d1c22; --yellow:#e0b252;
+  --term-bg:#0c0b0a; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+body.m-teams{--mod:var(--blue);--mod-soft:var(--blue-soft);--mod-2:var(--purple)}
+body.m-goal{--mod:var(--green);--mod-soft:var(--green-soft);--mod-2:var(--blue)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+main{overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:55;background:var(--bg)}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+p{margin:0 0 1em}
+a{color:var(--mod)}
+code{font-family:var(--mono);font-size:.86em;background:var(--surface-2);border:1px solid var(--border);padding:.05em .4em;border-radius:6px;word-break:break-word}
+.c-accent{--c:var(--accent);--c-soft:var(--accent-soft)}
+.c-green{--c:var(--green);--c-soft:var(--green-soft)}
+.c-blue{--c:var(--blue);--c-soft:var(--blue-soft)}
+.c-purple{--c:var(--purple);--c-soft:var(--purple-soft)}
+.c-red{--c:var(--red);--c-soft:var(--red-soft)}
+.hint{font-weight:400;font-size:12.5px;color:var(--muted)}
+.ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:60;pointer-events:none}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mod),var(--mod-2))}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;gap:12px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--text);text-decoration:none;white-space:nowrap;flex:none}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--purple));color:#fff;display:grid;place-items:center;font:800 11.5px var(--mono)}
+.crumb{flex:none;color:var(--mod);font-weight:700;font-size:14px;white-space:nowrap}
+.chapters{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chapters::-webkit-scrollbar{display:none}
+.chapters a{flex:none;padding:5px 11px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:color .2s,background .2s}
+.chapters a:hover{color:var(--text);background:var(--surface-2)}
+.chapters a.on{color:var(--mod);background:var(--mod-soft);font-weight:600}
+.icon-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center}
+.icon-btn svg{width:18px;height:18px}
+@media (max-width:760px){.brand-text{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 15px/1.2 var(--sans);cursor:pointer;text-decoration:none;transition:transform .15s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--mod);border-color:var(--mod);color:#fff}
+.btn.small{padding:6px 13px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,[role="button"]:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mod);outline-offset:2px}
+
+/* hero */
+.hero{padding:68px 0 64px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--border) 1.2px,transparent 1.2px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse at 72% 40%,#000 15%,transparent 68%);mask-image:radial-gradient(ellipse at 72% 40%,#000 15%,transparent 68%);animation:drift 40s linear infinite;pointer-events:none}
+@keyframes drift{to{background-position:220px 110px}}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative}
+.eyebrow{display:inline-block;font:700 12.5px var(--sans);letter-spacing:.06em;color:var(--mod);background:var(--mod-soft);padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.6vw,60px);letter-spacing:-.02em;margin-bottom:18px}
+.grad{background:linear-gradient(90deg,var(--mod),var(--mod-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--muted);max-width:32em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* chapters */
+.chapter{padding:84px 0;border-top:1px solid var(--border)}
+.ch-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:34px}
+.ch-num{font:800 14px var(--mono);color:var(--mod);background:var(--mod-soft);padding:6px 10px;border-radius:10px;flex:none;margin-top:5px}
+.ch-head h2{font-size:clamp(25px,3.4vw,36px);letter-spacing:-.01em}
+.ch-head p{margin:.45em 0 0;color:var(--muted);max-width:46em}
+.js .reveal{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.js .reveal:not(.in){transform:translateY(14px)}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.panel-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface-2);border-radius:12px;border:1px solid var(--border)}
+.seg button{border:0;background:transparent;color:var(--muted);font:600 14px var(--sans);padding:8px 14px;border-radius:9px;cursor:pointer;transition:.2s}
+.term{background:var(--term-bg);border-radius:14px;overflow:hidden;font:13px/1.75 var(--mono);color:var(--term-text);min-width:0}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:rgba(255,255,255,.05)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:8px;color:var(--term-muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+footer{padding:56px 0 70px;border-top:1px solid var(--border);color:var(--muted);font-size:14.5px}
+footer h3{color:var(--text);font-size:17px;margin:0 0 10px}
+footer ul{padding-left:20px;margin:0 0 18px}
+footer li{margin:4px 0}
+@media (max-width:900px){
+  .hero-grid,.grid-2{grid-template-columns:1fr}
+  .hero-grid{gap:36px}
+}
+@media (max-width:600px){
+  .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .chapter{padding:60px 0}
+  .hero{padding:44px 0 48px}
+  .panel-card{padding:16px}
+  .ch-head{gap:12px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+.ccp-ov{position:fixed;inset:0;z-index:300;background:rgba(12,10,8,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;justify-content:center;align-items:flex-start;padding:calc(env(safe-area-inset-top,0px) + 9vh) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.ccp-ov[hidden]{display:none}
+.ccp{width:min(680px,100%);max-height:min(74vh,660px);display:flex;flex-direction:column;border-radius:18px;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;animation:ccpIn .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes ccpIn{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+.ccp-top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border);color:var(--muted)}
+.ccp-top svg{width:18px;height:18px;flex:none}
+.ccp-top input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:16px var(--sans);outline:none}
+.ccp-top input::-webkit-search-cancel-button{display:none}
+.ccp kbd{font:600 11px var(--mono);padding:2px 6px;border-radius:6px;border:1px solid var(--border);color:var(--muted);background:var(--surface-2);white-space:nowrap}
+.ccp-list{overflow-y:auto;padding:6px 8px 10px;overscroll-behavior:contain}
+.ccp-g{font:700 11.5px var(--sans);color:var(--muted);letter-spacing:.06em;padding:12px 10px 4px}
+.ccp-i{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;color:var(--text);text-decoration:none}
+.ccp-i.on{background:var(--surface-2);box-shadow:inset 3px 0 0 var(--c,var(--accent))}
+.ccp-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 12px var(--sans);background:var(--c-soft,var(--surface-2));color:var(--c,var(--muted));flex:none}
+.ccp-i .tx{min-width:0;flex:1}
+.ccp-i b{display:block;font-size:14.5px;font-weight:600;line-height:1.35}
+.ccp-i small{display:block;font-size:12px;color:var(--muted);line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccp-i mark{background:color-mix(in srgb,var(--c,var(--accent)) 28%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.ccp-empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:14px}
+.ccp-foot{display:flex;gap:14px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+.cc-credit{font-size:13px;color:var(--muted);border-top:1px solid var(--border);margin:22px 0 0;padding-top:16px}
+.cc-credit a{color:inherit}
+.cc-foot-nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:24px 0 0;padding-top:18px;border-top:1px solid var(--border);font-size:14px}
+.cc-foot-nav a{color:var(--muted);text-decoration:none;font-weight:600}
+.cc-foot-nav a:hover{color:var(--text);text-decoration:underline}
+.cc-foot-nav a[aria-current="page"]{color:var(--text)}
+.cc-foot-nav + .cc-credit{border-top:0;margin-top:10px;padding-top:0}
+@media (max-width:600px){.ccp-foot .ccp-k{display:none}.ccp-ov{padding-top:calc(env(safe-area-inset-top,0px) + 12px)}.ccp{max-height:calc(100vh - 40px)}}
+/* a11y: skip link */
+.skip{position:fixed;left:max(12px,env(safe-area-inset-left,0px));top:-80px;z-index:400;padding:10px 16px;border-radius:10px;background:var(--text);color:var(--bg);font:700 14px var(--sans);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:top .2s}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px);outline:2px solid var(--accent);outline-offset:2px}
+main:focus{outline:none}
+/* a11y: light-mode contrast (WCAG AA 4.5:1 for text on bg, soft tints and white) */
+:root{--accent:#a64f32;--green:#1c784e;--blue:#2a66bc;--red:#ba3347}
+
+/* Code review lab */
+:root[data-theme="dark"] .btn.primary{color:#16120f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#16120f}}
+main,footer{overflow-wrap:anywhere}
+.hero{padding:60px 0}
+.hero-grid{grid-template-columns:1.12fr 1fr;gap:38px}
+.hero-grid>*,.grid-2>*,.ch-head>div{min-width:0}
+.hero h1{font-size:clamp(32px,4.4vw,54px)}
+.hero-cta{margin:22px 0 0}
+.chapter{padding:58px 0}
+.ch-head{margin-bottom:24px}
+.ch-head h2{font-size:clamp(24px,3.1vw,33px)}
+.ch-head p{max-width:52em}
+.ch-num{font-size:15px}
+h3{font-size:20px;margin-bottom:12px}
+small,.caption,.sources{color:var(--muted);font-size:14px}
+.sources{margin:20px 0 0}
+.sources a,footer a{text-underline-offset:3px}
+.term{box-shadow:0 16px 34px rgba(32,21,12,.15);background:#211e1b}
+.term-bar span{color:#cdc3b8}
+.trace{padding:20px 24px;color:#f8eee2;font:15px/1.65 var(--sans)}
+.trace-head,.copy-head,.score,.trace-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.trace-head{font:600 14px/1.6 var(--mono);color:#f4bb96}
+.trace-head span{color:#ded1bf;font-weight:400}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:22px 0 15px}
+.seats i{height:27px;border:1px solid #8e8277;border-radius:6px 6px 4px 4px;box-shadow:inset 0 -5px 0 #48413a}
+.seats i:first-child{background:#73d9a2;box-shadow:inset 0 -5px 0 #458763;border-color:#73d9a2}
+.retrying .seats i:nth-child(2){background:#ff9584;box-shadow:inset 0 -5px 0 #ba5344;border-color:#ff9584}
+.trace-line{display:flex;align-items:baseline;gap:12px;margin:4px 0}
+.trace-line b{font:600 14px var(--mono);color:#73d9a2}
+#second{color:#d7cbc0}
+.retrying #second,.retrying #second b{color:#ffae9e}
+.trace-foot{border-top:1px dashed #675e56;margin-top:18px;padding-top:16px}
+.trace-foot strong{font:700 22px var(--mono);margin:0 4px}
+#retry{background:#f6e9d8;color:#2a201b;border:0;font-size:14px}
+#retry:focus-visible{outline-color:#ffbc93}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;align-items:stretch;padding:0;overflow:hidden}
+.lab-grid>div{padding:clamp(18px,2.3vw,28px);min-width:0}
+.results{background:color-mix(in srgb,var(--surface-2) 50%,var(--surface));border-left:1px solid var(--border)}
+.seg{display:flex;gap:4px;margin-bottom:16px}
+.seg button{flex:1;min-height:40px;padding:7px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.seg button:hover{color:var(--text)}
+.rule{margin:0 0 14px;font-size:16px;min-height:3.5em}
+.copy-head{margin:0 0 10px;font:700 14px/1.6 var(--mono)}
+.copy-head button{min-height:32px}
+.measure{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.measure strong{display:block;font:700 clamp(22px,3vw,32px)/1.5 var(--mono);color:var(--green)}
+.measure div+div strong{color:var(--purple)}
+.measure b{font-size:14px}
+.measure small{display:block}
+.measure div+div{padding-left:18px;border-left:1px solid var(--border)}
+.score{padding:9px 0;border-top:1px solid var(--border);font-size:15px}
+.score b{font:600 14px/1.5 var(--mono);color:var(--green)}
+.score .miss{color:var(--red)}
+.results .caption{margin:0 0 10px}
+#reading{margin:12px 0 0}
+#reading::before{content:"判讀";color:var(--accent);font-weight:700;margin-right:.6em}
+.math{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
+.math p{margin:0;font-size:15px}
+details{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-top:22px;padding:0 20px}
+summary{font-weight:700;cursor:pointer;padding:16px 0}
+summary:focus-visible,select:focus-visible{outline:2px solid var(--mod);outline-offset:3px}
+details[open] summary{color:var(--mod)}
+ol{padding-left:1.5em}
+ol li{padding-left:4px;margin:10px 0}
+ol li::marker{color:var(--accent);font-weight:700}
+.paper{border-top:3px solid var(--purple);padding:22px 24px 18px}
+.paper h3{font:700 16px var(--mono);color:var(--purple)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:16px 0 0}
+dt{font-weight:700}
+dd{margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--term-bg);color:var(--term-text);margin:0 0 14px;padding:19px;border-radius:12px;font:14px/1.7 var(--mono);tab-size:2}
+#interview{font:16px/1.8 var(--sans)}
+.note{border-left:3px solid var(--accent);padding:0 0 0 14px;margin:16px 0 0}
+.hook-test label{display:block;font-weight:700;font-size:14px;margin:16px 0 5px}
+select{width:100%;border-radius:9px;background:var(--bg);color:var(--text);border:1px solid var(--border);font:16px/1.5 var(--sans);padding:10px}
+#verdict{padding:14px 16px;margin:18px 0 0;border-radius:10px;background:var(--blue-soft)}
+#verdict.block{background:var(--accent-soft)}
+#verdict b{display:block;margin-bottom:2px}
+#copyStatus:not(:empty){position:fixed;z-index:60;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--surface);font-size:14px;border-radius:10px;padding:10px 18px;max-width:90%;width:max-content}
+[hidden]{display:none}
+html:not(.js) .js-only{display:none}
+@media(max-width:365px){
+  .topbar-inner .chapters{justify-content:flex-start;gap:3px}
+  .topbar-inner .chapters a{font-size:12px;padding:5px 2px}
+}
+@media(max-width:900px){
+  .hero-grid,.lab-grid,.math{grid-template-columns:1fr}
+  .hero-grid,.grid-2{gap:24px}
+  .hero .term{max-width:550px;width:100%}
+  .results{border:0;border-top:1px solid var(--border)}
+  .math{gap:10px}
+  .rule{min-height:auto}
+}
+@media(max-width:600px){
+  .hero,.chapter,footer{padding:38px 0}
+  .ch-head{display:block;margin-bottom:18px}
+  .ch-num{display:inline-block;margin:0 0 10px}
+  .lead{font-size:16px}
+  .trace{padding:17px}
+  .seats{gap:4px;margin-top:14px}
+  .seats i{height:22px}
+  .seg button{padding:6px 3px;font-size:14px}
+  .measure div+div{padding-left:12px}
+  .measure small,.caption{font-size:13px}
+  .paper,details{padding-left:16px;padding-right:16px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd:not(:last-child){margin-bottom:8px}
+  .hero-cta .btn{padding:10px 14px}
+  .chapters{gap:0;justify-content:space-evenly}
+  .chapters a{padding:6px 4px;font-size:13px}
+  .chapters a:last-child{display:none}
+  .topbar-inner{gap:7px}
+  pre{font-size:13px;padding:14px}
+}
+</style>
+</head>
+<body class="review-page">
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="progress"><span id="progressBar"></span></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">CC</span><span class="brand-text">Kevin 的 Claude Code 互動學院</span></a>
+    <nav class="chapters" id="chapterNav" aria-label="審查實戰導覽"><a href="#eval">審查實驗</a><a href="#intent">需求訪談</a><a href="#hooks">Hook 測試</a><a href="index.html">學院首頁</a></nav>
+    <button class="icon-btn" id="ccSearchBtn" aria-label="搜尋全站（⌘K）" title="搜尋全站（⌘K）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="icon-btn" id="themeBtn" aria-label="切換深色／淺色"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">程式碼審查實戰 · Claude Code Masterclass 選讀</span>
+      <h1>報名一次，<br><span class="grad">怎麼扣了兩個名額？</span></h1>
+      <p class="lead">小安按下報名，網路斷了。手機自動重送，系統卻把同一人算了兩次。試著重現這個 bug，再看哪一條審查規則能抓到它。</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#eval">比較審查規則 ↓</a>
+        <a class="btn" href="#intent">寫需求</a>
+        <a class="btn" href="#hooks">測 Hook</a>
+      </div>
+    </div>
+    <div class="term" id="incident">
+      <div class="term-bar"><i></i><i></i><i></i><span>報名系統 · 模擬紀錄</span></div>
+      <div class="trace">
+        <div class="trace-head">POST /enroll <span>PR #31</span></div>
+        <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="trace-line"><b>01</b>小安報名成功，回應途中斷線。</div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="trace-line" id="second"><b>02</b><span>手機準備重送同一筆報名。</span></div>
+          <div class="trace-foot">
+            <span>剩餘 <strong id="seats">9</strong> / 10 席</span>
+            <button class="btn js-only" id="retry">重送同一筆報名</button>
+          </div>
+        </div>
+        <noscript>重送後只剩 8 席，正確結果應該是 9 席。</noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="eval" class="chapter">
+  <div class="wrap">
+    <header class="ch-head">
+      <span class="ch-num">01</span>
+      <div>
+        <h2>換一條 REVIEW.md 規則，能多抓到什麼？</h2>
+        <p><code>/eval-builder</code> 會拿過去的程式碼變更（Pull Request，簡稱 PR）重跑 <code>/code-review</code>。這裡用兩筆出過錯的 PR 和兩筆沒有已知問題的 PR 做對照。試試哪條規則能抓到重複扣位，又不增加多餘留言。</p>
+      </div>
+    </header>
+    <div class="lab-grid panel-card">
+      <div>
+        <div class="seg js-only" role="group" aria-label="選擇審查規則">
+          <button data-rule="base" aria-pressed="true">原本規則</button>
+          <button data-rule="broad" aria-pressed="false">全面提醒</button>
+          <button data-rule="specific" aria-pressed="false">精準檢查</button>
+        </div>
+        <div class="copy-head">REVIEW.md <button class="btn small js-only" data-copy="rule">複製規則</button></div>
+        <p class="rule" id="rule">報名功能有異動時，檢查額滿的課程是否仍接受報名。</p>
+        <div class="caption">每筆 PR 審查 3 次。右側數字是把該問題列為 important（重要）的次數。</div>
+        <div class="score"><span>#31 重複扣名額</span><b class="miss">1 / 3</b></div>
+        <div class="score"><span>#31 重複寄確認信</span><b class="miss">0 / 3</b></div>
+        <div class="score"><span>#42 額滿仍能報名</span><b>3 / 3</b></div>
+      </div>
+      <div class="results" role="status" aria-atomic="true">
+        <p class="caption">教學模擬 · 虛構數據，未呼叫 Claude</p>
+        <div class="measure">
+          <div><b>Recall 召回率</b><strong id="recall">1 / 3</strong><small>抓到的已知問題</small></div>
+          <div><b>Noise 雜訊</b><strong id="noise">0.5</strong><small>每次審查的平均留言數</small></div>
+        </div>
+        <div class="caption" id="comments">對照組共 6 次審查，累計 3 則留言。</div>
+        <p id="reading">只抓到額滿的問題。重送時多扣一席、又寄一封信，兩個問題都漏掉了。</p>
+        <noscript>改成「檢查同一學員、同一場次的重送是否重複扣位或寄信」，模擬結果為 3 / 3，雜訊仍是 0.5。若要求全面列出所有風險，也抓到 3 / 3，但雜訊增到 3.0。</noscript>
+      </div>
+    </div>
+    <div class="math">
+      <p><b>為什麼分母是 3？</b> #31 有兩個 bug，#42 有一個。每個 bug 要有過半的審查列為重要才算抓到，三次裡至少要有兩次。</p>
+      <p><b>雜訊怎麼算？</b> 以原本規則為例，兩筆對照 PR 各審三次，三則留言除以六次就是每次 0.5 則。若查出留言真的指出了 bug，標記後就能把它排除在雜訊之外。</p>
+    </div>
+    <details id="run">
+      <summary>在自己的專案跑 /eval-builder，需要什麼？</summary>
+      <p><b>先確認環境與費用。</b> 目前為公開測試版，需 Claude Code v2.1.346 以上、以 Claude 訂閱登入、開啟遙測並允許讀取功能旗標，使用支援的模型（例如 Opus 5.5）。API 金鑰、Opus 5 和啟用 HIPAA 的組織不適用。原生 Windows 需要 Git Bash。若組織政策不允許，留在上方模擬器練習即可。</p>
+      <ol>
+        <li><b>選案例。</b> 在有完整修復或還原紀錄的 Git 專案根目錄啟動 Claude Code，輸入 <a href="reference.html#cmd-eval-builder">/eval-builder</a>。逐筆確認哪一筆 PR 引入了問題，別把修復它的 PR 選進來。再挑性質相近、沒有已知問題的 PR 當對照。把核對過的案例存到 <code>.claude/code-review/eval/</code>。</li>
+        <li><b>估用量。</b> 建立案例與執行評測都會計入用量。預設以 <code>high</code> 對每筆 PR 審三次，四筆就要審十二次。核准前看清楚次數與費用上限，實際總額可能超過畫面上的上限。</li>
+        <li><b>量出自然波動。</b> 先用少量案例試跑。正式比較時，官方建議至少 20 筆曾引入 bug 的 PR 和同樣多的對照 PR。固定版本、模型與案例，不改規則先跑兩輪，記下兩次分數的差距。</li>
+        <li><b>一次只改一條。</b> 在專案根目錄的 <code>REVIEW.md</code> 加上候選規則，重跑評測。比較變化有沒有超過自然波動，並檢查新增和消失的留言。確認能改善審查，再將規則合併到預設分支。</li>
+      </ol>
+      <p class="caption">一般的 <a href="https://code.claude.com/docs/en/code-review-local" target="_blank" rel="noopener">本機 /code-review</a> 會讀取上次 fetch 時 origin 預設分支的根層規則。評測可在合併前試新規則。GitHub 上的託管審查服務另行執行，結果可能不同。</p>
+    </details>
+    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/claude-code-eval-builder-deep-dive" target="_blank" rel="noopener">Joe 的 Eval Builder 實作（12/20）</a>　<a href="https://code.claude.com/docs/en/eval-builder" target="_blank" rel="noopener">官方評測指南</a></p>
+  </div>
+</section>
+
+<section id="intent" class="chapter">
+  <div class="wrap">
+    <header class="ch-head">
+      <span class="ch-num">02</span>
+      <div>
+        <h2>改程式前，先問清楚怎樣算「同一次」</h2>
+        <p>停用報名按鈕能防止連點，手機斷線後仍可能自動重送。先用 <code>intent.md</code> 寫下學員需要的結果，讓負責人確認，再討論實作方式。</p>
+      </div>
+    </header>
+    <div class="grid-2">
+      <article class="panel-card paper">
+        <h3>intent.md　／　報名重送草稿</h3>
+        <dl>
+          <dt>問題</dt><dd>學員只按了一次報名，斷線後卻占了兩個名額。</dd>
+          <dt>預期結果</dt><dd>同一學員重送同一場次的有效報名，仍只占一席、只收到一封確認信。</dd>
+          <dt>影響範圍</dt><dd>學員、課務人員、報名系統與通知服務。</dd>
+          <dt>限制</dt><dd>保留現有報名紀錄，其他學員仍可正常報名。</dd>
+          <dt>待確認</dt><dd>取消後重新報名，應該再寄一封確認信嗎？</dd>
+        </dl>
+      </article>
+      <div>
+        <div class="copy-head">給 Claude 的訪談任務 <button class="btn small js-only" data-copy="interview">複製提示詞</button></div>
+        <pre id="interview">我收到一則回報，學員只按一次報名，卻占了兩個名額。請先訪談我，每次只問一題。從「哪兩次操作應算同一筆」開始，接著釐清取消後重報的情況。
+
+把答案整理成一頁 intent.md 草稿，列出問題、預期結果、影響範圍、限制與待確認事項。未知的部分留給我決定。先在對話中給我看，不改檔案。</pre>
+        <p class="caption">換成自己的案例時，記得一起改掉第一段的訪談問題。負責人確認後再存檔、納入版本控制。下一步可直接請 Claude「讀取 intent.md，把已確認的行為整理成 spec.md 草稿」。</p>
+      </div>
+    </div>
+    <p class="note"><b>檔名各有用途。</b> <code>intent.md</code> 是團隊約定的需求文件，要在任務中指定讀取或明確匯入。長期專案指引放在 <a href="memory.html">CLAUDE.md</a>，審查時要找的具體問題則寫進 <code>REVIEW.md</code>。</p>
+    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/claude-code-intentmd-masterclass" target="_blank" rel="noopener">Joe 的需求訪談（9/9）</a>　<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">Anthropic 軟體開發流程</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">專案記憶與匯入</a></p>
+  </div>
+</section>
+
+<section id="hooks" class="chapter">
+  <div class="wrap">
+    <header class="ch-head">
+      <span class="ch-num">03</span>
+      <div>
+        <h2>檢查腳本壞了，Claude 還能執行指令嗎？</h2>
+        <p>團隊想在 Claude 用 Bash 操作報名專案前，先確認連到測試環境。假設負責檢查的腳本被移走了，這次操作還要繼續嗎？切換下方兩個選項，看同步 <code>PreToolUse</code> Hook 怎麼決定。</p>
+      </div>
+    </header>
+    <div class="grid-2">
+      <div class="panel-card hook-test">
+        <h3>模擬一次 Bash 呼叫</h3>
+        <div class="js-only">
+          <label for="outcome">腳本執行結果</label>
+          <select id="outcome">
+            <option value="error">找不到腳本、逾時或 exit 1</option>
+            <option value="deny">exit 2 · 明確拒絕</option>
+            <option value="ok">exit 0 · 沒有額外輸出</option>
+          </select>
+          <label for="policy">檢查故障時的處理方式（onFailure）</label>
+          <select id="policy">
+            <option value="continue">continue · 繼續</option>
+            <option value="block">block · 阻擋</option>
+          </select>
+          <div id="verdict" role="status" aria-atomic="true"><b></b><span></span></div>
+        </div>
+        <noscript>檢查故障時，continue 會繼續一般權限流程，block 會擋下工具。exit 2 一律拒絕，exit 0 且沒有額外輸出則繼續檢查權限。</noscript>
+        <p class="note">必須通過的檢查，可把 <code>onFailure</code> 設為 <code>block</code>。若只是記錄耗時，通常可以選 <code>continue</code>。本例模擬 Bash。從 v2.1.314 起，Monitor 啟動的 shell 指令也會觸發這條規則。</p>
+      </div>
+      <div>
+        <div class="copy-head">.claude/settings.json <button class="btn small js-only" data-copy="hookConfig">複製阻擋範例</button></div>
+        <pre id="hookConfig">{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{
+        "type": "command",
+        "command": "node",
+        "args": ["${CLAUDE_PROJECT_DIR}/check-lab.js"],
+        "onFailure": "block"
+      }]
+    }]
+  }
+}</pre>
+        <p class="caption">固定示範 <code>block</code>。把 <code>onFailure</code> 寫在個別處理器裡，與 <code>command</code> 同層。同步 command Hook 需 v2.1.295 以上，建議使用最新版。背景執行的 Hook 和 Stop 事件不適用。</p>
+      </div>
+    </div>
+    <details>
+      <summary>動手驗證一次「腳本不存在」</summary>
+      <ol>
+        <li>準備有 Node.js 的空白練習專案，在裡面新建 <code>.claude/settings.json</code>，貼入上方設定。刻意不建立 <code>check-lab.js</code>。這會擋住練習專案中的每一次 Bash 呼叫，請勿覆蓋既有設定。</li>
+        <li>從該專案啟動 Claude Code，確認信任與 Hook 設定後，輸入 <code>/hooks</code> 核對這條規則。請 Claude「只用 Bash 執行一次 ls，若受阻就停止」。</li>
+        <li>確認紀錄顯示檢查失敗、Bash 被阻擋，沒有列出檔案。若指令照常執行，先確認版本、工具名稱與設定來源。結束後關閉工作階段，移除剛新增的測試設定，再重新啟動。</li>
+      </ol>
+    </details>
+    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/last-week-in-claude-code-7-haiku" target="_blank" rel="noopener">Joe 的 Hook 故障實例（10/21）</a>　<a href="https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails" target="_blank" rel="noopener">官方 onFailure 說明</a>　<a href="demos.html#hooks">回學院看八步演示 →</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>帶回專案試試</h3>
+    <p>挑一個最近修好的 bug，用一句話寫下使用者原本期待的行為。找出當初引入問題的 PR，再寫一條可以拿它驗證的審查規則。</p>
+    <p>選題來自 Joe 的 <a href="https://newsletter.claudecodemasterclass.com/" target="_blank" rel="noopener">Claude Code Masterclass</a>，部分原文需訂閱。學院自編報名案例、提示詞與模擬數據。功能說明依 2026 年 12 月 20 日的官方文件整理。</p>
+    <a class="btn" href="index.html#path">回到學習路線</a>
+    <a class="btn primary" href="exam.html">挑戰結業測驗 →</a>
+  </div>
+  <div id="copyStatus" role="status"></div>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a><a href="review.html" aria-current="page">審查實戰</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<script>
+(() => {
+'use strict';
+const root=document.documentElement;
+const themeButton=document.getElementById('themeBtn');
+themeButton.addEventListener('click',()=>{
+  const current=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const next=current==='dark'?'light':'dark';root.dataset.theme=next;
+  try{localStorage.setItem('cm-theme',next)}catch(e){}
+});
+
+const byId=id=>document.getElementById(id);
+byId('retry').addEventListener('click',event=>{
+  const retried=byId('incident').classList.toggle('retrying');
+  byId('seats').textContent=retried?'8':'9';
+  document.querySelector('#second span').textContent=retried?'同一筆又扣了一席，應該還有 9 席。':'手機準備重送同一筆報名。';
+  event.currentTarget.textContent=retried?'重設案例':'重送同一筆報名';
+});
+
+// One count of important reviews per finding, plus comments on six healthy-PR reviews.
+const rules={
+  base:{
+    text:byId('rule').textContent,
+    votes:[1,0,3], comments:[1,0,1,0,0,1],
+    reading:byId('reading').textContent
+  },
+  broad:{
+    text:'審查報名異動時，列出所有可能的錯誤情境。即使只有欄位名稱或文案改動，也逐一提醒重送、寄信和名額風險。',
+    votes:[2,2,3], comments:[4,2,3,3,4,2],
+    reading:'三個問題都抓到了，但連只改文案的 PR 也收到一串提醒。對照組平均每次多了 2.5 則留言。試試縮小規則的適用範圍。'
+  },
+  specific:{
+    text:'報名流程有異動時，確認額滿時系統會拒絕新報名。同一學員重送同場次的有效報名時，若可能重複扣位或寄確認信，請指出觸發路徑。',
+    votes:[3,2,3], comments:[0,1,1,1,0,0],
+    reading:'這組案例下，重複扣位和寄信都被抓到了，雜訊和原本一樣。可以帶這條規則去測更多 PR，確認換一批案例也有效。'
+  }
+};
+const ruleButtons=document.querySelectorAll('[data-rule]');
+function compareRule(key){
+  const rule=rules[key];
+  ruleButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.rule===key)));
+  byId('rule').textContent=rule.text;
+  const reviews=3;
+  const caught=votes=>votes>reviews/2;
+  document.querySelectorAll('.score b').forEach((cell,i)=>{
+    const votes=rule.votes[i];
+    cell.textContent=votes+' / '+reviews;
+    cell.classList.toggle('miss',!caught(votes));
+  });
+  const total=rule.comments.reduce((sum,n)=>sum+n,0);
+  byId('recall').textContent=rule.votes.filter(caught).length+' / '+rule.votes.length;
+  byId('noise').textContent=(total/rule.comments.length).toFixed(1);
+  byId('comments').textContent='對照組共 '+rule.comments.length+' 次審查，累計 '+total+' 則留言。';
+  byId('reading').textContent=rule.reading;
+}
+ruleButtons.forEach(button=>button.addEventListener('click',()=>compareRule(button.dataset.rule)));
+compareRule('base');
+
+function checkHook(){
+  const outcome=byId('outcome').value;
+  const block=outcome==='deny'||(outcome==='error'&&byId('policy').value==='block');
+  const verdict=byId('verdict');
+  verdict.classList.toggle('block',block);
+  verdict.querySelector('b').textContent=block?'擋下這次 Bash 呼叫':'繼續一般權限流程';
+  let reason;
+  if(outcome==='deny') reason='腳本明確拒絕了這次操作。即使選 continue，exit 2 仍然會阻擋。';
+  else if(outcome==='ok') reason='腳本順利執行，沒有要求阻擋。Claude Code 仍會檢查原本的權限。';
+  else reason=block?'腳本無法完成檢查。先修好它，再請 Claude 重試。':'腳本沒有給出判斷，這次故障不會阻止操作。改選 block 看看結果。';
+  verdict.querySelector('span').textContent=reason;
+}
+byId('policy').addEventListener('change',checkHook);
+byId('outcome').addEventListener('change',checkHook);
+checkHook();
+
+let copyTimer;
+document.querySelectorAll('[data-copy]').forEach(button=>{
+  button.addEventListener('click',async()=>{
+    const source=byId(button.dataset.copy);
+    const status=byId('copyStatus');
+    clearTimeout(copyTimer);
+    try{
+      await navigator.clipboard.writeText(source.textContent);
+      status.textContent='已複製到剪貼簿。';
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(source);
+      const selection=window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent='已選取文字，請按 ⌘C 或 Ctrl+C 複製。';
+    }
+    copyTimer=setTimeout(()=>{status.textContent=''},4000);
+  });
+});
+const progress=document.getElementById('progressBar');
+const onScroll=()=>{const el=document.documentElement;progress.style.width=(el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight)*100).toFixed(2)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<!--cc-site-->
+<script src="search-index.js"></script>
+<script>
+(() => {
+'use strict';
+const IDX = window.CC_INDEX || { items: [], map: [] };
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const ICON = { page: ['頁', 'c-accent'], learn: ['教', 'c-green'], mod: ['課', 'c-green'], tip: ['心', 'c-accent'], demo: ['演', 'c-purple'], wf: ['法', 'c-blue'], stage: ['階', 'c-blue'], ref: ['查', 'c-purple'], term: ['詞', 'c-green'] };
+const GROUP = { page: '頁面', learn: '新手教學', mod: '模組章節', demo: '功能演示', wf: '方法論', stage: '方法論的階段', ref: '參考手冊', tip: '心法', term: '名詞' };
+const ORDER = ['page', 'learn', 'mod', 'demo', 'wf', 'ref', 'stage', 'tip', 'term'];
+const BOOST = { page: 3, learn: 2, mod: 2, demo: 2, wf: 2, ref: 1, term: 1, tip: 0, stage: 0 };
+const DATA = (IDX.items || []).map(a => ({ k: a[0], t: a[1], s: a[2], u: a[3], x: (a[1] + ' ' + a[2] + ' ' + (a[4] || '')).toLowerCase() }));
+
+const ov = document.createElement('div');
+ov.className = 'ccp-ov';
+ov.hidden = true;
+ov.innerHTML = '<div class="ccp" role="dialog" aria-modal="true" aria-label="搜尋全站"><div class="ccp-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
+  '<input type="search" id="ccpQ" placeholder="搜尋心法、功能、方法論、名詞…" autocomplete="off" spellcheck="false" aria-label="搜尋全站" aria-controls="ccpList"><kbd>Esc</kbd></div>' +
+  '<div class="ccp-list" id="ccpList" role="listbox"></div><div class="ccp-foot"><span>↑ ↓ 選擇</span><span>Enter 開啟</span><span class="ccp-k">⌘K／Ctrl+K 或 / 隨時叫出</span></div></div>';
+document.body.appendChild(ov);
+const q = ov.querySelector('#ccpQ'), list = ov.querySelector('#ccpList');
+let items = [], act = 0, lastFocus = null;
+
+function hl(text, terms) {
+  const low = text.toLowerCase(), mk = new Array(text.length).fill(false);
+  terms.forEach(t => { let i = low.indexOf(t); while (t && i >= 0) { for (let j = i; j < i + t.length; j++) mk[j] = true; i = low.indexOf(t, i + t.length); } });
+  let out = '', on = false;
+  for (let i = 0; i < text.length; i++) {
+    if (mk[i] && !on) { out += '<mark>'; on = true; }
+    if (!mk[i] && on) { out += '</mark>'; on = false; }
+    out += esc(text[i]);
+  }
+  return on ? out + '</mark>' : out;
+}
+function render() {
+  const raw = q.value.trim(), terms = raw.toLowerCase().split(/\s+/).filter(Boolean);
+  let groups;
+  if (!terms.length) {
+    groups = (IDX.map || []).map(g => ({ name: g.name, rows: g.items.map(a => ({ k: a[0], t: a[1], s: a[2], u: a[3] })) }));
+  } else {
+    const res = [];
+    DATA.forEach(d => {
+      if (!terms.every(t => d.x.includes(t))) return;
+      const tl = d.t.toLowerCase();
+      let sc = BOOST[d.k] || 0;
+      terms.forEach(t => { if (tl.includes(t)) sc += 3; if (tl.startsWith(t)) sc += 2; });
+      res.push([sc, d]);
+    });
+    res.sort((a, b) => b[0] - a[0]);
+    const top = res.slice(0, 60).map(r => r[1]);
+    groups = ORDER.map(k => ({ name: GROUP[k], rows: top.filter(d => d.k === k) })).filter(g => g.rows.length);
+  }
+  items = [];
+  let h = '';
+  groups.forEach(g => {
+    h += '<div class="ccp-g">' + esc(g.name) + '</div>';
+    g.rows.forEach(r => {
+      const i = items.length, ic = ICON[r.k] || ICON.page;
+      items.push(r);
+      h += '<a class="ccp-i ' + ic[1] + '" role="option" id="ccpo' + i + '" data-i="' + i + '" href="' + esc(r.u) + '"><span class="ccp-ic">' + ic[0] + '</span><span class="tx"><b>' + hl(r.t, terms) + '</b>' + (r.s ? '<small>' + hl(r.s, terms) + '</small>' : '') + '</span></a>';
+    });
+  });
+  list.innerHTML = h || (DATA.length ? '<div class="ccp-empty">找不到「' + esc(raw) + '」。換個關鍵字試試，例如 hooks、worktree、脈絡、grill。</div>' : '<div class="ccp-empty">搜尋索引還沒載入（search-index.js）。重新整理頁面再試一次。</div>');
+  setAct(0);
+}
+function setAct(i) {
+  if (!items.length) { q.removeAttribute('aria-activedescendant'); return; }
+  act = (i + items.length) % items.length;
+  list.querySelectorAll('.ccp-i').forEach(a => a.classList.toggle('on', +a.dataset.i === act));
+  const el = list.querySelector('#ccpo' + act);
+  if (el) { el.scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', 'ccpo' + act); }
+}
+function go(i) {
+  const r = items[i];
+  if (!r) return;
+  close(false);
+  location.href = r.u;
+}
+function open() {
+  if (!ov.hidden) return;
+  lastFocus = document.activeElement;
+  ov.hidden = false;
+  q.value = '';
+  render();
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(() => q.focus(), 0);
+}
+function close(restoreFocus) {
+  if (ov.hidden) return;
+  ov.hidden = true;
+  document.documentElement.style.overflow = '';
+  if (restoreFocus !== false && lastFocus && lastFocus.focus) lastFocus.focus();
+}
+q.addEventListener('input', render);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); setAct(act + 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); setAct(act - 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); go(act); }
+});
+ov.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); close(); }
+  if (e.key === 'Tab') {
+    const last = list.querySelector('.ccp-i:last-child') || q;
+    if (e.shiftKey && e.target === q) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && e.target === last) { e.preventDefault(); q.focus(); }
+  }
+});
+ov.addEventListener('click', e => {
+  if (e.target === ov) { close(); return; }
+  const a = e.target.closest('.ccp-i');
+  if (a) { e.preventDefault(); go(+a.dataset.i); }
+});
+list.addEventListener('mousemove', e => { const a = e.target.closest('.ccp-i'); if (a && +a.dataset.i !== act) setAct(+a.dataset.i); });
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (ov.hidden) open(); else close(); return; }
+  const typing = e.target && e.target.closest && e.target.closest('input, textarea, select, [contenteditable]');
+  if (e.key === '/' && ov.hidden && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }
+});
+const btn = document.getElementById('ccSearchBtn');
+if (btn) btn.addEventListener('click', open);
+window.CCSearch = { open, close };
+
+/* skip link: move focus without touching the hash (pages route on hashchange) */
+const skip = document.querySelector('a.skip');
+if (skip) skip.addEventListener('click', e => {
+  const m = document.getElementById('main');
+  if (!m) return;
+  e.preventDefault();
+  m.focus({ preventScroll: true });
+  m.scrollIntoView({ block: 'start' });
+});
+
+})();
+</script>
+<!--/cc-site-->
+</body>
+</html>

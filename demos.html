@@ -297,6 +297,7 @@ body.m-demos{--mod:var(--purple);--mod-soft:var(--purple-soft);--mod-2:var(--blu
 .dots button.seen{background:var(--c-soft);color:var(--c);border-color:transparent}
 .dots button.on{background:var(--c);color:#fff;border-color:var(--c);transform:scale(1.12)}
 .dcount{margin-left:auto;font-size:13px;color:var(--muted)}
+#hookPractice{margin:16px 0 0;font-size:15px}
 .sim-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 .next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .next-grid a{display:block;padding:18px 20px;border-radius:16px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;transition:transform .2s,border-color .2s}
@@ -422,6 +423,7 @@ main:focus{outline:none}
         <div class="dots" id="dDots"></div>
         <span class="dcount" id="dCount"></span>
       </div>
+      <p id="hookPractice" hidden><a href="review.html#hooks">試試看，腳本故障時工具會執行嗎？ →</a></p>
       <p class="sim-note">指令、檔案路徑與設定依 Claude Code 官方文件；終端機輸出與範例資料為示意，實際畫面可能不同。</p>
     </div>
   </div>
@@ -457,7 +459,7 @@ main:focus{outline:none}
     </ul>
     <p>內容整理於 2026 年 11 月；Claude Code 更新頻繁，細節以官方文件為準。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html" aria-current="page">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html" aria-current="page">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html">結業測驗</a><a href="labs.html">學生實作</a><a href="review.html">審查實戰</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {
@@ -654,9 +656,9 @@ const I = {
 
 const DEMOS = [
 /* ---------------- HOOKS ---------------- */
-{ id: 'hooks', name: 'Hooks', short: '生命週期自動執行', c: 'c-accent', doc: 'https://code.claude.com/docs/en/hooks-guide', termTitle: 'myproject — claude',
+{ id: 'hooks', name: 'Hooks', short: '生命週期自動執行', c: 'c-accent', doc: 'https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails', termTitle: 'myproject — claude',
   title: 'Hooks：擋下對 .env 的修改',
-  desc: 'Hooks 是在 Claude Code 生命週期特定時點自動執行的指令，讓「一定要發生的事」不靠模型記得。這個情境用 PreToolUse hook 保護敏感檔案。',
+  desc: '用 PreToolUse 在 Edit 或 Write 動手前檢查檔名。試著修改 .env、模擬腳本失效，再看一般檔案怎麼通過。這條規則只管這兩個工具，無法攔截透過 Bash 寫檔的操作。',
   nodes: [
     { id: 'user', l: '你', s: '下指令', x: 14, y: 20 },
     { id: 'claude', l: 'Claude', s: '決定呼叫工具', x: 50, y: 20, c: 'c-blue' },
@@ -666,26 +668,25 @@ const DEMOS = [
     { id: 'file', l: '專案檔案', s: '.env · src/app.js', x: 86, y: 78, c: 'c-green' }
   ],
   steps: [
-    { t: '寫一支 hook 腳本', on: ['hook'], term: [['c', 'mkdir -p .claude/hooks'], ['c', 'vim .claude/hooks/protect-files.sh']],
-      d: 'Hook 是使用者定義的 shell 指令，在特定時點一定會執行。先寫一支腳本：從 stdin 讀進事件資料，取出要編輯的檔案路徑，跟受保護的清單比對。',
-      code: ['.claude/hooks/protect-files.sh', '#!/bin/bash\nINPUT=$(cat)\nFILE_PATH=$(echo "$INPUT" | jq -r \'.tool_input.file_path // empty\')\nPROTECTED_PATTERNS=(".env" "package-lock.json" ".git/")\nfor pattern in "${PROTECTED_PATTERNS[@]}"; do\n  if [[ "$FILE_PATH" == *"$pattern"* ]]; then\n    echo "Blocked: $FILE_PATH matches protected pattern \'$pattern\'" >&2\n    exit 2\n  fi\ndone\nexit 0'] },
+    { t: '寫一支檢查檔名的腳本', on: ['hook'], term: [['c', 'mkdir -p .claude/hooks'], ['c', 'vim .claude/hooks/protect-files.sh']],
+      d: '在 macOS、Linux 或 WSL 的空白練習專案使用 Bash 與 jq。腳本從標準輸入讀取事件資料，檔名剛好是 .env 才拒絕。若 jq 沒裝或讀不到路徑，就用 exit 1 回報檢查失敗。',
+      code: ['.claude/hooks/protect-files.sh', '#!/bin/bash\nif ! file=$(jq -er \'.tool_input.file_path | strings\') || [[ -z "$file" ]]; then\n  echo "無法讀取檔案路徑" >&2\n  exit 1\nfi\nif [[ "$file" == */.env || "$file" == .env ]]; then\n  echo "禁止修改 .env" >&2\n  exit 2\nfi\nexit 0'] },
     { t: '讓腳本可以執行', on: ['hook'], term: [['c', 'chmod +x .claude/hooks/protect-files.sh']],
-      d: 'command 類型的 hook 就是一般的 shell 指令，記得加上執行權限。' },
-    { t: '在 settings.json 註冊', on: ['settings'], flow: [['settings', 'hook']], term: [['mu', '已寫入 .claude/settings.json']],
-      d: '結構是「事件 → matcher → 處理器」。matcher 寫 Edit|Write，只有這兩個工具會觸發。放在 .claude/settings.json 可以跟專案一起提交；只給自己用就放 ~/.claude/settings.json。',
-      code: ['.claude/settings.json', '{ "hooks": { "PreToolUse": [ {\n  "matcher": "Edit|Write",\n  "hooks": [ { "type": "command",\n    "command": "\\"$CLAUDE_PROJECT_DIR\\"/.claude/hooks/protect-files.sh" } ]\n} ] } }'] },
-    { t: '用 /hooks 確認', on: ['settings', 'hook'], term: [['i', '/hooks'], ['o', 'PreToolUse  ›  Edit|Write  ›  Project settings']],
-      d: '/hooks 是唯讀的瀏覽器，列出所有已設定的 hook 與來源，選一個就能看完整指令與定義位置。' },
-    { t: '觸發：請 Claude 改 .env', on: ['user', 'claude'], flow: [['user', 'claude'], ['claude', 'hook']], term: [['i', '幫我在 .env 加一行註解'], ['o', '● Edit(.env)']],
-      d: 'Claude 呼叫 Edit 之前，PreToolUse 事件先觸發。tool_name 是 Edit，符合 matcher，所以腳本開始執行。' },
-    { t: '腳本從 stdin 收到事件 JSON', on: ['hook'],
-      d: 'Hook 會從 stdin 收到事件資訊，包含 hook_event_name、tool_name 和 tool_input。腳本用 jq 取出 tool_input.file_path 來比對。',
-      code: ['stdin', '{ "session_id": "abc123",\n  "cwd": "/Users/sarah/myproject",\n  "hook_event_name": "PreToolUse",\n  "tool_name": "Edit",\n  "tool_input": { "file_path": "/Users/sarah/myproject/.env" } }'] },
-    { t: 'exit 2：擋下這次編輯', block: ['tool'], on: ['hook'], flow: [['hook', 'claude', 'bad']], badge: { claude: '收到回饋' }, term: [['bad', '✕ Blocked: …/.env matches protected pattern \'.env\'']],
-      d: 'exit 2 代表阻擋：編輯在執行前就被擋下，stderr 的內容會回饋給 Claude，讓它改用別的做法。按 Ctrl+O 打開完整紀錄可以看到這段訊息。' },
-    { t: '對照：一般檔案照常通過', on: ['tool', 'file'], ok: ['file'], flow: [['claude', 'hook'], ['claude', 'tool'], ['tool', 'file', 'ok']], term: [['i', '在 src/app.js 加一行註解'], ['ok', '✓ Edit(src/app.js)']],
-      d: '這次腳本 exit 0，編輯照常進行。注意：exit 0 不等於自動核准，仍然會走一般的權限流程。同樣的手法改用 PostToolUse，就能在每次編輯後自動跑格式化。',
-      code: ['PostToolUse 範例：每次編輯後自動格式化', 'jq -r \'.tool_input.file_path\' | xargs npx prettier --write'] }
+      d: '這裡會直接執行腳本。先在專案根目錄加上執行權限，再確認腳本開頭指定的 /bin/bash 存在。' },
+    { t: '設定檢查失敗時的處理方式', on: ['settings'], flow: [['settings', 'hook']], term: [['mu', '已寫入 .claude/settings.json']],
+      d: '在 Claude Code v2.1.295 以上，把 onFailure 放在 command 旁邊，值設為 block。這個同步 hook 啟動失敗、逾時或回傳 exit 1 時，Claude Code 就會擋下該次工具呼叫。',
+      code: ['.claude/settings.json', '{ "hooks": { "PreToolUse": [ {\n  "matcher": "Edit|Write",\n  "hooks": [ { "type": "command",\n    "command": "\\"$CLAUDE_PROJECT_DIR\\"/.claude/hooks/protect-files.sh",\n    "onFailure": "block" } ]\n} ] } }'] },
+    { t: '用 /hooks 確認設定', on: ['settings', 'hook'], term: [['i', '/hooks'], ['o', 'PreToolUse  ›  Edit|Write  ›  Project settings']],
+      d: '在練習專案啟動 Claude Code，輸入 /hooks。找到 PreToolUse 下的 Edit|Write，核對來源和指令路徑。這個唯讀選單能確認設定已載入，接下來還要實測腳本。' },
+    { t: '請 Claude 編輯練習用的 .env', on: ['user', 'claude', 'hook'], flow: [['user', 'claude'], ['claude', 'hook']], term: [['i', '請用 Edit 在練習用的 .env 加一行註解'], ['o', '● Edit(.env)']],
+      d: '先用假資料準備好 .env 和 src/app.js。當 Claude 要呼叫 Edit 時，工具名稱符合 matcher，Claude Code 先把事件 JSON 傳給腳本。看看 tool_input.file_path 指向哪個檔案。',
+      code: ['標準輸入（節錄）', '{ "hook_event_name": "PreToolUse",\n  "tool_name": "Edit",\n  "tool_input": { "file_path": "/demo/.env" } }'] },
+    { t: 'exit 2 代表規則明確拒絕', block: ['tool'], on: ['hook'], flow: [['hook', 'claude', 'bad']], badge: { claude: '規則拒絕' }, term: [['bad', '✕ 禁止修改 .env']],
+      d: '腳本讀到了 .env，主動以 exit 2 拒絕這次編輯。即使沒有設定 onFailure，這個 PreToolUse hook 也會阻擋操作，並把標準錯誤輸出回傳給 Claude。' },
+    { t: '如果腳本不見了呢？', on: ['settings', 'hook'], block: ['tool'], flow: [['claude', 'hook'], ['hook', 'claude', 'bad']], badge: { claude: '檢查失敗' }, term: [['mu', '模擬 protect-files.sh 不存在'], ['i', '請用 Edit 在 src/app.js 加一行註解'], ['bad', '✕ PreToolUse:Edit 找不到腳本，已阻擋']],
+      d: '這次編輯的是一般檔案，腳本卻無法啟動。在本例的 Bash 環境中，若省略 onFailure，Claude Code 會繼續檢查權限。設為 block 就會擋下 Edit。先修好腳本，再重試。' },
+    { t: 'exit 0 後繼續檢查權限', on: ['tool', 'file'], ok: ['file'], flow: [['claude', 'hook'], ['claude', 'tool'], ['tool', 'file', 'ok']], badge: { claude: '' }, term: [['mu', '已復原 protect-files.sh'], ['i', '再用 Edit 在 src/app.js 加一行註解'], ['ok', '✓ Edit(src/app.js)']],
+      d: '腳本順利讀到 src/app.js，回傳 exit 0，沒有額外輸出。Claude Code 接著依原有權限決定能否執行。這裡權限也通過了，檔案才會改動。' }
   ] },
 
 /* ---------------- PLUGINS ---------------- */
@@ -980,6 +981,7 @@ function selectDemo(id, fromHash) {
   $('#dTitle').textContent = d.title;
   $('#dDesc').textContent = d.desc;
   $('#dDoc').href = d.doc;
+  $('#hookPractice').hidden = d.id !== 'hooks';
   $('#dTermTitle').textContent = d.termTitle;
   $$('.node, .pk', stage).forEach(n => n.remove());
   nodeEls = {};

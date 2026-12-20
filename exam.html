@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>結業測驗｜Kevin 的 Claude Code 互動學院</title><!--cc-meta-->
-<meta name="description" content="Kevin 的 Claude Code 互動學院結業測驗：從 57 題題庫隨機抽 20 題，答對 80% 以上產生結業證書。">
+<meta name="description" content="Kevin 的 Claude Code 互動學院結業測驗：從 60 題題庫隨機抽 20 題，答對 80% 以上產生結業證書。">
 <link rel="canonical" href="https://kevin801221.github.io/claude-code-academy/exam.html">
 <meta property="og:url" content="https://kevin801221.github.io/claude-code-academy/exam.html">
 <meta property="og:title" content="結業測驗｜Kevin 的 Claude Code 互動學院">
-<meta property="og:description" content="Kevin 的 Claude Code 互動學院結業測驗：從 57 題題庫隨機抽 20 題，答對 80% 以上產生結業證書。">
+<meta property="og:description" content="Kevin 的 Claude Code 互動學院結業測驗：從 60 題題庫隨機抽 20 題，答對 80% 以上產生結業證書。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kevin 的 Claude Code 互動學院">
 <meta property="og:locale" content="zh_TW">
@@ -333,7 +333,7 @@ main:focus{outline:none}
   <div class="wrap">
     <span class="eyebrow">結業測驗 · 20 題</span>
     <h1>結業測驗<br><span class="grad">拿一張證書</span></h1>
-    <p class="lead">從全站題庫隨機抽 20 題，涵蓋三個模組、功能演示、方法論與心法。每題作答後馬上看解析；答對 80% 以上，就能產生寫上你名字的結業證書。</p>
+    <p class="lead">從全站題庫隨機抽 20 題，涵蓋三個模組、功能演示、審查實戰、方法論與心法。每題作答後馬上看解析；答對 80% 以上，就能產生寫上你名字的結業證書。</p>
   </div>
 </section>
 <section id="examSec" class="chapter tight">
@@ -343,9 +343,9 @@ main:focus{outline:none}
 
 <footer>
   <div class="wrap">
-    <p>題目依本站各頁內容出題；功能相關題目以 Claude Code 官方文件（2026 年 11 月）為準。成績只記在這台裝置的瀏覽器裡。</p>
+    <p>題目來自本站各頁。<a href="review.html">審查實戰</a>於 2026 年 12 月新增，其他題目的資料日期請見各課程。成績只記在這台裝置的瀏覽器裡。</p>
   </div>
-<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html" aria-current="page">結業測驗</a><a href="labs.html">學生實作</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
+<!--cc-credit--><div class="wrap"><nav class="cc-foot-nav" aria-label="全站頁面"><a href="index.html">首頁</a><a href="start.html">新手教學</a><a href="memory.html">Memory</a><a href="agent-teams.html">Agent Teams</a><a href="goal.html">/goal</a><a href="tips.html">心法集</a><a href="demos.html">功能演示館</a><a href="workflows.html">方法論館</a><a href="reference.html">參考手冊</a><a href="exam.html" aria-current="page">結業測驗</a><a href="labs.html">學生實作</a><a href="review.html">審查實戰</a></nav><p class="cc-credit">Kevin 的 Claude Code 互動學院 · <a href="https://github.com/kevin801221/claude-code-academy" target="_blank" rel="noopener">GitHub 原始碼</a> · 任何頁面按 ⌘K（或 Ctrl+K）搜尋全站</p></div><!--/cc-credit--></footer>
 
 <script>
 (() => {
@@ -526,7 +526,7 @@ const { $, $$, confetti, reduced } = CC;
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const CATS = {
   mem: ['模組：Memory', 'c-accent'], teams: ['模組：Agent Teams', 'c-blue'], goal: ['模組：/goal', 'c-green'],
-  demo: ['功能演示', 'c-purple'], wf: ['方法論', 'c-blue'], tip: ['心法', 'c-accent']
+  demo: ['功能與實戰', 'c-purple'], wf: ['方法論', 'c-blue'], tip: ['心法', 'c-accent']
 };
 const QUOTA = { mem: 2, teams: 2, goal: 2, demo: 8, wf: 3, tip: 3 };
 const PASS = 0.8;
@@ -566,7 +566,10 @@ const BANK = [
   { c: 'demo', q: '一個 skill 最建議寫的 frontmatter 欄位是？', o: ['description', 'version', 'author', 'icon'], a: 0, e: 'description 說清楚做什麼、什麼時候用，Claude 靠它判斷要不要叫用。', l: 'demos.html#skills' },
   { c: 'demo', q: '想讓 skill 只能由你手動叫用，要加哪個設定？', o: ['disable-model-invocation: true', 'manual: true', 'user-only: yes', 'private: true'], a: 0, e: '加上後描述也會從脈絡移除，適合 /deploy 這類有副作用的流程。', l: 'demos.html#skills' },
   { c: 'demo', q: '在工具執行前觸發、可以擋下這次呼叫的 hook 事件是？', o: ['PreToolUse', 'PostToolUse', 'Stop', 'SessionEnd'], a: 0, e: 'PostToolUse 在工具成功後才觸發，無法撤回動作。', l: 'demos.html#hooks' },
-  { c: 'demo', q: 'command hook 要阻擋動作，應以哪個結束碼離開？', o: ['0', '1', '2', '127'], a: 2, e: 'exit 2 代表阻擋，stderr 會回饋給 Claude；exit 0 也不等於自動核准。', l: 'demos.html#hooks' },
+  { c: 'demo', q: '同步 PreToolUse 的 command hook 要明確拒絕工具呼叫，應使用哪個結束碼？', o: ['0', '1', '2', '127'], a: 2, e: 'exit 2 代表阻擋，stderr 會回饋給 Claude；exit 0 也不等於自動核准。', l: 'demos.html#hooks' },
+  { c: 'demo', q: '/eval-builder 對同一筆 PR 審查三次。已知問題甲有兩次被列為重要，乙只有一次。召回率是多少？', o: ['0 / 2', '1 / 2', '2 / 2', '1 / 3'], a: 1, e: '分母是兩個已知問題。只有甲獲得過半數的重要判定，所以抓到一個。', l: 'review.html#eval' },
+  { c: 'demo', q: '報名系統重複扣位，團隊還沒決定取消後能否重報。寫 intent.md 時怎麼處理？', o: ['直接選一個資料庫套件', '假設可以重報並開始實作', '列為待確認事項，請負責人決定', '設定 Hook 禁止任何重報'], a: 2, e: '先記錄使用者受影響的情境、期待的結果和未定事項，確認後再寫規格。', l: 'review.html#intent' },
+  { c: 'demo', q: '同步 PreToolUse 的 command Hook 已設 onFailure 為 block，檢查腳本卻不存在。支援此設定的版本會怎樣？', o: ['擋下這次工具呼叫', '先執行再回復變更', '自動建立腳本', '略過檢查並核准'], a: 0, e: '無法啟動屬於檢查故障。onFailure 設為 block 時會在工具執行前阻擋。', l: 'review.html#hooks' },
   { c: 'demo', q: '子代理完成工作後，什麼會回到主對話？', o: ['只有最終報告', '完整的讀檔與搜尋紀錄', '什麼都不回傳', '它會改寫 CLAUDE.md'], a: 0, e: '大量的讀檔紀錄留在子代理自己的視窗，主脈絡保持乾淨。', l: 'demos.html#subagents' },
   { c: 'demo', q: '專案的自訂子代理檔案放在哪裡？', o: ['.claude/agents/', '.claude/skills/', '.claude/hooks/', 'node_modules/'], a: 0, e: '個人的子代理放 ~/.claude/agents/。', l: 'demos.html#subagents' },
   { c: 'demo', q: '新增一個遠端 HTTP MCP 伺服器，指令是？', o: ['claude mcp add --transport http <名稱> <url>', 'claude add-server <url>', 'npm install mcp-<名稱>', 'claude --mcp <url>'], a: 0, e: '本機伺服器則用 stdio，以 -- 隔開要執行的指令。', l: 'demos.html#mcp' },
@@ -601,7 +604,7 @@ function intro() {
   try { best = JSON.parse(load('cca-exam') || 'null'); } catch (e) {}
   const total = Object.values(QUOTA).reduce((a, b) => a + b, 0);
   box.innerHTML = '<div class="q-anim ex-intro"><h2 class="sub-h">準備好了嗎？</h2>' +
-    '<ul class="rules"><li><b>' + total + '</b>題，從 ' + BANK.length + ' 題題庫隨機抽</li><li><b>80%</b>以上可產生證書</li><li><b>6</b>個範圍：三個模組、功能、方法論、心法</li></ul>' +
+    '<ul class="rules"><li><b>' + total + '</b>題，從 ' + BANK.length + ' 題題庫隨機抽</li><li><b>80%</b>以上可產生證書</li><li><b>6</b>個範圍：三個模組、功能與實戰、方法論、心法</li></ul>' +
     '<div class="namef"><label for="exName">證書上的名字</label><input id="exName" maxlength="24" placeholder="例如：Kevin" autocomplete="name"></div>' +
     '<button class="btn primary" id="exStart">開始測驗 →</button>' +
     (best ? '<p class="best">你目前的最佳成績：' + best.best + '%' + (best.best >= PASS * 100 ? '（已達證書標準）' : '') + '</p>' : '') + '</div>';
