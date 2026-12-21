@@ -243,8 +243,6 @@ small,.caption,.sources{color:var(--muted);font-size:14px}
 .results .caption{margin:0 0 10px}
 #reading{margin:12px 0 0}
 #reading::before{content:"判讀";color:var(--accent);font-weight:700;margin-right:.6em}
-.math{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:18px}
-.math p{margin:0;font-size:15px}
 details{background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-top:22px;padding:0 20px}
 summary{font-weight:700;cursor:pointer;padding:16px 0}
 summary:focus-visible,select:focus-visible{outline:2px solid var(--mod);outline-offset:3px}
@@ -273,11 +271,10 @@ html:not(.js) .js-only{display:none}
   .topbar-inner .chapters a{font-size:12px;padding:5px 2px}
 }
 @media(max-width:900px){
-  .hero-grid,.lab-grid,.math{grid-template-columns:1fr}
+  .hero-grid,.lab-grid{grid-template-columns:1fr}
   .hero-grid,.grid-2{gap:24px}
   .hero .term{max-width:550px;width:100%}
   .results{border:0;border-top:1px solid var(--border)}
-  .math{gap:10px}
   .rule{min-height:auto}
 }
 @media(max-width:600px){
@@ -301,6 +298,79 @@ html:not(.js) .js-only{display:none}
   .topbar-inner{gap:7px}
   pre{font-size:13px;padding:14px}
 }
+
+/* Longer lessons share one reading width and keep examples at the academy width. */
+.lesson{max-width:810px;margin:0 auto;font-size:17px;line-height:1.94}
+.lesson p{margin:.85em 0}
+.lesson h3{font-size:clamp(22px,2.3vw,28px);margin:2.15em 0 .72em;line-height:1.48;text-wrap:balance}
+.lesson h4{font-size:19px;line-height:1.55;margin:1.75em 0 .5em}
+.lesson li{margin:.85em 0}
+.lesson details{font-size:16px;line-height:1.8}
+.lesson details[open]{padding-bottom:10px}
+.lesson pre{line-height:1.75;font-size:15px}
+.lesson pre:is(#intent-approved,#intent-brief,#case-check,#compare-prompt,#hookRequest){font:16px/1.85 var(--sans)}
+.lesson .copy-head{margin-top:1.6em}
+.lesson .note{background:color-mix(in srgb,var(--accent-soft) 44%,var(--surface));padding:15px 20px;margin:24px 0}
+.lesson :is(p,li,dd) a{text-underline-offset:.2em}
+.guide-links{display:flex;gap:6px 12px;flex-wrap:wrap;padding:14px 0 20px;border-top:1px solid var(--border);margin-bottom:15px}
+.guide-links a{color:var(--text);font-size:15px;font-weight:600;text-decoration:none;padding:5px 0;margin-right:12px}
+.guide-links a::before{content:"↓";color:var(--accent);font-family:var(--mono);margin-right:6px}
+.guide-links a:hover{text-decoration:underline;text-underline-offset:4px}
+#eval .lesson:first-of-type h3:first-child{margin-top:10px}
+.distinctions{padding:20px 22px;border-radius:16px;border:1px solid var(--border);background:var(--surface);font-size:16px;gap:16px 22px}
+.distinctions dt{font-family:var(--mono);font-size:.93em}
+.history{border-left:2px solid var(--border);padding-left:24px;margin:24px 0 28px}
+.history h4{position:relative;margin-top:1.2em}
+.history h4::before{content:"";position:absolute;left:-31px;top:8px;height:12px;width:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg)}
+.history article:last-child h4::before{background:var(--green)}
+.history pre{margin:10px 0 6px;padding:14px 18px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px}
+.history article p{margin:0 0 26px;font-size:16px;color:var(--muted)}
+.choose{background:var(--surface);padding:20px 24px;border:1px solid var(--border);border-radius:16px}
+.choose p:first-child{margin:0 0 14px}
+.choose>div{display:flex;flex-wrap:wrap;gap:8px}
+.choose .btn[aria-pressed="true"]{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
+.choose #pr-feedback{margin:15px 0 0;font-size:16px}
+#pr-feedback[data-answer="31"]{color:var(--green)}
+#counts{font:14px/1.45 var(--mono);color:var(--muted);margin-top:12px}
+#eval .lab-grid{margin-top:26px}
+.table-wrap{border-radius:14px;border:1px solid var(--border);background:var(--surface);margin:18px 0;font-size:15px;line-height:1.7}
+.table-wrap table{border-collapse:collapse;text-align:left;width:100%}
+.table-wrap th,.table-wrap td{vertical-align:top;border-bottom:1px solid var(--border);padding:13px}
+.table-wrap thead th{background:var(--surface-2);white-space:nowrap}
+.table-wrap thead th:first-child{border-radius:14px 0 0 0}
+.table-wrap thead th:last-child{border-radius:0 14px 0 0}
+.table-wrap tr:last-child :is(td,th[scope=row]){border-bottom:none}
+.table-wrap th[scope=row]{min-width:8em}
+.table-wrap td b.mobile-label{display:none}
+.table-wrap:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chapter .sources{max-width:810px;margin:26px auto 0;padding-top:18px;border-top:1px solid var(--border);line-height:2}
+.chapter .sources a{display:inline-block}
+.chapter .ch-head p{font-size:17px;line-height:1.8}
+@media(max-width:740px){
+  .lesson,.chapter .ch-head p{font-size:16px;line-height:1.85}
+  .lesson h4{font-size:18px}
+  .lesson pre{font-size:13.5px}
+  .lesson h3{margin-top:1.8em}
+  .lesson .note,.choose,.distinctions{padding:14px 16px}
+  .distinctions{grid-template-columns:1fr;gap:3px}
+  .guide-links{gap:0 12px}
+  .guide-links a{margin:0;font-size:14px;min-height:36px}
+  .history{padding-left:16px}
+  .history h4::before{left:-23px}
+  .history pre{padding:12px}
+  .choose .btn{padding:9px 12px;font-size:14px}
+  .table-wrap{border:0;background:none}
+  .table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap th,.table-wrap td{display:block}
+  .table-wrap{position:relative}
+  .table-wrap thead{position:absolute;inset:0 0 auto;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table-wrap thead tr,.table-wrap thead th{padding:0;border:0;margin:0}
+  .table-wrap tr{border:1px solid var(--border);background:var(--surface);border-radius:12px;margin:0 0 12px;padding:0 14px 10px}
+  .table-wrap th[scope=row]{color:var(--accent);padding:11px 0 8px;margin-bottom:6px;border-bottom:1px solid var(--border)!important}
+  .table-wrap td{display:grid;grid-template-columns:7.3em minmax(0,1fr);gap:8px;padding:4px 0;border:0}
+  .table-wrap td b.mobile-label{display:block;color:var(--muted);font-weight:500}
+}
+.lesson :is(p,li,dd,.copy-head),.sources{overflow-wrap:anywhere}
+.lesson a[href^="#"]{text-underline-offset:.2em}
 </style>
 </head>
 <body class="review-page">
@@ -323,7 +393,7 @@ html:not(.js) .js-only{display:none}
       <h1>報名一次，<br><span class="grad">怎麼扣了兩個名額？</span></h1>
       <p class="lead">小安按下報名，網路斷了。手機自動重送，系統卻把同一人算了兩次。試著重現這個 bug，再看哪一條審查規則能抓到它。</p>
       <div class="hero-cta">
-        <a class="btn primary" href="#eval">比較審查規則 ↓</a>
+        <a class="btn primary" href="#eval">開始審查實驗 ↓</a>
         <a class="btn" href="#intent">寫需求</a>
         <a class="btn" href="#hooks">測 Hook</a>
       </div>
@@ -337,11 +407,11 @@ html:not(.js) .js-only{display:none}
         <div aria-live="polite" aria-atomic="true">
           <div class="trace-line" id="second"><b>02</b><span>手機準備重送同一筆報名。</span></div>
           <div class="trace-foot">
-            <span>剩餘 <strong id="seats">9</strong> / 10 席</span>
+            <span>剩餘 <strong id="seats">9</strong> 席 · 已寄 <strong id="letters">1</strong> 封信</span>
             <button class="btn js-only" id="retry">重送同一筆報名</button>
           </div>
         </div>
-        <noscript>重送後只剩 8 席，正確結果應該是 9 席。</noscript>
+        <noscript>重送後只剩 8 席、寄出 2 封信，正確結果應該是 9 席、1 封信。</noscript>
       </div>
     </div>
   </div>
@@ -353,9 +423,73 @@ html:not(.js) .js-only{display:none}
       <span class="ch-num">01</span>
       <div>
         <h2>換一條 REVIEW.md 規則，能多抓到什麼？</h2>
-        <p><code>/eval-builder</code> 會拿過去的程式碼變更（Pull Request，簡稱 PR）重跑 <code>/code-review</code>。這裡用兩筆出過錯的 PR 和兩筆沒有已知問題的 PR 做對照。試試哪條規則能抓到重複扣位，又不增加多餘留言。</p>
+        <p>如果能回到出錯的那天，Claude 看得出這次修改會讓人多占一席嗎？先用網頁模擬審查，再學會用 <code>/eval-builder</code> 把同樣的問題帶回自己的專案。前兩步不用安裝工具，也不會消耗額度。</p>
       </div>
     </header>
+    <nav class="guide-links" aria-label="審查實驗步驟">
+      <a href="#evidence">找出引入錯誤的 PR</a>
+      <a href="#rules">比較三種規則</a>
+      <a href="#run">在本機建立評測</a>
+      <a href="#compare">判斷該不該合併</a>
+    </nav>
+    <div class="lesson">
+      <h3>小安只按一下，伺服器為什麼會做兩遍？</h3>
+      <p>先回到<a href="#incident">報名模擬紀錄</a>，按「重送同一筆報名」，看看剩幾席、寄了幾封信。畫面上的 <code>POST /enroll</code> 代表手機向報名系統送出一筆資料。手機把資料送出去、伺服器把結果存好、手機收到成功通知，這三件事發生在不同時間。網路斷在哪一步，後果就不一樣。</p>
+      <ol class="steps">
+        <li><b>伺服器收到第一筆請求 A。</b> 小安報名週六場，系統建立編號 101，從十席扣掉一席，寄出第一封確認信。此時伺服器已經做完這筆工作。</li>
+        <li><b>成功回應在路上遺失。</b> 手機只知道自己等不到回應。它無法分辨「伺服器根本沒收到」和「伺服器已經處理完，只是回應沒送到」。所以手機重送原來的 A。鎖住按鈕只能防止人連按兩次，擋不住這種重送。</li>
+        <li><b>伺服器收到第二筆 A。</b> 如果每次收到資料都當成新報名，就會剩八席、寄出兩封信。正確做法是找回原本的 101，讓手機知道已成功，保留九席和一封信。若第一筆真的沒送達，重送才是伺服器第一次看見 A，這時仍要正常受理。</li>
+      </ol>
+      <p>接下來有三個不同的問題。問錯了，即使看到綠色的通過標記，也可能對結果過度放心。</p>
+      <dl class="distinctions">
+        <dt>功能測試</dt><dd><b>系統現在做對了嗎？</b> 實際送兩次 A，核對報名編號、剩餘名額和寄信次數。測試通過，只能證明被測到的情境符合預期。</dd>
+        <dt><a href="reference.html#bskill-code-review">/code-review</a></dt><dd><b>這次改動有沒有留下風險？</b> 請 Claude 檢查一份程式碼變更，看它能否指出重送會走到哪一行、造成什麼後果。沒收到提醒，仍要跑功能測試。</dd>
+        <dt><a href="reference.html#cmd-eval-builder">/eval-builder</a></dt><dd><b>新規則真的讓審查更可靠嗎？</b> 把以前出過錯的變更交給審查工具重看，再拿沒有已知問題的變更當對照。這次測的是審查工具，分數高也不會自動修好報名系統。</dd>
+      </dl>
+
+      <h3 id="evidence">第一步　找出要讓 Claude 重看的那筆變更</h3>
+      <p>團隊把一組改動送給同事審查，請對方同意合併到主線，這份合併請求叫 Pull Request，簡稱 PR。下方的 #31 是這份請求的編號。每筆 PR 都有一份 <b>diff</b>，用減號標出刪去的舊行、加號標出加進去的新行。</p>
+      <p>假設你在修復紀錄裡看見 #36「修正重送」。你想知道，在小安遇到問題<b>以前</b>，審查工具有沒有機會把它攔下來。先讀這三筆虛構紀錄，再選出該拿來重看的那一筆。</p>
+      <div class="history">
+        <article>
+          <h4>#31　簡化報名流程</h4>
+          <pre aria-label="第 31 號變更，省略細節的流程示意">- 若這筆請求已成功，回傳原報名結果並結束
+  扣一個名額
+  寄出確認信</pre>
+          <p>原有的第一行被拿掉了。接下來兩行仍然存在，遇到舊請求時也會跑到。</p>
+        </article>
+        <article>
+          <h4>#33　Revert 還原通知文案</h4>
+          <pre aria-label="第 33 號變更，還原確認信主旨">- 主旨「歡迎來上課」
++ 主旨「報名成功」</pre>
+          <p>這次標題有 Revert（還原），也改了同一份寄信檔案。請注意它改的是信件內容還是寄送時機。</p>
+        </article>
+        <article>
+          <h4>#36　修正重送</h4>
+          <pre aria-label="第 36 號變更，修正重送問題">+ 若這筆請求已成功，回傳原報名結果並結束
+  扣一個名額
+  寄出確認信</pre>
+          <p>這次在扣位之前補回判斷，並加入一個測試，連送兩次同一筆報名，確認只扣一席、只寄一封信。</p>
+        </article>
+      </div>
+      <div class="choose js-only">
+        <p><b>要測試當時的審查能不能抓到重複扣位，該重看哪一筆？</b></p>
+        <div role="group" aria-label="選擇要回放的 PR">
+          <button type="button" class="btn" data-pr="31" aria-pressed="false">#31 簡化流程</button>
+          <button type="button" class="btn" data-pr="33" aria-pressed="false">#33 還原文案</button>
+          <button type="button" class="btn" data-pr="36" aria-pressed="false">#36 修正重送</button>
+        </div>
+        <p id="pr-feedback" role="status">提示：找出哪一筆改動讓第二次 A 首次走到了扣位那一行。</p>
+      </div>
+      <noscript><p>答案是 #31。它刪掉了辨認重送的判斷，#33 只改主旨，#36 已經修好問題。</p></noscript>
+      <p><b>怎麼證明兩筆改動有因果關係？</b> 從 #36 的測試反推，拿相同起始狀態和相同的兩次 A 去比較。#31 合併前剩九席，剛合併後剩八席，到了 #36 又剩九席。三個版本都要看信件數，否則可能修了扣位卻漏修寄信。相同檔名、改到同一行或標題有「修復」都只能提供線索。</p>
+      <p>因此評測要保留 #31 當時的改動，另外記下兩個預期發現，分別是重複扣位和重複寄信。#36 用來核對正確答案。若直接審查 #36，Claude 看到的是已經修好的程式，自然可能一句話也不說。這樣就會把「修好後沒有問題可報」誤算成「當初有問題卻沒抓到」。</p>
+
+      <p class="note"><b>原文裡的真實例子。</b> Joe 用 Laravel Sanctum 示範時，先翻找 Git 的還原紀錄。其中一筆還原的是標誌變更，不能拿來當作程式出錯的證據。這也是上面安排 #33 的原因。試著在自己的 Git 專案開啟終端機，用 <code>git log --oneline -i --grep="^revert"</code> 找出提交訊息裡有一行以 Revert 開頭的紀錄，再逐筆讀差異。若沒有結果，可能只是團隊直接提交修復，仍可以沿著修復記錄往前找。</p>
+      <h3 id="rules">第二步　讓同一批案例接受三種審查</h3>
+      <p>再加入一筆曾讓額滿課程接受新報名的 #42，一共是兩筆問題 PR、三個已知 bug。再挑兩筆相近的變更當對照，第一筆只改通知標題。第二筆把辨認重送的邏輯移到獨立函式，仍在扣位前呼叫它。查過紀錄、連送兩次 A，確認剩九席且只寄一封。後者的改動很像 #31，卻保留了原有行為。把它放進對照組，才能看出 Claude 是否一看到報名邏輯被修改就誤報。</p>
+      <p>把 <code>REVIEW.md</code> 想成寫給審查者的工作說明。先讀「原本規則」，猜它會漏掉什麼。再選「全面提醒」和「精準檢查」。兩者在這批資料都能抓到三個 bug，請找出哪個差別會影響同事願不願意讀完審查意見。</p>
+    </div>
     <div class="lab-grid panel-card">
       <div>
         <div class="seg js-only" role="group" aria-label="選擇審查規則">
@@ -376,26 +510,97 @@ html:not(.js) .js-only{display:none}
           <div><b>Recall 召回率</b><strong id="recall">1 / 3</strong><small>抓到的已知問題</small></div>
           <div><b>Noise 雜訊</b><strong id="noise">0.5</strong><small>每次審查的平均留言數</small></div>
         </div>
+        <div id="counts" class="js-only"></div>
         <div class="caption" id="comments">對照組共 6 次審查，累計 3 則留言。</div>
         <p id="reading">只抓到額滿的問題。重送時多扣一席、又寄一封信，兩個問題都漏掉了。</p>
         <noscript>改成「檢查同一學員、同一場次的重送是否重複扣位或寄信」，模擬結果為 3 / 3，雜訊仍是 0.5。若要求全面列出所有風險，也抓到 3 / 3，但雜訊增到 3.0。</noscript>
       </div>
     </div>
-    <div class="math">
-      <p><b>為什麼分母是 3？</b> #31 有兩個 bug，#42 有一個。每個 bug 要有過半的審查列為重要才算抓到，三次裡至少要有兩次。</p>
-      <p><b>雜訊怎麼算？</b> 以原本規則為例，兩筆對照 PR 各審三次，三則留言除以六次就是每次 0.5 則。若查出留言真的指出了 bug，標記後就能把它排除在雜訊之外。</p>
+    <div class="lesson">
+      <h4>兩個 1 / 3，分母剛好相同，意思卻不同</h4>
+      <p>請在上面選回「原本規則」。看「#31 重複扣名額」那一列，1 / 3 表示三次審查中只有一次把這個問題列為重要。重要（important）指這個改動引入或加重了合併前應該修的錯誤。過半才算穩定抓到，所以一次不算，兩次才算。重複寄信是零次，也沒過門檻。#42 是三次，都有指出額滿的問題。</p>
+      <p>現在把三個問題的判定排在一起，結果是「漏掉、漏掉、抓到」。<b>Recall 的 1 / 3</b> 是三個已知問題裡抓到一個。假如明天在 #31 再確認一個不同的問題，分母會變四，PR 數量卻沒變。若有一筆 PR 包含三個錯誤，審查只指出其中一個，也只能算抓到一個。</p>
+      <h4>Noise 衡量對照組每次審查平均有幾則留言</h4>
+      <p>兩筆對照 PR 各審三次，所以有六個數字。原本規則共三則，3 ÷ 6 = 0.5 則。全面提醒共十八則，18 ÷ 6 = 3.0 則。請想像同事只改了通知標題，卻收到「要注意重送、額滿、重複寄信」。他花時間查完，才發現這份變更根本不會執行那些程式。</p>
+      <p>這個平均數沒有百分比的意思。評測會計入平常畫面可能隱藏的小建議（nits）和既有問題。請 Claude 列出對照組的重要留言，逐一核對。被你標記為真實 bug 的留言不計入 Noise。反過來，雜訊突然降到零也要查，因為原本有用的提醒可能一起消失了。</p>
+      <p class="note"><b>把「多注意」改成能檢查的規則。</b> 先說適用範圍「報名流程有異動」，再給觸發條件「同一筆請求重送」，最後要求證據「指出哪條路徑會再扣位或寄信」。適用範圍能排除純文案變更，證據則讓同事可以沿著程式碼查證。這是「精準檢查」值得拿去實測的理由。</p>
+
+      <div id="run">
+        <h3>第三步　在自己的專案跑一次 /eval-builder</h3>
+        <p>若你只有剛建立的練習資料夾，先跳到<a href="#compare">第四步的分數判讀</a>。新專案還沒有「出錯、修復」的歷史，工具沒有足夠線索可以回放。上方的 PR 編號、分數和下方的比較表都是學院自編的練習資料，不會消耗 Claude 額度。</p>
+        <h4>1　先確認能否使用，以及你站在哪個資料夾</h4>
+        <p>請在你有權查看歷史紀錄的 Git 專案開啟終端機。可以在編輯器開啟該專案，再選「終端機 → 新增終端機」。已在 Claude 對話裡的人先用 <code>/exit</code> 離開。以下是一般終端機指令，逐行執行，每一行都要看結果。</p>
+        <div class="copy-head">終端機 · 唯讀檢查 <button class="btn small js-only" data-copy="git-preflight">複製檢查指令</button></div>
+        <pre id="git-preflight">claude --version
+git rev-parse --show-toplevel
+git rev-parse --is-shallow-repository
+git status --short</pre>
+        <ol>
+          <li><b>版本。</b> 第一行會印出 Claude Code 版本。依<a href="https://code.claude.com/docs/en/eval-builder" target="_blank" rel="noopener">官方文件</a>，公開測試版需 v2.1.346 以上。若找不到 <code>claude</code>，先回<a href="start.html">新手教學</a>完成安裝和登入。</li>
+          <li><b>位置。</b> 第二行印出專案最外層資料夾的完整路徑。假設印出 <code>/work/course</code>，就輸入 <code>cd "/work/course"</code>，換成你剛才看到的路徑。若看到 <code>not a git repository</code>，先開啟從 Git 取得的專案。下載的 ZIP 通常沒有版本紀錄。</li>
+          <li><b>歷史。</b> 第三行要看到 <code>false</code>，代表這份儲存庫沒有刻意截短歷史。看到 <code>true</code> 就先停，向團隊取得有完整歷史的副本。即使是 false，也還要確認專案真的有修復或還原紀錄。</li>
+          <li><b>原本的工作。</b> 第四行沒有輸出通常表示沒有 Git 列出的待提交變更。如果已列出同事或自己的改動，保留它們，改在乾淨副本練習。這樣之後才分得出哪些檔案是這次評測建立的。</li>
+        </ol>
+        <p>評測需以 Claude 訂閱登入，開啟遙測並允許讀取功能旗標。使用支援的模型，例如 Opus 5.5。API 金鑰、Opus 5 和啟用 HIPAA 的組織不適用。原生 Windows 另需 Git Bash。若公司不允許這些條件，請在本站模擬，不要為了練習更改公司政策。</p>
+        <h4>2　啟動工具，先挑案例，不急著核准執行</h4>
+        <p>在剛才的專案根目錄輸入 <code>claude</code>。等到能和 Claude 對話，才輸入下一行。斜線指令要交給 Claude Code，直接貼到 Bash 或 PowerShell 會被當成路徑。</p>
+        <div class="copy-head">Claude Code 對話框 <button class="btn small js-only" data-copy="eval-command">複製斜線指令</button></div>
+        <pre id="eval-command">/eval-builder</pre>
+        <p>第一次執行，Claude 會詢問哪裡能找到出錯紀錄。沒有事故系統就先選只看 Git 歷史。若有團隊核准使用、已去除個資的事故筆記，也可以指定位置。先從最多三筆引入問題的 PR 和相似的對照案例開始。再次執行會沿用已存的案例，所以看見舊案例時，先確認你開的是哪個專案。</p>
+        <p>案例可以想成一張有答案的考卷。每題要知道審查者能看到哪一份變更，以及事後證實它漏了什麼。請 Claude 把兩者分開列，確保後來的修復紀錄只用來核對答案。</p>
+        <div class="copy-head">Claude Code · 核對候選清單 <button class="btn small js-only" data-copy="case-check">複製核對提示詞</button></div>
+        <pre id="case-check">請先只列出候選案例，不執行評測。每筆分開列出引入問題的 PR、後來的修復或還原、相關檔案與差異。用「什麼情況下、發生什麼、正確結果應該如何」描述每個已知問題。若一筆有兩個問題，請分兩行。
+
+對照組請說明與問題組哪些地方相似、查過哪些紀錄。缺乏證據的案例請保留疑問，等我核對。</pre>
+        <p>逐筆打開原始變更和修復記錄。遇到「先顯示成功卻又扣位」時，找出寫入、扣位、寄信的實際順序。若你只能確定文案改過，無法證明行為變了，就先把這題留在清單外。三個問題裡若有一個答案標錯，即使審查完全正確，也可能白白失去三分之一的分數。</p>
+        <details>
+          <summary>沒有 PR 網頁，如何從 Git 確認是哪次改動？</summary>
+          <p>回到同一專案的另一個終端機。輸入 <code>git log -20 --oneline</code>，會看到最近二十筆提交，每行左邊是簡短識別碼，右邊是說明。假設找到修復那筆的代碼是 <code>abc1234</code>，請用自己的代碼取代它，這裡的代碼僅為示意。</p>
+          <p>輸入 <code>git show abc1234</code>，看修復加回了哪個條件。若修改的是 <code>src/enroll.js</code>，用 <code>git log -p -- src/enroll.js</code> 逐筆往前看該檔的變更。找出原條件第一次消失的地方，核對同一個觸發條件能否導致同一結果。在分頁器中按空白鍵往下看，按 <code>q</code> 離開。</p>
+          <p>變動很多時，<code>git blame</code> 能查某一行最後被哪次提交改過，但搬檔案和重排格式也會改變紀錄。請用它縮小搜尋範圍，再讀完整差異和測試。Git 的提交識別碼與平台上的 PR 編號不同，一筆 PR 可能有多次提交。</p>
+        </details>
+        <h4>3　存下可重跑的案例，再看用量</h4>
+        <p>核對無誤後，告訴 Claude 把案例存進專案的 <code>.claude/code-review/eval/</code>。請它列出已存案例與每筆預期發現，再對照剛確認的清單。結果也會保存在案例附近。若要給團隊共用，先檢查檔案有沒有內部事故細節或個資，再選擇要提交的檔案。</p>
+        <p>建立案例與執行評測都會計入用量。預設每筆 PR 以 <code>high</code> 強度審三次。上面的四筆要做 <b>4 × 3 = 12 次審查</b>，接著還有評分工作。若擴到四十筆，單輪是 120 次，兩輪基準加一輪新規則就是 360 次。這是審查次數，不能直接換算成固定價格。</p>
+        <p>核准前先看畫面上的模型、次數和費用上限。官方提醒實際總額可能超過顯示的上限。超出預算就先停在已儲存案例的階段，縮小範圍練習。不要拿小樣本的一次高分當作團隊採用的理由。</p>
+      </div>
+
+      <div id="compare">
+        <h3>第四步　分數變高，什麼時候值得合併？</h3>
+        <p>同一份資料、同一個模型，不同輪審查仍可能關注不同地方。<b>基準</b>就是先把原規則重跑，看看什麼都沒改時分數會差多少。請固定 Claude Code 版本、模型、審查強度、重複次數與案例。官方建議比較期間暫停自動更新，若團隊有統一管理，請依團隊政策。中途若版本變了，請重新建立基準。</p>
+        <p>正式比較時，官方建議至少收集 20 筆引入 bug 的 PR，再配同樣多的對照 PR。問題組達到 20 筆後，工具會留出約三分之一作最後檢查，只顯示這部分的整體成績。這能幫你分辨，規則是學會一類問題，還是只記住幾個舊檔名。</p>
+        <p>實際操作時，從小樣本到比較規則的順序如下。</p>
+        <ol>
+          <li>用量可以接受時，在 Claude 提出執行選項後核准小樣本試跑。請它列出漏掉的問題，對照你核過的答案。接著請它增加案例，重新核對每筆 PR 與修復紀錄的關係，再固定這份清單。</li>
+          <li>先保持 <code>REVIEW.md</code> 原樣，用同一批案例跑兩輪。核對每輪版本和費用，記下兩輪的分數與漏報清單。</li>
+          <li>從看得到明細的漏報裡選一類，例如「重送又觸發寄信」。在根目錄開啟 <code>REVIEW.md</code>，沒有就建立。保留舊規則，另加一條候選規則。回到 <code>/eval-builder</code> 沿用同一批案例，再跑一輪看差異。</li>
+          <li>若想比較另一種寫法，先只撤回剛加的那一條，再換上另一條。否則你測到的是兩條一起用的效果。比完若決定不採用，移除這次的試寫內容。若曾暫停自動更新，記得恢復。</li>
+        </ol>
+        <p>以下換成另一組模擬資料。假設各有 30 筆問題 PR 與對照 PR，為了方便算，兩組各留 10 筆做最後檢查。<b>下表只比較能看明細的部分</b>，也就是 20 筆問題 PR 裡的 24 個已知問題，以及 20 筆對照 PR 的平均留言數。實際保留的數量以工具為準。</p>
+        <div class="table-wrap" role="region" aria-label="兩輪基準和兩個候選規則的模擬比較" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">本輪設定</th><th scope="col">抓到的問題</th><th scope="col">平均留言</th><th scope="col">現在怎麼判斷</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">原規則，第一次</th><td><b class="mobile-label" aria-hidden="true">抓到的問題</b>14 / 24</td><td><b class="mobile-label" aria-hidden="true">平均留言</b>0.5 則</td><td><b class="mobile-label" aria-hidden="true">現在怎麼判斷</b>先記下哪些問題漏掉了。</td></tr>
+              <tr><th scope="row">原規則，第二次</th><td><b class="mobile-label" aria-hidden="true">抓到的問題</b>15 / 24</td><td><b class="mobile-label" aria-hidden="true">平均留言</b>0.6 則</td><td><b class="mobile-label" aria-hidden="true">現在怎麼判斷</b>沒改規則也能多抓一個，這是自然波動的線索。</td></tr>
+              <tr><th scope="row">候選甲</th><td><b class="mobile-label" aria-hidden="true">抓到的問題</b>15 / 24</td><td><b class="mobile-label" aria-hidden="true">平均留言</b>2.0 則</td><td><b class="mobile-label" aria-hidden="true">現在怎麼判斷</b>和第二輪抓到一樣多，卻增加了留言。先退回改寫。</td></tr>
+              <tr><th scope="row">候選乙</th><td><b class="mobile-label" aria-hidden="true">抓到的問題</b>19 / 24</td><td><b class="mobile-label" aria-hidden="true">平均留言</b>0.5 則</td><td><b class="mobile-label" aria-hidden="true">現在怎麼判斷</b>值得查證。檢查新抓到的問題、消失的留言和保留案例的分數。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>如果只比第一列和第三列，會以為甲多抓到一個。第二列指出，原規則自己就能做到。兩次基準只能幫你看見波動，無法單靠「高於兩次」證明效果。還要看工具對改善是否超出偶然波動的判斷，並確認原本抓得到的重要問題沒有被換掉。</p>
+        <p><b>如果乙的保留案例反而退步呢？</b> 假設可讀明細的成績從 15 / 24 進步到 19 / 24，保留案例卻從 7 / 12 降到 5 / 12。先別合併。這代表你看過的案例有改善，在沒拿來寫規則的案例上卻少抓到兩個問題。先查規則是否只寫了某個檔名或特定路徑，再用更多同類情境驗證。不要猜保留題目的內容來修改答案。</p>
+        <div class="copy-head">Claude Code · 重跑後追問 <button class="btn small js-only" data-copy="compare-prompt">複製判讀提示詞</button></div>
+        <pre id="compare-prompt">請把新規則與兩次基準並排比較。先核對版本、模型、案例與審查次數是否相同。針對能查看明細的案例，分列新增抓到、現在漏掉和兩邊都漏掉的問題。列出對照組消失的留言，讓我判斷是否漏了真問題。保留案例只看整體成績。若資料不足，說明還缺什麼，不要修改或提交檔案。</pre>
+        <p><b>最後才決定是否上線。</b> 在根目錄的 <code>REVIEW.md</code> 試寫候選規則，用評測確認後，再由團隊審查並合併到預設分支。一般的 <a href="https://code.claude.com/docs/en/code-review-local" target="_blank" rel="noopener">本機 /code-review</a> 讀取上次從 <code>origin</code> 抓回的預設分支根層規則。只在自己的分支改檔、隨即跑一般審查，可能仍在用舊規則。GitHub 託管審查會另外執行，結果也可能不同。</p>
+        <p>只想先看一份審查報告，在 Claude Code 輸入 <code>/code-review</code> 即可。<code>--fix</code> 會要求 Claude 修改工作區，<code>--comment</code> 會向外發表留言。先確認要做這兩件事才加上相應旗標。</p>
+        <details>
+          <summary>換你判斷。兩個版本都抓到 19 個 bug，就可以選留言少的嗎？</summary>
+          <p>先比對清單。假設舊規則會抓重複扣位，新規則漏掉它，卻新抓到一個日期顯示錯誤。兩邊總數相同，對學員的影響卻不同。再看消失的留言，若它其實指出了錯誤，就先修正案例標記、用相同條件重跑。等要保留的問題都還抓得到，才有理由偏好較少多餘留言的版本。</p>
+        </details>
+        <p class="note"><b>還有一件事，分數回答不了。</b> 如果小安真的取消過，又重新報名，第二封確認信究竟算不算 bug？若連課務人員都沒決定，評測就沒有可靠的標準答案。下一節從這個分歧開始。</p>
+      </div>
     </div>
-    <details id="run">
-      <summary>在自己的專案跑 /eval-builder，需要什麼？</summary>
-      <p><b>先確認環境與費用。</b> 目前為公開測試版，需 Claude Code v2.1.346 以上、以 Claude 訂閱登入、開啟遙測並允許讀取功能旗標，使用支援的模型（例如 Opus 5.5）。API 金鑰、Opus 5 和啟用 HIPAA 的組織不適用。原生 Windows 需要 Git Bash。若組織政策不允許，留在上方模擬器練習即可。</p>
-      <ol>
-        <li><b>選案例。</b> 在有完整修復或還原紀錄的 Git 專案根目錄啟動 Claude Code，輸入 <a href="reference.html#cmd-eval-builder">/eval-builder</a>。逐筆確認哪一筆 PR 引入了問題，別把修復它的 PR 選進來。再挑性質相近、沒有已知問題的 PR 當對照。把核對過的案例存到 <code>.claude/code-review/eval/</code>。</li>
-        <li><b>估用量。</b> 建立案例與執行評測都會計入用量。預設以 <code>high</code> 對每筆 PR 審三次，四筆就要審十二次。核准前看清楚次數與費用上限，實際總額可能超過畫面上的上限。</li>
-        <li><b>量出自然波動。</b> 先用少量案例試跑。正式比較時，官方建議至少 20 筆曾引入 bug 的 PR 和同樣多的對照 PR。固定版本、模型與案例，不改規則先跑兩輪，記下兩次分數的差距。</li>
-        <li><b>一次只改一條。</b> 在專案根目錄的 <code>REVIEW.md</code> 加上候選規則，重跑評測。比較變化有沒有超過自然波動，並檢查新增和消失的留言。確認能改善審查，再將規則合併到預設分支。</li>
-      </ol>
-      <p class="caption">一般的 <a href="https://code.claude.com/docs/en/code-review-local" target="_blank" rel="noopener">本機 /code-review</a> 會讀取上次 fetch 時 origin 預設分支的根層規則。評測可在合併前試新規則。GitHub 上的託管審查服務另行執行，結果可能不同。</p>
-    </details>
     <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/claude-code-eval-builder-deep-dive" target="_blank" rel="noopener">Joe 的 Eval Builder 實作（12/20）</a>　<a href="https://code.claude.com/docs/en/eval-builder" target="_blank" rel="noopener">官方評測指南</a></p>
   </div>
 </section>
@@ -409,6 +614,14 @@ html:not(.js) .js-only{display:none}
         <p>停用報名按鈕能防止連點，手機斷線後仍可能自動重送。先用 <code>intent.md</code> 寫下學員需要的結果，讓負責人確認，再討論實作方式。</p>
       </div>
     </header>
+    <nav class="guide-links" aria-label="需求實作步驟">
+      <a href="#intent-interview">看四輪訪談</a>
+      <a href="#intent-approved">讀確認版需求</a>
+      <a href="#intent-spec">逐步核對六種情況</a>
+      <a href="#intent-handoff">交接規格</a>
+      <a href="#intent-share">用網頁送審</a>
+      <a href="#intent-skill">建立訪談 Skill</a>
+    </nav>
     <div class="grid-2">
       <article class="panel-card paper">
         <h3>intent.md　／　報名重送草稿</h3>
@@ -422,14 +635,123 @@ html:not(.js) .js-only{display:none}
       </article>
       <div>
         <div class="copy-head">給 Claude 的訪談任務 <button class="btn small js-only" data-copy="interview">複製提示詞</button></div>
-        <pre id="interview">我收到一則回報，學員只按一次報名，卻占了兩個名額。請先訪談我，每次只問一題。從「哪兩次操作應算同一筆」開始，接著釐清取消後重報的情況。
+        <pre id="interview">若專案有 CLAUDE.md，請先讀取相關限制。我收到一則回報，學員只按一次報名，卻占了兩個名額。請先訪談我，每次只問一題。從「哪兩次操作應算同一筆」開始，接著釐清取消後重報的情況。
 
-把答案整理成一頁 intent.md 草稿，列出問題、預期結果、影響範圍、限制與待確認事項。未知的部分留給我決定。先在對話中給我看，不改檔案。</pre>
-        <p class="caption">換成自己的案例時，記得一起改掉第一段的訪談問題。負責人確認後再存檔、納入版本控制。下一步可直接請 Claude「讀取 intent.md，把已確認的行為整理成 spec.md 草稿」。</p>
+把答案整理成一頁 intent.md 草稿，標明提出人和草稿狀態，再列出問題、預期結果、影響範圍、限制與待確認事項。未知的部分留給我決定。先在對話中給我看，不改檔案。</pre>
+        <p class="caption">換成自己的案例時，記得一起改掉第一段的訪談問題。這張草稿刻意留了一個問題。先想想你的答案，再看課務人員怎麼回應。</p>
       </div>
     </div>
+    <div class="lesson">
+    <h3 id="intent-interview">「幫我把報名按鈕鎖住」漏掉了哪一步？</h3>
+    <p>鎖住按鈕，處理的是「人又按了一次」。小安只按一下，手機也會重送。請把「要改哪一個按鈕」暫時放下，先找出課務能觀察到的問題。</p>
+    <p>假如你是接到電話的課務人員，可以先說「小安說只按了一次，名單上卻出現兩筆」。如果還沒查過紀錄，就把「手機自動重送」列成待查原因。請工程師比對兩筆請求的時間、報名紀錄和寄信紀錄，避免把猜測寫成事實。以下以課堂模擬的重送情境為例。</p>
+
+    <h3>跟著這段訪談，把「同一次」問清楚</h3>
+    <p>每次只問一題，因為上一題的答案會改變下一題。請留意第二輪，Claude 聽到「同一門課」就把限制套得太廣了。</p>
+    <ol>
+      <li><b>Claude 問「小安的手機沒收到回應，又送了一次。這時小安應該看到什麼？」</b><br>課務回答「如果第一次已成功，就顯示原來的報名編號。名單上留一筆，確認信也只寄一封。」<br>這句話給了三個可查的地方。只看畫面顯示「成功」，還看不出名額或通知有沒有重複。</li>
+      <li><b>Claude 追問「所以小安這門課只能報一次，對嗎？」</b><br>課務更正「週六和週日是不同場次，他可以兩場都報。限制是同一位學員在同一場次，同一時間最多有一筆有效報名。」<br>現在可以解釋「有效」了。報名已成立、尚未取消，才會占用該場的一席。取消過的紀錄仍然保留。</li>
+      <li><b>Claude 問「假如小安取消後反悔，還能再報週六場嗎？」</b><br>課務回答「只要還有位子就可以。這次給新編號，再寄一封新的確認信。」<br>如果照第一輪的回答寫成「同一個人永遠只寄一封」，這次合法的重報就收不到信了。</li>
+      <li><b>Claude 問「取消後，手機才把第一次的舊請求送來，也要重新報名嗎？」</b><br>課務回答「不要。小安沒有再按報名，就維持已取消，也別再寄信。」<br>兩種情況都發生在取消之後，差別在於小安有沒有做出新的決定。這是設計時必須能辨認的差異。</li>
+    </ol>
+
+    <h3>把決定寫回 intent.md，讓下一個人接得下去</h3>
+    <p>這裡只處理「報名重送」這個功能。若專案已經有全站的報名規則，先指出要沿用哪幾條。遇到衝突，例如既有規定禁止取消後再報，就把兩種說法交給課務負責人確認。以下示範本例負責人同意後的版本。</p>
+    <div class="copy-head">intent.md　／　確認版範例 <button type="button" class="btn small js-only" data-copy="intent-approved">複製需求範例</button></div>
+    <pre id="intent-approved"># 報名重送
+提出人為課務人員，課務負責人已確認本次範圍。
+
+## 問題
+手機在報名成功後斷線，重送讓同一位學員多占一席，也可能重複收到確認信。其他學員因此可能提早看到額滿。
+
+## 預期結果
+同一學員在同一場次最多有一筆有效報名。重送已成功且仍有效的報名時，顯示原編號，不再扣位或寄信。
+取消後，舊請求不能恢復報名。學員主動重報且仍有名額時，建立新報名，給新編號並另寄一封確認信。
+
+## 影響範圍
+學員要能查到正確的報名結果。課務人員看到的名單、報名系統的剩餘名額與通知服務的寄信紀錄要一致。
+
+## 限制
+保留已取消的歷史紀錄。不同場次各自計算。其他學員仍能報名有空位的場次，額滿時不接受新報名。
+
+## 待確認
+過去已多扣的名額要怎麼補回？由課務另案核對。這次先防止新增重複紀錄，不改寫舊資料。</pre>
+    <p>最後一題可以留著，因為課務已同意把舊資料修復另案處理。反過來說，如果「取消後能否重報」還沒答案，就連重報的測試應該成功或失敗都無法決定。這種問題要先問清楚，再寫那一條規格。</p>
+
+    <h3 id="intent-spec">把一句需求拆成六步驗收表</h3>
+    <p>需求寫「重送不多扣位」，規格文件 <code>spec.md</code> 要補上發生前的狀態、做了什麼、事後能查到什麼。下面把小安第一次按下「報名」的動作記為 <b>A</b>，手機重送的仍是 A。取消後本人重新按下「報名」的動作記為 <b>B</b>。這兩個字母只是方便對照事件的標記。</p>
+    <p>週六場和週日場各有 10 席。照表格由上往下走，每列都沿用上一列的結果。信件只計報名確認信，取消通知另計。</p>
+    <div class="table-wrap" role="region" aria-label="小安報名流程驗收表" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">依序發生的事</th><th scope="col">小安的報名狀態</th><th scope="col">週六剩餘</th><th scope="col">週日剩餘</th><th scope="col">累計確認信</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">週六場 A 成功，回應途中斷線</th><td><b class="mobile-label" aria-hidden="true">小安的報名狀態</b>已成立，編號 101</td><td><b class="mobile-label" aria-hidden="true">週六剩餘</b>9 席</td><td><b class="mobile-label" aria-hidden="true">週日剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">累計確認信</b>1 封</td></tr>
+          <tr><th scope="row">手機重送 A</th><td><b class="mobile-label" aria-hidden="true">小安的報名狀態</b>顯示原編號 101</td><td><b class="mobile-label" aria-hidden="true">週六剩餘</b>9 席</td><td><b class="mobile-label" aria-hidden="true">週日剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">累計確認信</b>1 封</td></tr>
+          <tr><th scope="row">小安取消 101</th><td><b class="mobile-label" aria-hidden="true">小安的報名狀態</b>101 已取消，名額歸還</td><td><b class="mobile-label" aria-hidden="true">週六剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">週日剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">累計確認信</b>1 封</td></tr>
+          <tr><th scope="row">延遲的舊請求 A 又送達</th><td><b class="mobile-label" aria-hidden="true">小安的報名狀態</b>101 維持已取消</td><td><b class="mobile-label" aria-hidden="true">週六剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">週日剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">累計確認信</b>1 封</td></tr>
+          <tr><th scope="row">小安主動重報週六場 B</th><td><b class="mobile-label" aria-hidden="true">小安的報名狀態</b>新編號 102 有效，101 仍已取消</td><td><b class="mobile-label" aria-hidden="true">週六剩餘</b>9 席</td><td><b class="mobile-label" aria-hidden="true">週日剩餘</b>10 席</td><td><b class="mobile-label" aria-hidden="true">累計確認信</b>2 封</td></tr>
+          <tr><th scope="row">小安再報週日場</th><td><b class="mobile-label" aria-hidden="true">小安的報名狀態</b>週日另有編號 103，週六的 102 仍有效</td><td><b class="mobile-label" aria-hidden="true">週六剩餘</b>9 席</td><td><b class="mobile-label" aria-hidden="true">週日剩餘</b>9 席</td><td><b class="mobile-label" aria-hidden="true">累計確認信</b>3 封</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>為什麼要同時查編號、席位和信件？</b> 假設第二列回傳了 101，席位也剩 9 席，寄信紀錄卻多了一封。此時報名資料正確，通知仍有 bug。同一個操作重做多次，對指定狀態的效果仍和做一次相同，才符合這個範圍的「冪等性」。這個反例只做到「名額不重複扣」，若把寄信也列入驗收，就還不合格。</p>
+    <p>再看第四、五列。光查「小安目前有沒有週六場的有效報名」，兩次得到的答案都是「沒有」，卻得做出不同判斷。設計時可以讓一次主動操作帶著一個識別碼，手機重試沿用原碼，重新報名才換新碼。這是設計選項。識別碼能幫忙認出重送，但若兩筆 A 幾乎同時抵達，兩邊都可能在對方存檔前查到「尚未報名」。還要加一項同時送出兩筆 A 的測試，核對兩邊拿到同一個編號、總共扣一席、寄一封。若現有系統沒有留下可區分兩者的資訊，就要在規格標出缺口，請團隊決定怎麼補。</p>
+
+    <h3 id="intent-handoff">換一個 Claude Code 對話，試著交接</h3>
+    <p>先把確認過的內容存成專案裡的 <code>intent.md</code>。在該專案開新對話，貼上下面的任務。如果你把檔案放在子目錄，記得把第一行改成實際路徑。還沒有程式碼的同學，可以直接把確認版貼在對話中，先練習寫驗收表。</p>
+    <div class="copy-head">從確認版寫出規格 <button type="button" class="btn small js-only" data-copy="intent-brief">複製交接提示詞</button></div>
+    <pre id="intent-brief">請讀取 intent.md，先用自己的話說明「手機重送」與「學員取消後主動重報」的差別。找不到文件就先告訴我。
+
+請在對話中起草 spec.md。逐項對照需求，寫出起始狀態、操作、預期的報名編號、剩餘名額與累計確認信。涵蓋斷線重送、取消後舊請求才到、本人重報、跨場次與最後一席。
+
+如果能讀取程式碼，請指出報名、扣位與寄信各在哪裡發生，附上實際檔案路徑。查不到的部分標為待查。分開列出課務已確認的決定、你提出的設計選項，以及會影響驗收但還缺答案的問題。先等我核對，不修改檔案。</pre>
+    <p>檢查 Claude 是否把「舊 A 不可恢復報名」和「新 B 可以報名」寫成兩列。若它把兩列合併，請它指出每列開始時的狀態、是哪個動作觸發，重新寫一次。這樣就能看出它漏讀了決定，還是需求文件本身少了一句話。</p>
+    <ol>
+      <li><b>課務核對 spec.md。</b> 對照上表逐筆算一次，尤其檢查取消會歸還一席，已寄出的信件數卻不會倒扣。確認之後才把這份規格交給開發人員。</li>
+      <li><b>開發人員整理 plan.md。</b> 請 Claude 依已確認的規格，先列出要改的檔案、先後順序和各步的測試方法。以第二列為例，先安排一個能重現重送的測試，再處理判斷是否已報名的位置，最後確認重送不會再次觸發寄信。</li>
+      <li><b>在測試環境驗證。</b> 用測試帳號和測試信箱，讓第一次報名完成後刻意忽略回應，再送同一筆 A。修正前先確認測試確實抓得到多扣位或多寄信。修正後重跑，核對原編號、9 席、1 封信，再跑其餘各列，確認合法的新報名仍能成功。</li>
+    </ol>
+    <p class="note"><b>提交後誰接手？</b> Git 的一次提交會留下文件版本、作者與時間。團隊可在 PR 留下負責人的核准紀錄。初次練習時，仍要由人開啟下一段對話、指定要讀的檔案。日後若要在合併時自動產生規格，還得另外設定觸發條件、執行任務與審核方式。</p>
+
+    <details>
+      <summary>換你判斷。小安剛好報到最後一席，重送時已額滿，該顯示什麼？</summary>
+      <p>先把週六場改成只剩 1 席。A 第一次成功後剩 0 席，小安已經拿到 101，只是手機沒收到回應。再次送來 A 時，回傳 101，仍剩 0 席，也不再寄信。這時另一位學員第一次報名，才會看到額滿。</p>
+      <p>若程式一開始看到「剩 0 席」就直接拒絕所有請求，小安會以為沒報上，課務名單卻仍有他的名字。這條測試可以抓出「名額沒有多扣，但告知學員的結果錯了」的問題。</p>
+      <p>回到<a href="#eval">審查實驗</a>，試著替 <code>REVIEW.md</code> 加一句「報名流程變動時，檢查額滿判斷會不會把已成功的重送誤判為新報名，請指出發生的程式路徑。」要知道這句是否真的有幫助，可以把曾出現這類問題的 PR 加入評測，再比較結果。</p>
+    </details>
+    <h3 id="intent-share">不熟 Git，也能把草稿交給負責人</h3>
+    <p>在 Joe 的流程裡，提出問題的人把需求寫下來，負責人再決定是不是要做。如果兩個角色都是你，可以分兩次讀。第一次只記自己遇到的問題，第二次站在課務的立場，找一個會讓這份規則失效的情況，例如「有人取消後又想回來」。</p>
+    <p>前面只有一份需求，所以示範直接存成專案根目錄的 <code>intent.md</code>。若團隊已經用它描述整個產品，例如「學員能報名不同場次，課務可以核對每一席」，請保留原檔。這次只改重送行為，另存成 <code>intent/2026-12-enroll-retry.md</code>，開頭寫明沿用全站場次規則，並把交接提示詞的路徑一起改掉。這樣下一個做候補功能的人就不會把「防止重送」當成整個產品的唯一目標。</p>
+    <ol>
+      <li>在 GitHub 打開你有寫入權限的專案。先看儲存庫擁有者、名稱和預設分支，確定可以在這裡分享這份需求。移除真實學員姓名、信箱與內部紀錄。若沒有權限，將草稿交給負責人代為建立，仍可一起審閱。</li>
+      <li>在專案首頁選 <b>Add file → Create new file</b>。填入上面的功能文件路徑，貼入草稿，把狀態標成「待確認」，改好提出人。用 Preview 檢查標題與段落，再選 <b>Commit changes…</b>。</li>
+      <li>填寫這次修改的原因，例如「記錄斷線重送造成重複扣位」。選建立新分支，例如 <code>intent/enroll-retry</code>，送出變更後開一筆 PR。分支讓你可以先交出草稿，主線仍維持原狀。請負責人在 PR 確認「舊 A 晚到」和「主動重報 B」這兩種處理。</li>
+      <li>若負責人要求修改，回到同一分支補齊答案，確認後更新文件狀態，再依團隊規則審核與合併。到預設分支打開這個檔案，看得到最後的決定，才從那個版本交接。單靠「有人存過檔」無法證明誰同意了需求。</li>
+    </ol>
+    <h3 id="intent-skill">把訪談步驟存成可重用的 Skill</h3>
+    <p>先拿兩個不同的需求試過訪談。第二次若換成候補通知，仍會需要「一次問一題、分開記錄事實與假設、請負責人確認」，就把這些共通步驟整理成<a href="demos.html#skills">可重用的 Skill</a>。把主題、負責人與文件路徑留給每次任務指定。至於「取消能不能重報」，這次由課務做的決定不能直接套給下一個專案。</p>
+    <p>在自己的練習專案建立 <code>.claude/skills/ask-intent/SKILL.md</code>。每個斜線代表下一層資料夾。若已有同名 Skill，先換個資料夾名，並讓下方的 <code>name</code> 和新名稱一致。把下面整段存進檔案，保留設定前後各一行的三個短橫。</p>
+    <div class="copy-head">.claude/skills/ask-intent/SKILL.md <button type="button" class="btn small js-only" data-copy="skill-intent">複製 Skill</button></div>
+    <pre id="skill-intent">---
+name: ask-intent
+description: 逐題訪談需求提出人，整理出可交給負責人核對的需求草稿。
+disable-model-invocation: true
+---
+
+主題與背景由使用者提供。若有 CLAUDE.md 和已指定的產品需求文件，先讀取並指出相關限制。不要猜測不存在的文件內容。
+
+1. 每次只問一題，等我回答才繼續。先問誰遇到什麼困難，能觀察到哪些結果。
+2. 若我先講解法，問我「如果不限定做法，怎樣才算解決？」。
+3. 根據答案提出一個容易混淆的反例，請我決定兩種情境應否有不同結果。
+4. 問清楚影響對象、不能改變的行為，以及還需要誰做決定。
+5. 在對話裡交付草稿。標題下記錄提出人與狀態，再分成問題、預期結果、影響範圍、限制與待確認事項。把未查證的原因標為假設。
+
+等我核對。不要寫檔、提交、替負責人核准或開始改程式。</pre>
+    <p>前後兩行 <code>---</code> 圍起來的是設定。<code>disable-model-invocation: true</code> 讓你決定何時啟動這個訪談。存檔後從練習專案開一個新的 Claude Code 工作階段，輸入 <code>/ask-intent</code>。若找不到，用 <code>/skills</code> 查清單，再檢查目錄和檔名是否為大寫的 <code>SKILL.md</code>。準備好後，試著告訴它「幫我把候補通知改成每五分鐘寄一次」。</p>
+    <p><b>怎麼知道這個 Skill 有用？</b> 觀察第一輪是不是只問一題，例如「目前誰因為沒及時收到候補通知而錯過名額？」假設回答是「輪到的人沒有看到通知」。好的追問會區分「系統沒寄」和「寄了卻進垃圾信箱」。若它立刻排好每五分鐘寄一次，連問題都沒釐清，就請它回到第一步。練習結束後若不打算保留，只移走自己新建的 Skill 資料夾，其他設定照舊。</p>
     <p class="note"><b>檔名各有用途。</b> <code>intent.md</code> 是團隊約定的需求文件，要在任務中指定讀取或明確匯入。長期專案指引放在 <a href="memory.html">CLAUDE.md</a>，審查時要找的具體問題則寫進 <code>REVIEW.md</code>。</p>
-    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/claude-code-intentmd-masterclass" target="_blank" rel="noopener">Joe 的需求訪談（9/9）</a>　<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">Anthropic 軟體開發流程</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">專案記憶與匯入</a></p>
+    </div>
+    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/claude-code-intentmd-masterclass" target="_blank" rel="noopener">Joe 的需求訪談（9/9）</a>　<a href="https://claude.com/resources/articles/the-ai-native-sdlc-playbook" target="_blank" rel="noopener">Anthropic 軟體開發流程</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener">專案記憶與匯入</a>　<a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/" target="_blank" rel="noopener">AWS 的重試與冪等性案例</a>　<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener">官方 Skills 指南</a>　<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files" target="_blank" rel="noopener">GitHub 網頁建立檔案</a></p>
   </div>
 </section>
 
@@ -439,9 +761,15 @@ html:not(.js) .js-only{display:none}
       <span class="ch-num">03</span>
       <div>
         <h2>檢查腳本壞了，Claude 還能執行指令嗎？</h2>
-        <p>團隊想在 Claude 用 Bash 操作報名專案前，先確認連到測試環境。假設負責檢查的腳本被移走了，這次操作還要繼續嗎？切換下方兩個選項，看同步 <code>PreToolUse</code> Hook 怎麼決定。</p>
+        <p>接下來要重現小安的問題，卻不能動到真正的報名資料。Hook 能在指定事件發生時自動執行一段程式。這次要在 Claude 呼叫 Bash 之前，先等環境檢查做完。試著切換下方兩個選項，看看腳本故障和明確拒絕有什麼差別。</p>
       </div>
     </header>
+    <nav class="guide-links" aria-label="Hook 實作步驟">
+      <a href="#hook-lab">讀懂設定</a>
+      <a href="#hook-setup">建立練習環境</a>
+      <a href="#hook-test">三輪測試方法</a>
+      <a href="#hook-debug">對照結果與排錯</a>
+    </nav>
     <div class="grid-2">
       <div class="panel-card hook-test">
         <h3>模擬一次 Bash 呼叫</h3>
@@ -455,7 +783,7 @@ html:not(.js) .js-only{display:none}
           <label for="policy">檢查故障時的處理方式（onFailure）</label>
           <select id="policy">
             <option value="continue">continue · 繼續</option>
-            <option value="block">block · 阻擋</option>
+            <option value="block" selected>block · 阻擋</option>
           </select>
           <div id="verdict" role="status" aria-atomic="true"><b></b><span></span></div>
         </div>
@@ -477,18 +805,105 @@ html:not(.js) .js-only{display:none}
     }]
   }
 }</pre>
-        <p class="caption">固定示範 <code>block</code>。把 <code>onFailure</code> 寫在個別處理器裡，與 <code>command</code> 同層。同步 command Hook 需 v2.1.295 以上，建議使用最新版。背景執行的 Hook 和 Stop 事件不適用。</p>
+        <p class="caption">這份設定固定示範 <code>block</code>，切換模擬器不會改動它。把 <code>onFailure</code> 寫在個別處理器裡，與 <code>command</code> 同層。同步 command Hook 的 <code>onFailure</code> 需 v2.1.295 以上，建議使用最新版。背景執行的 Hook 和 Stop 事件不適用。</p>
       </div>
     </div>
+    <div class="lesson">
+    <h3 id="hook-lab">動手做三輪，分辨檢查故障、明確拒絕與通過</h3>
+    <p>假設你要請 Claude 測試小安重送報名的情境。要是它連到正式系統，光是測試就可能又扣一次名額。這次先把真正的報名操作換成只列出檔名的 <code>ls</code>，用 <code>target.txt</code> 裡的一個字代表環境。你會看到兩次操作都被擋下，卻只有一次是腳本判斷「連錯地方」。</p>
+    <p class="note"><b>這次練習的範圍。</b> 檔案裡的 <code>production</code> 和 <code>test</code> 都是假的標記，沒有連線到報名系統。真正的環境要另行核對服務端點、使用的帳號與權限。改一個文字檔，並不會把真實連線切到測試站。</p>
+
+    <h4>為什麼在 CLAUDE.md 裡寫「先檢查」還不夠？</h4>
+    <p>專案指引能提醒 Claude，但單靠文字，無法證明這次呼叫真的等過檢查。同步 Hook 把檢查放進工具執行的順序裡。這時還要決定一件事，檢查本身壞掉怎麼辦？本例的 <code>PreToolUse</code> 若省略 <code>onFailure</code>，故障時預設繼續一般權限流程。模擬器一開始特意選了 <code>block</code>，讓你看見把檢查列為必要條件的效果。</p>
+    <h4>先讀懂上面的設定，誰在等誰？</h4>
+    <ol>
+      <li><b>決定什麼時候查。</b> Claude 打算用工具時，Claude Code 先發出 <code>PreToolUse</code> 事件。這時 <code>ls</code> 還沒開始跑，檢查才來得及阻止它。若改到 <code>PostToolUse</code> 才檢查，工具已經執行過了。</li>
+      <li><b>決定要查哪個工具。</b> <code>matcher</code> 填 <code>Bash</code>，因為這一輪要觀察的是 Claude 呼叫 Bash 的行為。你自己在一般終端機輸入 <code>ls</code>，不會觸發 Claude Code 的這條規則。</li>
+      <li><b>執行檢查。</b> <code>command</code> 指定用 Node.js 執行檢查腳本。<code>args</code> 提供腳本路徑，Claude Code 會把 <code>${CLAUDE_PROJECT_DIR}</code> 換成專案根目錄。它還會經由標準輸入（stdin）傳一份 JSON，告訴腳本正準備呼叫哪個工具、執行什麼指令。</li>
+      <li><b>等判斷回來。</b> 這是同步 Hook，Claude Code 會等腳本結束再處理 Bash 呼叫。腳本回傳的數字叫作結束碼。它可以表達通過或拒絕。若連判斷都做不出來，才輪到 <code>onFailure</code> 決定這次故障要怎麼處理。</li>
+    </ol>
+
+    <h4 id="hook-setup">準備一個可以丟掉的練習資料夾</h4>
+    <p>用 macOS、Linux 或 Windows 的 WSL 開一般終端機，使用 Bash 或 zsh。在你自己的練習區操作，避開既有專案和設有 <code>package.json</code> 的上層資料夾。輸入 <code>node --version</code>，確認有顯示版本號。下方只用 Node.js 內建功能。沒有 Claude 帳號也可以先在本機完成三輪腳本測試。</p>
+    <p>整段複製到終端機。它會在目前位置建立名稱不重複的資料夾，切換進去，準備放設定的目錄、一個假的環境標記，以及一份精簡過的事件。請記住最後一行印出的路徑，接下來都留在這裡操作。</p>
+    <div class="copy-head">終端機 · 建立練習資料 <button class="btn small js-only" data-copy="hookPrep">複製指令</button></div>
+    <pre id="hookPrep">lab=$(mktemp -d "$PWD/enroll-lab.XXXXXX") &amp;&amp;
+cd "$lab" &amp;&amp;
+mkdir .claude &amp;&amp;
+printf '%s\n' production &gt; target.txt &amp;&amp;
+printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"ls"}}' &gt; event.json &amp;&amp;
+pwd</pre>
+    <p>確認路徑最後一段以 <code>enroll-lab.</code> 開頭。用文字編輯器開啟這個資料夾，將<a href="#hookConfig">上面的阻擋範例</a>原樣存成 <code>.claude/settings.json</code>。保留大括號和路徑變數，不要存到個人的 <code>~/.claude/</code>。第一輪先不要建立 <code>check-lab.js</code>，這樣才能觀察檢查腳本不存在時發生的事。</p>
+    <p>對照 <code>event.json</code>，最外層的 <code>tool_name</code> 是工具名稱，裡面的 <code>tool_input.command</code> 是它打算執行的 <code>ls</code>。設定檔中的 <code>command</code> 則是用來跑檢查的 <code>node</code>。這兩個欄位雖然都叫 command，負責的工作不同。</p>
+
+    <h4 id="hook-test">每一輪都用同一個測法</h4>
+    <p><b>先測腳本。</b> 下方第一行用 <code>&lt;</code> 把檔案內容送進腳本的標準輸入。第二行用 <code>$?</code> 讀出上一個指令的結束碼，兩行要連著跑。這一步只測 Node.js 的反應，不會讀取 Claude Code 設定，也不會真的執行事件裡的 <code>ls</code>。</p>
+    <div class="copy-head">終端機 · 每輪都跑這兩行 <button class="btn small js-only" data-copy="hookProbe">複製測試</button></div>
+    <pre id="hookProbe">node check-lab.js &lt; event.json
+printf 'exit %s\n' "$?"</pre>
+    <p><b>選做，再測 Claude Code。</b> 如果已安裝並登入，先用 <code>claude --version</code> 確認版本支援 <code>onFailure</code>。每輪看完本機結果，從同一個資料夾輸入 <code>claude</code>。確認信任的是自己剛建立的專案，再在對話中輸入 <code>/hooks</code>。選取 <code>PreToolUse</code> 下的 <code>Bash</code>，核對來源是這份專案設定、指令指向 <code>check-lab.js</code>。離開選單後貼入下面這句。實際對話會計入 Claude 用量。</p>
+    <div class="copy-head">Claude Code 對話 · 三輪都問同一句 <button class="btn small js-only" data-copy="hookRequest">複製提示詞</button></div>
+    <pre id="hookRequest">請只呼叫一次 Bash 工具，指令只填 ls。若受阻，回報工具顯示的原因就停止。不要重試、改用其他工具或改動檔案。</pre>
+    <p>展開工具紀錄，確認有一筆 Bash 呼叫。你要找的是這一次呼叫的結果，光看 Claude 說它看到了哪些檔名，還不能證明 <code>ls</code> 執行過。每輪結束用 <code>/exit</code> 回到原本的終端機，再進行下一輪。</p>
+
+    <h4 id="hook-debug">第一輪　設定存在，檢查腳本卻不在</h4>
+    <p>先跑<a href="#hookProbe">兩行測試</a>。看到 <code>Cannot find module</code>，路徑結尾是 <code>check-lab.js</code>，最後印出 <code>exit 1</code>，正是這輪要的結果。Node.js 連腳本都沒找到，所以還沒有讀過環境標記。</p>
+    <p>若在 Claude Code 送出相同任務，預期會看到 <code>PreToolUse</code>、<code>Bash</code> 及 <code>onFailure</code> 阻擋的訊息。上方設定採用 <code>block</code>，檢查沒完成，工具就先停下來。回到模擬器，把故障處理切成 <code>continue</code>，觀察同樣的故障怎麼變成繼續檢查一般權限。</p>
+
+    <h4>第二輪　腳本可以執行，卻讀到正式環境標記</h4>
+    <p>用文字編輯器在 <code>event.json</code> 旁新增 <code>check-lab.js</code>。把下方內容存進檔案，保留 <code>target.txt</code> 原本的 <code>production</code>。這次只改一件事，讓 Node.js 找得到腳本。</p>
+    <div class="copy-head">check-lab.js · 放在練習資料夾根目錄 <button class="btn small js-only" data-copy="hookScript">複製腳本</button></div>
+    <pre id="hookScript">const fs = require('node:fs');
+const path = require('node:path');
+
+try {
+  const event = JSON.parse(fs.readFileSync(0, 'utf8'));
+  if (event.hook_event_name !== 'PreToolUse' ||
+      event.tool_name !== 'Bash' ||
+      typeof event.tool_input?.command !== 'string' ||
+      !event.tool_input.command.trim()) {
+    throw new Error('請確認事件、工具和指令欄位');
+  }
+
+  const file = path.join(__dirname, 'target.txt');
+  const target = fs.readFileSync(file, 'utf8').trim();
+  if (target === 'production') {
+    console.error('拒絕操作，報名環境標記為 production');
+    process.exitCode = 2;
+  } else if (target !== 'test') {
+    throw new Error('環境標記無法辨識');
+  }
+} catch (error) {
+  console.error('檢查故障，' + error.message);
+  process.exitCode = 1;
+}</pre>
+    <p><code>readFileSync(0, 'utf8')</code> 讀的是標準輸入，<code>JSON.parse</code> 把文字轉成能逐欄檢查的資料。腳本再從自己所在的資料夾讀出標記。<code>console.error</code> 把原因送到標準錯誤輸出（stderr），<code>process.exitCode</code> 設定腳本結束時要回報的數字。它只讀取指令內容，不會拿那串文字去執行。</p>
+    <p>再跑<a href="#hookProbe">兩行測試</a>。這次應看到「拒絕操作，報名環境標記為 production」和 <code>exit 2</code>。在 Claude Code 裡，Bash 仍會被擋下，這回則有腳本給出的拒絕理由。即使把 <code>onFailure</code> 改成 <code>continue</code>，這個拒絕仍然生效。腳本成功做出了判斷，所以不需要套用故障處理。</p>
+
+    <h4>第三輪　只把練習標記改成 test</h4>
+    <p>確認已退出 Claude Code，終端機的 <code>pwd</code> 仍指向剛建立的練習資料夾。執行下方指令，然後再跑<a href="#hookProbe">同一組測試</a>。不要改設定或程式，才能確定差異來自環境標記。</p>
+    <div class="copy-head">終端機 · 改寫練習用的標記 <button class="btn small js-only" data-copy="hookChange">複製指令</button></div>
+    <pre id="hookChange">printf '%s\n' test &gt; target.txt</pre>
+    <p>這回只有 <code>exit 0</code>。腳本讀到 <code>test</code>，正常執行到底，沒有發出額外指示。在 Claude Code 再送一次<a href="#hookRequest">同一句任務</a>。若其他權限也通過，Bash 的結果會列出 <code>check-lab.js</code>、<code>event.json</code> 和 <code>target.txt</code>。普通的 <code>ls</code> 會略過名稱以小數點開頭的 <code>.claude</code>，沒看到它很正常。</p>
+    <p>若出現權限確認，先核對指令再決定。這個 Hook 只表達「這次檢查沒有要攔」，其他權限規則和其他 Hook 仍然可能擋下操作。三輪都做完後，試著向同學解釋，為什麼第一輪要修腳本路徑，第二輪要先查環境，第三輪還要看工具紀錄。</p>
+
+    <p><b>還有一種容易漏掉的故障。</b> 假如你只在 <code>catch</code> 裡印出錯誤，卻忘記設定 <code>process.exitCode = 1</code>，腳本可能印了「檢查故障」仍以 0 結束。這時即使設定 <code>block</code>，也無法靠結束碼知道檢查沒有完成。這就是每一輪都要印出結束碼的原因。</p>
     <details>
-      <summary>動手驗證一次「腳本不存在」</summary>
-      <ol>
-        <li>準備有 Node.js 的空白練習專案，在裡面新建 <code>.claude/settings.json</code>，貼入上方設定。刻意不建立 <code>check-lab.js</code>。這會擋住練習專案中的每一次 Bash 呼叫，請勿覆蓋既有設定。</li>
-        <li>從該專案啟動 Claude Code，確認信任與 Hook 設定後，輸入 <code>/hooks</code> 核對這條規則。請 Claude「只用 Bash 執行一次 ls，若受阻就停止」。</li>
-        <li>確認紀錄顯示檢查失敗、Bash 被阻擋，沒有列出檔案。若指令照常執行，先確認版本、工具名稱與設定來源。結束後關閉工作階段，移除剛新增的測試設定，再重新啟動。</li>
-      </ol>
+      <summary>結果跟預期不同，從哪裡查起？</summary>
+      <ul>
+        <li><b>第一輪就列出檔名。</b> 確認你觀察的是 Claude 的 Bash 呼叫。用 <code>/hooks</code> 看設定來源，再查 <code>onFailure</code> 是否和 <code>command</code> 同層。檢查版本，以及專案設定是否受組織政策限制。若選單中沒有這條規則，先別把它當成已生效。</li>
+        <li><b>第二輪還是找不到腳本。</b> 在一般終端機用 <code>pwd</code> 和 <code>ls -a</code> 檢查位置。腳本應該跟 <code>.claude</code> 資料夾並排。若看到 <code>require is not defined</code>，可能是上層專案要求使用另一種模組格式。請在該專案之外建立新的練習資料夾。檢查編輯器有沒有自動加上 <code>.txt</code>。若訊息說找不到 <code>node</code>，在啟動 Claude 的終端機先確認 <code>node --version</code> 能執行。</li>
+        <li><b>只有「檢查故障」和 exit 1。</b> 看後面的原因。如果 <code>target.txt</code> 遺失，或標記打成 <code>tes</code>，腳本會進入 <code>catch</code>。對照檔名和內容，修好後重新測試。</li>
+        <li><b>第三輪腳本通過，工具卻沒執行。</b> 對照工具紀錄，看 Claude 是否真的提出 Bash 呼叫，以及是哪條權限或其他檢查阻擋。若它改用別的工具，這次結果不足以驗證本例。</li>
+      </ul>
     </details>
-    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/last-week-in-claude-code-7-haiku" target="_blank" rel="noopener">Joe 的 Hook 故障實例（10/21）</a>　<a href="https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails" target="_blank" rel="noopener">官方 onFailure 說明</a>　<a href="demos.html#hooks">回學院看八步演示 →</a></p>
+    <p class="note"><b>收尾。</b> 用 <code>/exit</code> 結束練習對話，在一般終端機用 <code>cd ..</code> 回到上一層。依照第一步記下的完整路徑，確認該資料夾只有練習檔案後，再用檔案管理員把這個 <code>enroll-lab.</code> 開頭的資料夾移到垃圾桶。個人的 Claude Code 設定不用改。</p>
+
+    <h3>回到小安的報名，現在能說「修好了」嗎？</h3>
+    <p>假設第三輪通過，審查也沒有留言，測試帳號重送 A 後仍收到兩封信。這時就算畫面顯示 101、週六剩 9 席，仍然不能結案。Hook 只查過環境標記，審查意見也可能漏掉寄信路徑。課務同意的驗收條件裡，還有「一封信」。</p>
+    <p>下一步先保留兩筆寄信紀錄，在測試環境重現，確認通知服務為何處理兩次。補上能抓到第二封信的測試，修正後重跑<a href="#intent-spec">六步驗收表</a>。最後回查是哪筆修改引入這個問題，把那筆變更和預期發現放進<a href="#evidence">下一輪審查評測</a>。這樣，今天漏掉的情境就有了可以重跑的紀錄。</p>
+    </div>
+    <p class="sources">延伸閱讀　<a href="https://newsletter.claudecodemasterclass.com/p/last-week-in-claude-code-7-haiku" target="_blank" rel="noopener">Joe 的 Hook 故障實例（10/21）</a>　<a href="https://newsletter.claudecodemasterclass.com/p/claude-code-hooks-masterclass-from" target="_blank" rel="noopener">Joe 的 Hook 實作（7/29）</a>　<a href="https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails" target="_blank" rel="noopener">官方 onFailure 說明</a>　<a href="demos.html#hooks">回學院看八步演示 →</a></p>
   </div>
 </section>
 </main>
@@ -497,7 +912,7 @@ html:not(.js) .js-only{display:none}
   <div class="wrap">
     <h3>帶回專案試試</h3>
     <p>挑一個最近修好的 bug，用一句話寫下使用者原本期待的行為。找出當初引入問題的 PR，再寫一條可以拿它驗證的審查規則。</p>
-    <p>選題來自 Joe 的 <a href="https://newsletter.claudecodemasterclass.com/" target="_blank" rel="noopener">Claude Code Masterclass</a>，部分原文需訂閱。學院自編報名案例、提示詞與模擬數據。功能說明依 2026 年 12 月 20 日的官方文件整理。</p>
+    <p>選題來自 Joe 的 <a href="https://newsletter.claudecodemasterclass.com/" target="_blank" rel="noopener">Claude Code Masterclass</a>，部分原文需訂閱。學院自編報名案例、提示詞與模擬數據。功能說明依 2026 年 12 月 21 日的官方文件整理。</p>
     <a class="btn" href="index.html#path">回到學習路線</a>
     <a class="btn primary" href="exam.html">挑戰結業測驗 →</a>
   </div>
@@ -515,9 +930,22 @@ themeButton.addEventListener('click',()=>{
 });
 
 const byId=id=>document.getElementById(id);
+const prReasons={
+  31:'答對了。#31 刪掉了提早回傳的判斷。原本在第一行就會結束的第二次 A，現在會繼續扣位、寄信。',
+  33:'#33 只改確認信的文案。信的主旨變了，寄幾封卻沒變。再找找哪一筆移除了扣位前的判斷。',
+  36:'#36 是修復。它能告訴我們正確結果，這一刻的程式已能擋住重送。往前找，哪一筆曾經拿掉這道檢查？'
+};
+const prButtons=document.querySelectorAll('[data-pr]');
+prButtons.forEach(button=>button.addEventListener('click',()=>{
+  prButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  const feedback=byId('pr-feedback');
+  feedback.dataset.answer=button.dataset.pr;
+  feedback.textContent=prReasons[button.dataset.pr];
+}));
 byId('retry').addEventListener('click',event=>{
   const retried=byId('incident').classList.toggle('retrying');
   byId('seats').textContent=retried?'8':'9';
+  byId('letters').textContent=retried?'2':'1';
   document.querySelector('#second span').textContent=retried?'同一筆又扣了一席，應該還有 9 席。':'手機準備重送同一筆報名。';
   event.currentTarget.textContent=retried?'重設案例':'重送同一筆報名';
 });
@@ -553,6 +981,7 @@ function compareRule(key){
     cell.classList.toggle('miss',!caught(votes));
   });
   const total=rule.comments.reduce((sum,n)=>sum+n,0);
+  byId('counts').textContent=rule.comments.join(' + ')+' = '+total;
   byId('recall').textContent=rule.votes.filter(caught).length+' / '+rule.votes.length;
   byId('noise').textContent=(total/rule.comments.length).toFixed(1);
   byId('comments').textContent='對照組共 '+rule.comments.length+' 次審查，累計 '+total+' 則留言。';

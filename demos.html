@@ -909,20 +909,20 @@ const DEMOS = [
 /* ---------------- LOOP ---------------- */
 { id: 'loop', name: '/loop', short: '定時重複執行', c: 'c-blue', doc: 'https://code.claude.com/docs/en/scheduled-tasks', termTitle: 'myproject — claude',
   title: '/loop：定時重跑 prompt',
-  desc: '在 session 開著的時候，隔一段時間就重跑同一個 prompt。適合盯部署、顧 PR、等長時間的 build。',
+  desc: '部署還要等十分鐘，怎麼讓 Claude 定期查看，又能在完成後停下來？先練習在同一個工作階段（session）重跑提示詞，再判斷什麼情況適合改用桌面或雲端排程。',
   nodes: [
     { id: 'loop', l: '/loop', s: '你的 prompt', x: 14, y: 20 },
     { id: 'cron', l: '排程器', s: '每秒檢查到期任務', x: 50, y: 20, c: 'c-purple' },
     { id: 'run', l: '執行 prompt', s: '在回合之間', x: 86, y: 20, c: 'c-green' },
     { id: 'md', l: 'loop.md', s: '預設 prompt', x: 14, y: 80, c: 'c-accent' },
     { id: 'dyn', l: 'Claude 自選間隔', s: '1 分鐘 – 1 小時', x: 50, y: 80, c: 'c-accent' },
-    { id: 'stop', l: '停止', s: '取消 · Esc · 7 天到期', x: 86, y: 80, c: 'c-red' }
+    { id: 'stop', l: '停止', s: '取消或 30 天到期', x: 86, y: 80, c: 'c-red' }
   ],
   steps: [
     { t: '固定間隔排程', on: ['loop', 'cron'], flow: [['loop', 'cron']], term: [['i', '/loop 5m 檢查部署是否完成，告訴我結果'], ['ok', '已排程：*/5 * * * * · 工作 ID a1b2c3d4']],
-      d: '間隔會轉成 cron 排程。單位有 s、m、h、d，秒數會進位到分鐘；7m、90m 這種會調整到最接近的整齊間隔。（工作 ID 為示意）' },
+      d: '5m 表示每五分鐘檢查一次。Claude 會轉成排程器看得懂的 cron 表達式，並回覆工作 ID。請核對它實際排定的間隔，因為秒數會進位到分鐘，7m、90m 也會調整成適合 cron 的間隔。可請 Claude 列出目前的排程和下次執行時間。' },
     { t: '時間到，在回合之間執行', on: ['cron', 'run'], flow: [['cron', 'run']], term: [['o', '部署還在進行中（3/5 個步驟完成）']],
-      d: '排程器每秒檢查到期任務，以低優先順序排入。Claude 正在回應時，會等目前回合結束才執行；錯過的次數不會補跑。' },
+      d: '排程器每秒查看有哪些任務到期，執行時刻可能稍微提前或延後。若 Claude 正忙，會等目前回合結束。即使這段時間跨過三次檢查，空閒後也只查一次最新狀態。' },
     { t: '不給間隔：讓 Claude 決定', on: ['dyn'], flow: [['loop', 'dyn'], ['dyn', 'run']], term: [['i', '/loop 檢查 CI 有沒有過，處理新的 review 留言'], ['mu', '下次檢查：4 分鐘後（CI 還在跑）']],
       d: '省略間隔時，Claude 每輪結束後依觀察到的狀況選 1 分鐘到 1 小時的延遲，並印出原因：有動靜就等短一點，沒動靜就等久一點。' },
     { t: '什麼都不給：內建維護', on: ['md', 'run'], flow: [['md', 'run']], term: [['i', '/loop']],
@@ -931,9 +931,9 @@ const DEMOS = [
     { t: '重跑一個 skill', on: ['loop', 'run'], flow: [['loop', 'cron'], ['cron', 'run']], term: [['i', '/loop 20m /review-pr 1234']],
       d: 'prompt 也可以是一個 skill。只有 Claude 能自行叫用的 skill 會被執行；/clear、/model 這類內建指令只會被當成純文字。' },
     { t: '停止 loop', on: ['stop'], block: ['cron'], flow: [['stop', 'cron', 'bad']], term: [['i', '取消部署檢查的 loop'], ['ok', '已取消工作 a1b2c3d4']],
-      d: 'Claude 自選間隔的 loop：在等待時按 Esc 就能停。固定間隔的 loop 要請 Claude 取消，Esc 和 Ctrl+C 停不了。循環任務 7 天後也會自動到期。' },
+      d: '固定間隔的任務要請 Claude 取消，再列出排程，確認同一個工作 ID 已消失。按 Esc 或 Ctrl+C 無法取消固定排程。若由 Claude 自選間隔，等待下一輪時可在空白輸入列按 Esc。v2.1.330 起新建的循環任務 30 天後到期，舊版已建立的固定間隔任務仍是 7 天。' },
     { t: '知道它的極限', on: ['stop'], term: [['mu', 'session 關閉 → 排程停止觸發']],
-      d: '只有 Claude Code 開著且閒置時才會觸發，關掉終端機就停。需要不依賴 session 的定時工作，改用雲端排程任務、Desktop 排程任務或 GitHub Actions。' }
+      d: '/loop 需要工作階段仍在執行且 Claude 有空。關閉前若已轉到背景，工作階段仍可繼續。若已結束，用 --resume 恢復後請列出排程，自選間隔的任務要重新啟動。想每週檢查電子報且需要本機檔案，可用電腦開著時執行的桌面排程。希望關機也能跑，則選擇能在雲端取得所需資料的雲端排程或 GitHub Actions。' }
   ] }
 ];
 

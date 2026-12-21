@@ -576,7 +576,7 @@ const BANK = [
   { c: 'demo', q: '想讓隊友共用同一份 MCP 設定，應該用哪個範圍？', o: ['project（寫進 .mcp.json）', 'local', 'user', '沒有辦法共用'], a: 0, e: 'project 範圍寫進 .mcp.json，可以提交；隊友第一次會被要求核准。', l: 'demos.html#mcp' },
   { c: 'demo', q: 'Plugin 的 manifest 放在哪裡？', o: ['.claude-plugin/plugin.json', 'package.json', 'plugin.yaml', '.claude/plugin.md'], a: 0, e: '唯一必填欄位是 name，它會成為 skill 指令的前綴。', l: 'demos.html#plugins' },
   { c: 'demo', q: '在本機測試一個還沒發布的 plugin，用？', o: ['claude --plugin-dir ./my-plugin', 'claude --test-plugin', 'npm link', 'claude plugin publish'], a: 0, e: '改了檔案後執行 /reload-plugins 重新載入。', l: 'demos.html#plugins' },
-  { c: 'demo', q: '固定間隔的 /loop（例如 /loop 5m）要怎麼停止？', o: ['請 Claude 取消它（Esc 和 Ctrl+C 停不了）', '按 Esc', '關掉網路', '它永遠不會停'], a: 0, e: '另外，循環任務 7 天後也會自動到期。', l: 'demos.html#loop' },
+  { c: 'demo', q: '固定間隔的 /loop（例如 /loop 5m）要怎麼停止？', o: ['請 Claude 取消它（Esc 和 Ctrl+C 停不了）', '按 Esc', '關掉網路', '它永遠不會停'], a: 0, e: '請 Claude 取消部署檢查，再列出排程，確認那個工作 ID 已消失。Esc 適用於等待下一輪的自選間隔任務。v2.1.330 起新建的循環任務 30 天後到期，舊版已建立的固定間隔任務維持 7 天。', l: 'demos.html#loop' },
   { c: 'demo', q: '不給間隔的 /loop（例如 /loop 檢查 CI）會怎樣？', o: ['每秒執行一次', 'Claude 每輪自己選 1 分鐘到 1 小時的延遲', '只執行一次', '出現錯誤'], a: 1, e: '有動靜就等短一點，沒動靜就等久一點，並印出原因。', l: 'demos.html#loop' },
   { c: 'wf', q: 'Matt Pocock 的主流程中，在 repo 裡用來逼問、對齊需求的第一步是？', o: ['/grill-with-docs', '/grill-me-with-docs', '/plan', '/spec'], a: 0, e: '沒有工作目錄時才改用 /grill-me。', l: 'workflows.html#mattpocock' },
   { c: 'wf', q: 'Matt Pocock 流程的最後一步是？', o: ['/retro', '/deploy', '/ship', '/done'], a: 0, e: '回顧這次的過程，改善下一次的環境。', l: 'workflows.html#mattpocock' },
